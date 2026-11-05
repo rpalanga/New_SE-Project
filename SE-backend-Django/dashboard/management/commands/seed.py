@@ -28,13 +28,13 @@ PRODUCTS = [
     {
         "name": "Product 4",
         "description": "Description for Product 4",
-        "available": True,
+        "available": False,
         "category": "Gazzebi",
     },
     {
         "name": "Product 5",
         "description": "Description for Product 5",
-        "available": False,
+        "available": True,
         "category": "Vettovaglie",
     },
 ]
