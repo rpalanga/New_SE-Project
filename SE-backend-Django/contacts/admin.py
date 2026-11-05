@@ -14,12 +14,13 @@ class ContactAdmin(admin.ModelAdmin):
 @admin.register(Client)
 class ClientAdmin(admin.ModelAdmin):
     list_display = ["id", "client_name", "client_email", "client_cell", "client_address", "created_at"]
-    list_filter = ["client_name", "client_email"]
+    list_filter = ["created_at"]
     search_fields = ["client_name", "client_email"]
     ordering = ["-created_at"]
     date_hierarchy = "created_at"
     
     def has_add_permission(self, request):
         return False
+    
     def has_change_permission(self, request, obj =None):
         return False
