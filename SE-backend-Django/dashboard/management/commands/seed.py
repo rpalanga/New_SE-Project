@@ -4,36 +4,54 @@ from django.db import transaction
 from catalog.models import Category, Product
 from contacts.models import Contact, Client
 
-CATEGORIES = ["Sedie", "Tavoli", "Attrezzature", "Gazzebi", "Vettovaglie"]
+CATEGORIES = [("Sedie", "SE"),
+              ("Tavoli", "TA"),
+              ("Tavoli Curvi", "TC"),
+              ("Attrezzature", "AT"),
+              ("Gazzebi", "GA"), 
+              ("Vettovaglie", "VE"),
+              ]
 
 PRODUCTS = [
     {
         "name": "Product 1",
-        "description": "Description for Product 1",
+        "description": "Description for Product 1 sedie",
         "available": True,
         "category": "Sedie",
     },
     {
         "name": "Product 2",
-        "description": "Description for Product 2",
+        "description": "Description for Product 2 sedie",
+        "available": True,
+        "category": "Sedie",
+    },
+    {
+        "name": "Product 1",
+        "description": "Description for Product 1 Tavoli",
         "available": False,
         "category": "Tavoli",
     },
     {
-        "name": "Product 3",
-        "description": "Description for Product 3",
+        "name": "Product 1",
+        "description": "Description for Product 1 Tavoli Curvi",
+        "available": False,
+        "category": "Tavoli Curvi",
+    },
+    {
+        "name": "Product 1",
+        "description": "Description for Product 1 Attrezzature",
         "available": True,
         "category": "Attrezzature",
     },
     {
-        "name": "Product 4",
-        "description": "Description for Product 4",
+        "name": "Product 1",
+        "description": "Description for Product 1 Gazzebi",
         "available": False,
         "category": "Gazzebi",
     },
     {
-        "name": "Product 5",
-        "description": "Description for Product 5",
+        "name": "Product 1",
+        "description": "Description for Product 1 Vettovaglie",
         "available": True,
         "category": "Vettovaglie",
     },
@@ -108,8 +126,12 @@ class Command(BaseCommand):
             self.stdout.write('Tabelle Svuotate')
             
         categories = {}
-        for name in CATEGORIES:
-            categories[name] = Category.objects.create(name=name)
+        for name,code in CATEGORIES:
+            categories[name] = Category.objects.create(
+                name=name,
+                code=code
+                )
+            
             
         for data in PRODUCTS:
             Product.objects.create(

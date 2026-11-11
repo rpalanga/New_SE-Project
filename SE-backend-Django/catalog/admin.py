@@ -4,14 +4,15 @@ from .models import Category, Product
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ['id','name', 'created_at']
-    search_fields = ['name']
+    list_display = ['id','name', 'created_at', 'code']
+    search_fields = ['name','code']
     
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ['id','name', 'category', 'available', 'deleted_at']
+    list_display = ['id','name', 'category', 'available', 'deleted_at', 'code']
     list_filter = ['available', 'category', ('deleted_at', admin.EmptyFieldListFilter)]
-    search_fields = ['name','description']
+    search_fields = ['name','description', 'code']
+    readonly_fields = ['code']
     actions = ['soft_delete', 'restore']
     
     def get_queryset(self, request):

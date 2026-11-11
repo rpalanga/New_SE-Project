@@ -6,6 +6,7 @@ class Category(models.Model):
     
     name = models.CharField(max_length=255)
     img = models.ImageField(upload_to='categories/',max_length=255, null=True, blank=True)
+    code = models.CharField(max_length=10, unique= True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     
@@ -23,6 +24,7 @@ class Product(models.Model):
     name = models.CharField(max_length=255)
     description = models.TextField()
     img = models.ImageField( upload_to='products/',max_length=255, null= True, blank=True)
+    code = models.CharField(max_length=10, unique=True,blank=True)
     available = models.BooleanField(default=True)
     category = models.ForeignKey( Category, on_delete= models.CASCADE, related_name='products')
     created_at = models.DateTimeField(auto_now_add= True)
@@ -38,6 +40,19 @@ class Product(models.Model):
         
     def __str__(self):
         return self.name
+    
+    def save(self, *args, **kwargs):
+        if not self.code:
+            preff = self.category.code
+            last = Product.all_objects.order_by('-code').filter(code__startswith = preff).first()
+            if last:
+                digits = last.code[len(preff):]
+                number = int(digits) + 1
+            else:
+                number = 1
+            self.code = f"{preff}{number:03d}"
+        
+        super().save(*args,**kwargs)
     
     def delete(self, using=None, keep_parents=False):
         self.deleted_at = timezone.now()
