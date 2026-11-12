@@ -5,7 +5,7 @@ from .models import Category, Product
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = ["id", "name", "img", "created_at", "updated_at"]
+        fields = ["id", "name", "img", "created_at", "updated_at", "code"]
 
 
 class ProductSerializer(serializers.ModelSerializer):
@@ -20,6 +20,7 @@ class ProductSerializer(serializers.ModelSerializer):
             "category",
             "created_at",
             "updated_at",
+            "code",
         ]
 
 
@@ -28,5 +29,5 @@ class CategoryDetailSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Category
-        fields = ["id", "name", "img", "created_at", "updated_at", "products"]
+        fields = ["id", "name", "img", "created_at", "updated_at", "products", "code"]
         
