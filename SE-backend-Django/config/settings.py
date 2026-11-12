@@ -122,6 +122,16 @@ USE_I18N = True
 USE_TZ = True
 
 
+
+
+
+# Media caricati dagli utenti
+# https://docs.djangoproject.com/en/5.2/howto/static-files/#serving-files-uploaded-by-a-user-during-development
+MEDIA_ROOT = BASE_DIR / 'media'
+MEDIA_URL = '/storage/'
+
+
+
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 

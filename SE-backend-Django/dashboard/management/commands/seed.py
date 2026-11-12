@@ -8,54 +8,59 @@ CATEGORIES = [("Sedie", "SE"),
               ("Tavoli", "TA"),
               ("Tavoli Curvi", "TC"),
               ("Attrezzature", "AT"),
-              ("Gazzebi", "GA"), 
-              ("Vettovaglie", "VE"),
+              ("Arredi", "AR"), 
+              ("Minuterie", "MI"),
               ]
 
 PRODUCTS = [
-    {
-        "name": "Product 1",
-        "description": "Description for Product 1 sedie",
-        "available": True,
-        "category": "Sedie",
-    },
-    {
-        "name": "Product 2",
-        "description": "Description for Product 2 sedie",
-        "available": True,
-        "category": "Sedie",
-    },
-    {
-        "name": "Product 1",
-        "description": "Description for Product 1 Tavoli",
-        "available": False,
-        "category": "Tavoli",
-    },
-    {
-        "name": "Product 1",
-        "description": "Description for Product 1 Tavoli Curvi",
-        "available": False,
-        "category": "Tavoli Curvi",
-    },
-    {
-        "name": "Product 1",
-        "description": "Description for Product 1 Attrezzature",
-        "available": True,
-        "category": "Attrezzature",
-    },
-    {
-        "name": "Product 1",
-        "description": "Description for Product 1 Gazzebi",
-        "available": False,
-        "category": "Gazzebi",
-    },
-    {
-        "name": "Product 1",
-        "description": "Description for Product 1 Vettovaglie",
-        "available": True,
-        "category": "Vettovaglie",
-    },
+    # --- Sedie ---
+    {"name": "Sedia Croce", "description": "Sedia in legno con schienale a croce.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Thonet", "description": "Sedia Thonet in legno curvato.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Mhonet", "description": "Sedia Thonet.", "available": True, "category": "Sedie"}, 
+    {"name": "Sedia Thonet Nera", "description": "Sedia Thonet in legno curvato, colore nero.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Ghost", "description": "Sedia trasparente in policarbonato.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Folder", "description": "Sedia pieghevole.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Chiavarina", "description": "Sedia Chiavarina classica.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Chiavarina Oro", "description": "Sedia Chiavarina, finitura oro.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Chiavarina Nera", "description": "Sedia Chiavarina, finitura nera.", "available": True, "category": "Sedie"},
+    {"name": "Sedia City", "description": "Sedia City.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Goya", "description": "Sedia Goya.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Provenza", "description": "Sedia Provenza.", "available": True, "category": "Sedie"},
+    {"name": "Puof Cilindro Nero", "description": "Pouf cilindrico, colore nero.", "available": True, "category": "Sedie"},
+    {"name": "Puof Cilindro Bianco", "description": "Pouf cilindrico, colore bianco.", "available": True, "category": "Sedie"},
+    {"name": "Puof Cubo", "description": "Pouf a forma di cubo.", "available": True, "category": "Sedie"},
+
+    # --- Tavoli ---
+    {"name": "Tavolo Tecnico Rettangolare", "description": "Tavolo tecnico rettangolare per banchetti.", "available": True, "category": "Tavoli"},
+    {"name": "Tavolo Tondo", "description": "Tavolo tondo per banchetti.", "available": True, "category": "Tavoli"},
+    {"name": "Tavolo Shabby Brown", "description": "Tavolo in legno stile shabby, colore marrone.", "available": True, "category": "Tavoli"},
+    {"name": "Tavolo Shabby Brown con cavalletti", "description": "Tavolo in legno stile shabby su cavalletti.", "available": True, "category": "Tavoli"},
+    {"name": "Tavolo Alto Tondo 80 cm", "description": "Tavolo alto tondo, diametro 80 cm.", "available": True, "category": "Tavoli"},
+
+    # --- Tavoli Curvi ---
+    {"name": "Tavolo Curvo Composizione S", "description": "Tavoli curvi in composizione a S.", "available": True, "category": "Tavoli Curvi"},
+    {"name": "Tavolo Curvo Circolare 12 m", "description": "Tavoli curvi in composizione circolare, diametro 12 metri.", "available": True, "category": "Tavoli Curvi"},
+    {"name": "Tavolo Curvo Circolare 8 m", "description": "Tavoli curvi in composizione circolare, diametro 8 metri.", "available": True, "category": "Tavoli Curvi"},
+
+    # --- Arredi ---
+    {"name": "Set Folder", "description": "Set di arredi Folder.", "available": True, "category": "Arredi"},
+    {"name": "Set Ferro Battuto", "description": "Set di arredi in ferro battuto.", "available": True, "category": "Arredi"},
+    {"name": "Set Vera", "description": "Set di arredi Vera.", "available": True, "category": "Arredi"},
+    {"name": "Set Country", "description": "Set di arredi stile country.", "available": True, "category": "Arredi"},
+    {"name": "Set Luigi XVI", "description": "Set di arredi stile Luigi XVI.", "available": True, "category": "Arredi"},
+    {"name": "Panca da Cerimonia", "description": "Panca per cerimonie.", "available": True, "category": "Arredi"},
+    {"name": "Bancarella Buffet", "description": "Bancarella per allestimento buffet.", "available": True, "category": "Arredi"},
+    {"name": "Stufa a Piramide", "description": "Stufa a piramide per esterni.", "available": True, "category": "Arredi"},
+    {"name": "Braciere Rame", "description": "Braciere in rame.", "available": True, "category": "Arredi"},
+
+    # --- Minuterie ---
+    {"name": "Vassoi", "description": "Vassoi per servizio.", "available": True, "category": "Minuterie"},
+    {"name": "Coppe Champagne", "description": "Coppe da champagne.", "available": True, "category": "Minuterie"},
+    {"name": "Cilindri", "description": "Cilindri decorativi.", "available": True, "category": "Minuterie"},
+    {"name": "Pumi", "description": "Pumi decorativi.", "available": True, "category": "Minuterie"},
+    {"name": "Tableau Mariage", "description": "Tableau per la disposizione degli invitati.", "available": True, "category": "Minuterie"},
 ]
+
 
 CONTACTS = [
     {
