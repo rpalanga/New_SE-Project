@@ -1,5 +1,6 @@
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from datetime import date
 
 from catalog.models import Category, Product
 from contacts.models import Contact, Client
@@ -82,35 +83,35 @@ CLIENTS = [
         "client_name": "John Doe",
         "client_email": "john.doe@example.com",
         "client_cell": "+1234567890",
-        "client_address": "123 Maple Street, Springfield, USA",
+        "event_date": date(2027, 1, 16),
         "message": "Looking forward to discussing the project.",
     },
     {
         "client_name": "Jane Smith",
         "client_email": "jane.smith@example.com",
         "client_cell": "+9876543210",
-        "client_address": "456 Elm Street, Metropolis, USA",
+        "event_date": date(2027, 2, 14),
         "message": "Please provide an update on the proposal.",
     },
     {
         "client_name": "Michael Johnson",
         "client_email": "michael.johnson@example.com",
-        "client_cell": "+1122334455",
-        "client_address": "789 Oak Avenue, Gotham City, USA",
+        "client_cell": "",
+        "event_date": date(2027, 3, 20),
         "message": "Can we schedule a meeting next week?",
     },
     {
         "client_name": "Emily Davis",
         "client_email": "emily.davis@example.com",
         "client_cell": "+2233445566",
-        "client_address": "101 Pine Street, Star City, USA",
+        "event_date": date(2027, 5, 8),
         "message": "Thank you for the quick response.",
     },
     {
         "client_name": "Chris Wilson",
         "client_email": "chris.wilson@example.com",
         "client_cell": "+3344556677",
-        "client_address": "202 Cedar Drive, Central City, USA",
+        "event_date": date(2027, 6, 12),
         "message": "Please send over the final contract.",
     },
 ]

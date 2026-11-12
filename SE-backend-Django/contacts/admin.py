@@ -13,7 +13,7 @@ class ContactAdmin(admin.ModelAdmin):
 
 @admin.register(Client)
 class ClientAdmin(admin.ModelAdmin):
-    list_display = ["id", "client_name", "client_email", "client_cell", "client_address", "created_at"]
+    list_display = ["id", "client_name", "client_email", "client_cell", "event_date", "created_at"]
     list_filter = ["created_at"]
     search_fields = ["client_name", "client_email"]
     ordering = ["-created_at"]

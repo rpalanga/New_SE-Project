@@ -9,4 +9,4 @@ class ContactSerializer(serializers.ModelSerializer):
 class ClientSerializer(serializers.ModelSerializer):
     class Meta:
         model = Client
-        fields = ['id', 'client_name', 'client_email', 'client_cell', 'client_address', 'message', 'created_at', 'updated_at']
+        fields = ['id', 'client_name', 'client_email', 'client_cell', 'event_date', 'message', 'created_at', 'updated_at']
