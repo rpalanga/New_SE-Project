@@ -1,12 +1,49 @@
 from rest_framework import serializers
 from .models import Client,Contact
+from django.core.validators import RegexValidator
+from django.utils import timezone
+
+
+cell_validator = RegexValidator(
+    regex = r'^\+?[0-9\s\-]+$',
+    message= 'Il cellulare può contenere solo numeri, spazi, trattini e un + iniziale',
+    code= 'invalid_cell'
+)
 
 class ContactSerializer(serializers.ModelSerializer):
     class Meta:
         model = Contact
         fields = ['id', 'name', 'email', 'cell', 'address', 'created_at', 'updated_at']
-        
+        extra_kwargs ={
+            'cell':{'validators':[cell_validator]}
+        }
 class ClientSerializer(serializers.ModelSerializer):
+    website = serializers.CharField(required=False, allow_blank=True, write_only=True)
+    
+    
     class Meta:
         model = Client
-        fields = ['id', 'client_name', 'client_email', 'client_cell', 'event_date', 'message', 'created_at', 'updated_at']
+        fields = ['id', 'client_name', 'client_email', 'client_cell', 'event_date', 'message', 'created_at', 'updated_at', 'website']
+        read_only_fields = ['id', 'created_at', 'updated_at']
+        extra_kwargs = {
+            'client_cell':{'validators':[cell_validator]}
+        }
+        
+    def validate_event_date(self, value):
+        today = timezone.localdate()
+        if value < today:
+            raise serializers.ValidationError("Data dell'evento non può essere nel passato")
+        return value
+    
+    def validate_website(self, value):
+        if value:
+            raise serializers.ValidationError('Dati non validi')
+        return value
+    
+    def create(self, validated_data):
+        validated_data.pop('website', None)
+        return super().create(validated_data)
+        
+
+    
+            
