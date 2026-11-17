@@ -147,3 +147,8 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Email
+EMAIL_BACKEND = env('EMAIL_BACKEND', default="django.core.mail.backends.console.EmailBackend")
+DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default="noreply@prova.it") 
+ADMIN_EMAIL = env.list('ADMIN_EMAIL')
