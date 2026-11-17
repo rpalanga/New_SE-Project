@@ -63,6 +63,12 @@ MIDDLEWARE = [
 ]
 CORS_ALLOWED_ORIGINS = env.list('CORS_ALLOWED_ORIGINS')
 
+REST_FRAMEWORK = {
+    'DEFAULT_THROTTLE_RATES':{
+        'clients': '5/min'
+    }
+}
+
 ROOT_URLCONF = 'config.urls'
 
 TEMPLATES = [

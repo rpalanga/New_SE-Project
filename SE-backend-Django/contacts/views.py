@@ -3,6 +3,7 @@ from rest_framework.response import Response
 from .models import Contact, Client
 from .serializers import ContactSerializer, ClientSerializer
 from rest_framework import status
+from rest_framework.throttling import ScopedRateThrottle
 
 
 class ContactListView(APIView):
@@ -12,6 +13,8 @@ class ContactListView(APIView):
         return Response({'success': True, 'results':serializer.data})
 
 class ClientCreateView(APIView):
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'clients'
     def post(self, request):
         serializer = ClientSerializer(data=request.data)
         if serializer.is_valid():
