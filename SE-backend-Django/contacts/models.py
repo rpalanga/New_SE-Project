@@ -1,4 +1,6 @@
 from django.db import models
+from catalog.models import Product
+from django.core.validators import MinValueValidator
 
 class Contact(models.Model):
     name = models.CharField(max_length=255)
@@ -31,3 +33,30 @@ class Client(models.Model):
     def __str__(self):
         return f"{self.client_name} {self.client_email}"
     
+    
+class ClientItem(models.Model):
+    client = models.ForeignKey(
+        Client,
+        on_delete=models.CASCADE,
+        related_name="items",
+    )
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.PROTECT,
+        related_name="client_items",
+    )
+    quantity = models.PositiveIntegerField(validators=[MinValueValidator(1)])
+    
+    
+    class Meta:
+        verbose_name = "prodotto richiesto"
+        verbose_name_plural = "prodotti richiesti"
+        constraints = [ 
+            models.UniqueConstraint(
+                fields=["client", "product"],
+                name="unique_product_per_client",
+                    ),
+                ]
+        
+    def __str__(self):
+        return f"{self.product} x {self.quantity}"

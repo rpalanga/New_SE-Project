@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Client, Contact
+from .models import Client, Contact, ClientItem
 
 
 @admin.register(Contact)
@@ -11,6 +11,10 @@ class ContactAdmin(admin.ModelAdmin):
     date_hierarchy = "created_at"
 
 
+class ClientItemInline(admin.TabularInline):
+    model = ClientItem
+    extra = 0
+    
 @admin.register(Client)
 class ClientAdmin(admin.ModelAdmin):
     list_display = ["id", "client_name", "client_email", "client_cell", "event_date", "created_at"]
@@ -18,9 +22,14 @@ class ClientAdmin(admin.ModelAdmin):
     search_fields = ["client_name", "client_email"]
     ordering = ["-created_at"]
     date_hierarchy = "created_at"
+    inlines = [ClientItemInline]
     
     def has_add_permission(self, request):
         return False
     
     def has_change_permission(self, request, obj =None):
         return False
+    
+
+    
+
