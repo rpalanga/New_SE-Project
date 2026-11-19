@@ -23,6 +23,16 @@ class ClientCreateView(APIView):
         serializer = ClientSerializer(data=request.data)
         if serializer.is_valid():
             client = serializer.save()
+            items = client.items.select_related('product')
+            
+            if items:
+                elenco_items = "\n".join(
+                    f"- {item.product.code} {item.product.name} x {item.quantity}"
+                    for item in items
+                )
+            else:
+                elenco_items = "Non è stato indicato nessun prodotto "
+                
             email = EmailMessage(
                 subject= f"Nuova Richiesta: {client.client_name}",
                 body = (
@@ -31,6 +41,7 @@ class ClientCreateView(APIView):
                     f"Numero di Telefono: {client.client_cell or 'non indicato'}\n"
                     f"Data Evento: {client.event_date:%d/%m/%Y}\n"
                     f"Messaggio: {client.message}\n"
+                    f"\nProdotti richiesti:\n{elenco_items}\n"
                 ),
                 to=settings.ADMIN_EMAIL,
                 reply_to=[client.client_email],
