@@ -1,0 +1,26 @@
+{# -translate-x-full = nascosta a sinistra su mobile; sm:translate-x-0 = sempre visibile da sm in su #}
+{# Variante B: sidebar SCURA (slate-800); niente border-r, il contrasto con la pagina chiara basta #}
+<aside id="sidebar" aria-label="Sidebar"
+       class="fixed top-0 left-0 z-40 h-screen w-64 -translate-x-full bg-slate-800 pt-16 transition-transform sm:translate-x-0">
+  <div class="h-full overflow-y-auto px-3 py-4">
+    {# url_name della rotta corrente: serve a evidenziare la voce attiva #}
+    {% with current=request.resolver_match.url_name %}
+    {# text-slate-400 sulla lista: tutte le voci partono grigio chiaro su fondo scuro #}
+    <ul class="space-y-1 font-medium text-slate-400">
+      <li>
+        {# Voce attiva: sfondo slate-700 + testo indigo-100; al passaggio le voci schiariscono #}
+        <a href="{% url 'dashboard:home' %}"
+           class="block rounded-lg px-3 py-2 hover:bg-slate-700 hover:text-slate-100 {% if current == 'home' %}bg-slate-700 text-indigo-100{% endif %}">
+          Dashboard
+        </a>
+      </li>
+      {# Giorni 7-9: al posto di "#" metterai {% url 'dashboard:category_list' %} ecc. #}
+      <li><a href="#" class="block rounded-lg px-3 py-2 hover:bg-slate-700 hover:text-slate-100">Categorie</a></li>
+      <li><a href="#" class="block rounded-lg px-3 py-2 hover:bg-slate-700 hover:text-slate-100">Prodotti</a></li>
+      <li><a href="#" class="block rounded-lg px-3 py-2 hover:bg-slate-700 hover:text-slate-100">Richieste clienti</a></li>
+      <li><a href="#" class="block rounded-lg px-3 py-2 hover:bg-slate-700 hover:text-slate-100">Rubrica</a></li>
+      <li><a href="#" class="block rounded-lg px-3 py-2 hover:bg-slate-700 hover:text-slate-100">Recapiti</a></li>
+    </ul>
+    {% endwith %}
+  </div>
+</aside>

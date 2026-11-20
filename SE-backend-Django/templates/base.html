@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {# Ogni pagina può cambiare il titolo; il suffisso resta fisso #}
+  {# Tienilo su UNA riga: se il formattatore lo spezza, il titolo prende spazi e a capo #}
+  <title>{% block title %}Dashboard{% endblock %} · Saponari Eventi</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+{# Variante B: pagina CHIARA (slate-100, testo slate-800); lo scuro è solo nella sidebar #}
+<body class="bg-slate-100 text-slate-800 antialiased">
+
+  {% include "partials/navbar.html" %}
+  {% include "partials/sidebar.html" %}
+
+  {# sm:ml-64 = su schermi >= sm lascia lo spazio della sidebar fissa (w-64) #}
+  {# pt-20 = spazio per la navbar fissa in alto #}
+  <main class="p-4 pt-20 sm:ml-64">
+    {% block content %}{% endblock %}
+  </main>
+
+  {# Il JS di Flowbite va alla fine del body: legge gli attributi data-* già presenti nella pagina #}
+  <script src="{% static 'js/flowbite.min.js' %}"></script>
+</body>
+</html>

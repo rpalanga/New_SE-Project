@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{# Riempie il blocco del titolo definito in base.html #}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+  <h1 class="mb-4 text-2xl font-bold">Benvenuto</h1>
+  {# Card: slate-50 invece di bianco puro per stancare meno gli occhi; rounded-lg (non "roundend") #}
+  <div class="rounded-lg border border-slate-200 bg-slate-50 p-6 shadow-sm">
+    Layout di prova della dashboard.
+    {# Esempio di bottone principale della variante B: indigo-600, più scuro al passaggio #}
+    <div class="mt-4">
+      <a href="#" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-indigo-50 hover:bg-indigo-700">Nuovo prodotto</a>
+    </div>
+  </div>
+{% endblock %}
