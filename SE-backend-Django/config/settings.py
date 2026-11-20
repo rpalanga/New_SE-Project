@@ -142,6 +142,9 @@ MEDIA_URL = '/storage/'
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+# Cartelle static "di progetto", oltre a quelle dentro le app.
+# Django le usa con runserver (DEBUG) e con collectstatic (che ci servirà con Docker).
+STATICFILES_DIRS = [BASE_DIR / 'static']
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

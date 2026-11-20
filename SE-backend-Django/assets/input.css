@@ -1,0 +1,15 @@
+/* 1. Tailwind. source(none) spegne la ricerca automatica:
+      decidiamo noi dove cercare le classi (così Tailwind non legge .venv, media, ecc.) */
+@import "tailwindcss" source(none);
+
+/* 2. Tema di Flowbite v4: colori e variabili usati dai suoi componenti */
+@import "flowbite/src/themes/default";
+
+/* 3. Plugin di Flowbite (stili di form, tooltip, ecc.) */
+@plugin "flowbite/plugin";
+
+/* 4. Dove cercare le classi. I percorsi sono RELATIVI A QUESTO FILE (assets/) */
+@source "../templates";            /* template del progetto (DIRS) */
+@source "../*/templates";          /* eventuali template dentro le app */
+@source "../*/forms.py";           /* giorno 7: classi Tailwind messe nei widget dei form */
+@source "../node_modules/flowbite"; /* classi usate dal JS di Flowbite (dropdown, drawer) */
