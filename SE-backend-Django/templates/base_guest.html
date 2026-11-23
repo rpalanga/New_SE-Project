@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {# Stesso schema di base.html: titolo variabile + suffisso fisso, su UNA riga #}
+  <title>{% block title %}Accedi{% endblock %} · Saponari Eventi</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+{# Variante B: stesso sfondo chiaro della dashboard #}
+<body class="bg-slate-100 text-slate-800 antialiased">
+  {# flex + min-h-screen + items/justify-center = contenuto centrato in mezzo allo schermo #}
+  <main class="flex min-h-screen items-center justify-center px-4">
+    {% block content %}{% endblock %}
+  </main>
+  {# Niente JS di Flowbite: qui non ci sono dropdown né drawer #}
+</body>
+</html>

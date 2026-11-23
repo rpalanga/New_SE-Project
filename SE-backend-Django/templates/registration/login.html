@@ -1,0 +1,63 @@
+{% extends "base_guest.html" %}
+
+{% block title %}Accedi{% endblock %}
+
+{% block content %}
+  {# Card stile "Sign in" di Flowbite, colori variante B #}
+  <div class="w-full max-w-sm rounded-lg border border-slate-200 bg-slate-50 p-6 shadow-sm">
+    <h1 class="mb-1 text-xl font-bold">Accedi alla dashboard</h1>
+    <p class="mb-6 text-sm text-slate-500">Saponari Eventi · area riservata</p>
+
+    {# Credenziali sbagliate: l'errore NON è di un campo, arriva in non_field_errors #}
+    {% if form.non_field_errors %}
+      <div class="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800" role="alert">
+        {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'login' %}" class="space-y-4">
+      {# Obbligatorio in ogni POST: senza, Django risponde 403 CSRF #}
+      {% csrf_token %}
+
+      {# --- Campo username: scritto a mano per poter usare le classi Tailwind --- #}
+      <div>
+        <label for="{{ form.username.id_for_label }}" class="mb-1 block text-sm font-medium">Nome utente</label>
+        {# value = quello che l'utente aveva scritto, così dopo un errore non deve riscriverlo #}
+        {# bordo rosso se il campo ha errori, altrimenti grigio #}
+        <input type="text"
+               name="{{ form.username.html_name }}"
+               id="{{ form.username.id_for_label }}"
+               value="{{ form.username.value|default:'' }}"
+               autocomplete="username" required autofocus
+               class="block w-full rounded-lg border p-2.5 text-sm focus:border-indigo-500 focus:ring-indigo-500 {% if form.username.errors %}border-red-400 bg-red-50{% else %}border-slate-300 bg-white{% endif %}">
+        {% for error in form.username.errors %}
+          <p class="mt-1 text-sm text-red-700">{{ error }}</p>
+        {% endfor %}
+      </div>
+
+      {# --- Campo password: MAI rimettere il value (non si rimanda la password al browser) --- #}
+      <div>
+        <label for="{{ form.password.id_for_label }}" class="mb-1 block text-sm font-medium">Password</label>
+        <input type="password"
+               name="{{ form.password.html_name }}"
+               id="{{ form.password.id_for_label }}"
+               autocomplete="current-password" required
+               class="block w-full rounded-lg border p-2.5 text-sm focus:border-indigo-500 focus:ring-indigo-500 {% if form.password.errors %}border-red-400 bg-red-50{% else %}border-slate-300 bg-white{% endif %}">
+        {% for error in form.password.errors %}
+          <p class="mt-1 text-sm text-red-700">{{ error }}</p>
+        {% endfor %}
+      </div>
+
+      {# next = pagina protetta da cui eri stato rimandato qui (es. /dashboard/). Dopo il login ci torni #}
+      <input type="hidden" name="next" value="{{ next }}">
+
+      {# Bottone principale variante B #}
+      <button type="submit"
+              class="w-full rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-indigo-50 hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300">
+        Accedi
+      </button>
+
+      {# Giorno 9: link "Password dimenticata?" verso il reset password #}
+    </form>
+  </div>
+{% endblock %}

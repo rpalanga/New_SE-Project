@@ -1,15 +1,12 @@
 {# Variante B: navbar chiara (slate-50) con bordo sottile slate-200 #}
 <nav class="fixed top-0 z-50 w-full border-b border-slate-200 bg-slate-50">
   <div class="flex items-center justify-between px-3 py-3 lg:px-5">
-
     <div class="flex items-center gap-3">
       {# Bottone hamburger: solo su mobile (sm:hidden). Apre/chiude il drawer con id="sidebar" #}
-      <button type="button"
-              data-drawer-target="sidebar" data-drawer-toggle="sidebar" aria-controls="sidebar"
-              class="inline-flex items-center rounded-lg p-2 text-slate-500 hover:bg-slate-200 sm:hidden">
+      <button type="button" data-drawer-target="sidebar" data-drawer-toggle="sidebar" aria-controls="sidebar" class="inline-flex items-center rounded-lg p-2 text-slate-500 hover:bg-slate-200 sm:hidden">
         <span class="sr-only">Apri menu</span>
         <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+          <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>
       <a href="{% url 'dashboard:home' %}" class="text-xl font-semibold text-slate-800">Saponari Eventi</a>
@@ -17,20 +14,25 @@
 
     {# Menu utente: il bottone apre il pannello con id="user-menu" #}
     <div class="relative">
-      <button type="button" data-dropdown-toggle="user-menu"
-              class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200">
-        {# user arriva dal context processor auth; per ora può essere anonimo #}
-        {{ user.get_username|default:"Ospite" }}
+      <button type="button" data-dropdown-toggle="user-menu" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200">
+        {# Ora la dashboard è protetta: user è sempre loggato, il default "Ospite" non serve più #}
+        {{ user.get_username }}
       </button>
       {# hidden = chiuso all'avvio; il JS di Flowbite lo mostra/nasconde al clic #}
       <div id="user-menu" class="z-50 hidden w-44 rounded-lg border border-slate-200 bg-slate-50 shadow-sm">
         <ul class="py-2 text-sm text-slate-700">
-          <li><a href="#" class="block px-4 py-2 hover:bg-slate-100">Profilo</a></li>
-          {# 6c: qui ci sarà il <form method="post"> per il logout #}
-          <li><span class="block px-4 py-2 text-slate-400">Logout (6c)</span></li>
+          <li>
+            <a href="#" class="block px-4 py-2 hover:bg-slate-100">Profilo</a>
+          </li>
+          <li>
+            {# Logout = POST (Django 5): un form con il solo bottone, stilizzato come le altre voci #}
+            <form method="post" action="{% url 'logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="block w-full px-4 py-2 text-left hover:bg-slate-100">Esci</button>
+            </form>
+          </li>
         </ul>
       </div>
     </div>
-
   </div>
 </nav>

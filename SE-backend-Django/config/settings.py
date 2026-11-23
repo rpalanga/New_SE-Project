@@ -155,3 +155,12 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 EMAIL_BACKEND = env('EMAIL_BACKEND', default="django.core.mail.backends.console.EmailBackend")
 DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default="noreply@prova.it") 
 ADMIN_EMAIL = env.list('ADMIN_EMAIL')
+
+
+# Autenticazione dashboard
+# Quando l'utente non è loggato
+LOGIN_URL = 'login'
+#Dove va quando il login è riuscito
+LOGIN_REDIRECT_URL = 'dashboard:home'
+#Mentre dopo il logout
+LOGOUT_REDIRECT_URL = 'login'
