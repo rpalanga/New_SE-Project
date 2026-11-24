@@ -1,9 +1,11 @@
+from datetime import date, timedelta
+
 from django.core.management.base import BaseCommand
 from django.db import transaction
-from datetime import date
+from django.utils import timezone
 
 from catalog.models import Category, Product
-from contacts.models import Contact, Client
+from contacts.models import Contact, Client, ClientItem
 
 CATEGORIES = [("Sedie", "SE"),
               ("Tavoli", "TA"),
@@ -80,39 +82,58 @@ CONTACTS = [
 
 CLIENTS = [
     {
-        "client_name": "John Doe",
-        "client_email": "john.doe@example.com",
-        "client_cell": "+1234567890",
-        "event_date": date(2027, 1, 16),
-        "message": "Looking forward to discussing the project.",
+        "client_name": "Giulia Bianchi",
+        "client_email": "giulia.bianchi@example.com",
+        "client_cell": "3331234567",
+        "event_date": date(2027, 6, 12),
+        "message": "Buongiorno, ci sposiamo a giugno.\nVorremmo sedie chiavarine e tavoli tondi per 120 invitati.",
+        "items": [("Sedia Chiavarina Oro", 120), ("Tavolo Tondo", 12), ("Tableau Mariage", 1)],
+        "days_ago": 1,
     },
     {
-        "client_name": "Jane Smith",
-        "client_email": "jane.smith@example.com",
-        "client_cell": "+9876543210",
-        "event_date": date(2027, 2, 14),
-        "message": "Please provide an update on the proposal.",
-    },
-    {
-        "client_name": "Michael Johnson",
-        "client_email": "michael.johnson@example.com",
+        "client_name": "Marco Esposito",
+        "client_email": "marco.esposito@example.com",
         "client_cell": "",
         "event_date": date(2027, 3, 20),
-        "message": "Can we schedule a meeting next week?",
+        "message": "Salve, per una cena aziendale all'aperto servono anche delle stufe. È possibile la consegna?",
+        "items": [("Tavolo Tecnico Rettangolare", 8), ("Sedia Folder", 60), ("Stufa a Piramide", 4)],
+        "days_ago": 3,
     },
     {
-        "client_name": "Emily Davis",
-        "client_email": "emily.davis@example.com",
-        "client_cell": "+2233445566",
+        "client_name": "Anna Russo",
+        "client_email": "anna.russo@example.com",
+        "client_cell": "3479876543",
         "event_date": date(2027, 5, 8),
-        "message": "Thank you for the quick response.",
+        "message": "Vorrei un preventivo per un set country per la festa di compleanno di mia figlia.",
+        "items": [("Set Country", 2)],
+        "days_ago": 6,
     },
     {
-        "client_name": "Chris Wilson",
-        "client_email": "chris.wilson@example.com",
-        "client_cell": "+3344556677",
-        "event_date": date(2027, 6, 12),
-        "message": "Please send over the final contract.",
+        "client_name": "Luca Verdi",
+        "client_email": "luca.verdi@example.com",
+        "client_cell": "3201122334",
+        "event_date": date(2027, 2, 14),
+        "message": "Mi servono informazioni sui tavoli curvi per un evento a San Valentino.",
+        "items": [("Tavolo Curvo Composizione S", 1), ("Sedia Ghost", 30)],
+        "days_ago": 10,   # più vecchia di 7 giorni → NON conta tra le nuove
+    },
+    {
+        "client_name": "Sara Colombo",
+        "client_email": "sara.colombo@example.com",
+        "client_cell": "",
+        "event_date": date(2027, 1, 16),
+        "message": "Avete disponibilità di coppe champagne per un brindisi di 80 persone?",
+        "items": [("Coppe Champagne", 80), ("Vassoi", 6), ("Tavolo Alto Tondo 80 cm", 5)],
+        "days_ago": 20,
+    },
+    {
+        "client_name": "Paolo Gallo",
+        "client_email": "paolo.gallo@example.com",
+        "client_cell": "3395566778",
+        "event_date": date(2027, 4, 2),
+        "message": "Solo una domanda: fate anche il montaggio?",
+        "items": [],      # richiesta senza prodotti: deve funzionare anche così
+        "days_ago": 30,
     },
 ]
 
@@ -125,10 +146,10 @@ class Command(BaseCommand):
     @transaction.atomic
     def handle(self, *args, **options):
         if options['reset']:
+            Client.objects.all().delete()
             Product.all_objects.all().delete()
             Category.objects.all().delete()
             Contact.objects.all().delete()
-            Client.objects.all().delete()
             self.stdout.write('Tabelle Svuotate')
             
         categories = {}
@@ -138,9 +159,9 @@ class Command(BaseCommand):
                 code=code
                 )
             
-            
+        products = {}    
         for data in PRODUCTS:
-            Product.objects.create(
+            products[data['name']] = Product.objects.create(
                 name=data['name'],
                 description=data['description'],
                 available=data['available'],
@@ -150,13 +171,28 @@ class Command(BaseCommand):
         for data in CONTACTS:
             Contact.objects.create(**data)
             
+        now = timezone.now()   
         for data in CLIENTS:
-            Client.objects.create(**data)
+            data = dict(data)
+            items = data.pop('items')
+            days_ago = data.pop('days_ago')
+            
+            client = Client.objects.create(**data)
+            
+            Client.objects.filter(pk=client.pk).update(created_at=now - timedelta(days=days_ago))
+            
+            for product_name,quantity in items:
+                ClientItem.objects.create(
+                    client=client,
+                    product=products[product_name],
+                    quantity=quantity,
+                )
             
         self.stdout.write(self.style.SUCCESS(
             f'Creati: {Category.objects.count()} categorie, '
             f'{Product.objects.count()} prodotti, '
             f'{Contact.objects.count()} contatti, '
-            f'{Client.objects.count()} richieste clienti'
+            f'{Client.objects.count()} richieste clienti, '
+            f'{ClientItem.objects.count()} righe prodotto'
         ))
             
