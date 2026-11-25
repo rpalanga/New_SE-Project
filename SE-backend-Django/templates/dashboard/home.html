@@ -5,6 +5,8 @@
 {% block title %}Home{% endblock %}
 
 {% block content %}
+  {# Stampa un input nascosto con il token CSRF: il JavaScript lo legge per i suoi POST #}
+  {% csrf_token %}
   <h1 class="mb-2 text-center text-2xl font-bold">Bentornato {{ user.get_username }}</h1>
 
   {# Griglia: 1 colonna su mobile, 3 colonne da lg in su.                       #}
@@ -35,12 +37,22 @@
             <button type="button"
                     data-modal-target="richiesta-modal-{{ client.pk }}"
                     data-modal-toggle="richiesta-modal-{{ client.pk }}"
+                    {% if not client.read_at %}data-read-url="{% url 'dashboard:client_mark_read' client.pk %}"{% endif %}
                     class="block w-full rounded-lg px-2 py-3 text-left hover:bg-slate-100">
               {# Dentro un button solo elementi "in linea": span (con block/flex), non p o div #}
               {# NB: nei commenti niente tag con le parentesi angolari, il linter HTML li legge come veri #}
               {# Riga 1: nome a sinistra, data evento a destra #}
               <span class="flex items-center justify-between gap-4">
-                <span class="font-medium">{{ client.client_name }}</span>
+                {# min-w-0 = il nome può accorciarsi (truncate) invece di spingere fuori la data #}
+                <span class="flex min-w-0 items-center gap-2">
+                  {# Pallino "non letta". Se già letta: invisible (NON hidden) = non si vede ma occupa  #}
+                  {# lo spazio, così i nomi restano allineati. data-unread-dot = lo trova il JavaScript #}
+                  <span data-unread-dot class="size-2 shrink-0 rounded-full bg-indigo-600 {% if client.read_at %}invisible{% endif %}"></span>
+                  {# sr-only = testo solo per gli screen reader #}
+                  {% if not client.read_at %}<span data-unread-label class="sr-only">Non letta</span>{% endif %}
+                  {# Non letta = nome in grassetto e più scuro; letta = normale e più chiaro #}
+                  <span data-client-name class="truncate {% if client.read_at %}font-medium text-slate-600{% else %}font-semibold text-slate-900{% endif %}">{{ client.client_name }}</span>
+                </span>
                 {# date:"d/m/Y" = formato italiano gg/mm/aaaa; shrink-0 = la data non va mai a capo #}
                 <span class="shrink-0 text-sm text-slate-500">Evento: {{ client.event_date|date:"d/m/Y" }}</span>
               </span>
@@ -163,18 +175,52 @@
             <dt class="text-sm text-slate-500">Categorie</dt>
             <dd class="text-lg font-bold">{{ categories_count }}</dd>
           </div>
-         {# Variante A: richieste arrivate negli ultimi new_request_days giorni (giorno 8 → non lette) #}
+                   {# Variante B: richieste mai aperte (read_at vuoto). Scende quando apri una modale. #}
+          {# id="unread-count" = il JavaScript aggiorna questo numero senza ricaricare la pagina #}
           <div class="flex items-center justify-between rounded-lg bg-slate-100 px-3 py-2">
-            {# block = la seconda riga va a capo sotto l'etichetta, più piccola e chiara #}
-            <dt class="text-sm text-slate-500">Nuove richieste
-              <span class="block text-xs text-slate-400">ultimi {{ new_request_days }} giorni</span>
-            </dt>
-            {# indigo solo se c'è almeno una richiesta nuova: con 0 resta del colore normale #}
-            <dd class="text-lg font-bold {% if new_clients_count %}text-indigo-600{% endif %}">{{ new_clients_count }}</dd>
+            <dt class="text-sm text-slate-500">Da leggere</dt>
+            {# indigo solo se ce n'è almeno una: con 0 resta del colore normale #}
+            <dd id="unread-count" class="text-lg font-bold {% if unread_clients_count %}text-indigo-600{% endif %}">{{ unread_clients_count }}</dd>
           </div>
         </dl>
       </section>
 
     </div>
   </div>
+{% endblock %}
+{% block scripts %}
+  <script>
+    // Il token CSRF stampato in cima alla pagina: senza, Django rifiuta il POST (403)
+    const csrfToken = document.querySelector("[name=csrfmiddlewaretoken]").value;
+
+    // Tutti i bottoni delle richieste NON lette (solo loro hanno data-read-url)
+    document.querySelectorAll("[data-read-url]").forEach((button) => {
+      // { once: true } = l'ascoltatore si toglie da solo dopo il primo clic:
+      // riaprendo la stessa modale non rifacciamo la chiamata
+      button.addEventListener("click", async () => {
+        // dataset.readUrl = il valore di data-read-url
+        const response = await fetch(button.dataset.readUrl, {
+          method: "POST",
+          headers: { "X-CSRFToken": csrfToken },
+        });
+        // Solo 204 = segnata davvero. (Se la sessione è scaduta arriverebbe la pagina di login: non tocchiamo nulla)
+        if (response.status !== 204) return;
+
+        // Pallino: invisible lo nasconde ma tiene lo spazio (nomi allineati)
+        button.querySelector("[data-unread-dot]").classList.add("invisible");
+        // Testo per screen reader: non serve più (?. = se non c'è, non fa nulla)
+        button.querySelector("[data-unread-label]")?.remove();
+        // Nome: da "non letta" (grassetto, scuro) a "letta" (normale, chiaro)
+        const name = button.querySelector("[data-client-name]");
+        name.classList.remove("font-semibold", "text-slate-900");
+        name.classList.add("font-medium", "text-slate-600");
+
+        // Contatore "Da leggere": meno uno (mai sotto zero); a 0 torna del colore normale
+        const counter = document.getElementById("unread-count");
+        const remaining = Math.max(0, Number(counter.textContent) - 1);
+        counter.textContent = remaining;
+        if (remaining === 0) counter.classList.remove("text-indigo-600");
+      }, { once: true });
+    });
+  </script>
 {% endblock %}

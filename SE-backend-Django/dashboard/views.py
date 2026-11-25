@@ -1,5 +1,3 @@
-from datetime import timedelta
-
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib import messages
 from django.shortcuts import redirect
@@ -9,6 +7,8 @@ from django.utils import timezone
 from django.urls import reverse_lazy 
 
 from django.views.generic import TemplateView, ListView, CreateView, UpdateView, DeleteView
+from django.views import View
+from django.http import HttpResponse
 
 from .forms import CategoryForm 
 
@@ -18,7 +18,7 @@ from contacts.models import Client
 from django.contrib.messages.views import SuccessMessageMixin
 
 
-NEW_REQUEST_DAYS = 7
+
 
 # ricorda che LoginRequired va prima perchè deve controllare se l'user è loggato
 
@@ -32,16 +32,8 @@ class HomeView(LoginRequiredMixin, TemplateView):
 
         context["products_count"] = Product.objects.count()
         context["categories_count"] = Category.objects.count()
-        # since = il momento di 7 giorni fa (adesso meno la durata)
-        since = timezone.now() - timedelta(days=NEW_REQUEST_DAYS)
-
-        # __gte = "maggiore o uguale": richieste arrivate da "since" in poi → 1 query COUNT
-        context["new_clients_count"] = Client.objects.filter(
-            created_at__gte=since
-        ).count()
-
-        # passiamo il numeo dei giorni così non bisogna sengarlo a mano
-        context["new_request_days"] = NEW_REQUEST_DAYS
+        #'da leggere' richiesta mai aperte 
+        context["unread_clients_count"] = Client.objects.filter(read_at__isnull=True).count()
 
         # Le ultime 10 richieste collegando gli items ai clients riordinandoli dal più recente
         context["latest_clients"] = (
@@ -115,6 +107,18 @@ class CategoryDeleteView(LoginRequiredMixin, DeleteView):
             img.delete(save=False)
         messages.success(self.request, f'Categoria "{name}" eliminata.')
         return response
+    
+class ClientMarkReadView(LoginRequiredMixin, View):
+    # Solo Post segna come messaggio letto e cambia il DB, un GET non deve farlo
+    http_method_names = ['post']
+    
+    def post(self, request, pk):
+        # filter + update = 1 sola query UPDATE, senza caricare l'oggetto.
+        # read_at__isnull=True = la data si scrive solo la PRIMA volta (riaprendola non cambia).
+        # update() non chiama save() → updated_at non cambia: leggere non è modificare.
+        Client.objects.filter(pk=pk, read_at__isnull=True).update(read_at=timezone.now())
+        #204 = letto ma nessun contenuto da restituire
+        return HttpResponse(status=204)
     
         
     

@@ -39,5 +39,7 @@
 
   {# Il JS di Flowbite va alla fine del body: legge gli attributi data-* già presenti nella pagina #}
   <script src="{% static 'js/flowbite.min.js' %}"></script>
+  {# Blocco vuoto: le pagine che hanno bisogno di JavaScript proprio lo riempiono (es. la home) #}
+  {% block scripts %}{% endblock %}
 </body>
 </html>

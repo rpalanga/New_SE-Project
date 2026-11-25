@@ -13,4 +13,6 @@ urlpatterns = [
     path("categorie/<int:pk>/modifica/", views.CategoryUpdateView.as_view(), name="category_update"),
     # Solo POST (vedi http_method_names): ci arriva il form della modale di conferma
     path("categorie/<int:pk>/elimina/", views.CategoryDeleteView.as_view(), name="category_delete"),
+    # Solo POST (fetch dalla home): segna come letta la richiesta con questa pk
+    path("richieste/<int:pk>/letta/", views.ClientMarkReadView.as_view(), name="client_mark_read"),
 ]

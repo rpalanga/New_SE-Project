@@ -23,6 +23,8 @@ class Client(models.Model):
     event_date = models.DateField()
     client_cell = models.CharField(max_length=20, blank=True)
     message = models.TextField()
+     # Quando la richiesta è stata letta in dashboard (aperta la sua modale).
+    read_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     
