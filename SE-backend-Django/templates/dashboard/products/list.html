@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{# Tienilo su UNA riga: se il formattatore lo spezza, il titolo prende spazi e a capo #}
+{% block title %}Prodotti{% endblock %}
+
+{% block content %}
+  {# Intestazione: titolo a sinistra, bottone a destra (su mobile uno sotto l'altro) #}
+  <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    {# paginator.count = quanti prodotti corrispondono ai filtri attuali (tutte le pagine) #}
+    <h1 class="text-2xl font-bold">Prodotti <span class="text-base font-normal text-slate-500">({{ paginator.count }})</span></h1>
+    {# Passo 2: href diventerà url 'dashboard:product_create' #}
+    <a href="#" class="rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-medium text-indigo-50 hover:bg-indigo-700">+ Nuovo prodotto</a>
+  </div>
+
+  {# ===== Ricerca ===== #}
+  {# form GET = il testo finisce nell'URL (?q=...): niente CSRF, il link si può copiare #}
+  <form method="get" class="mb-3 flex gap-2">
+    {# Campo nascosto: la ricerca TIENE la categoria scelta con le pillole #}
+    {% if selected_category %}
+      <input type="hidden" name="categoria" value="{{ selected_category }}">
+    {% endif %}
+    {# type="search" = su mobile la tastiera mostra "Cerca"; value = il testo resta dopo l'invio #}
+    <input type="search" name="q" value="{{ search }}" placeholder="Cerca per nome o codice (es. folder, AR00)"
+           aria-label="Cerca prodotti"
+           class="block w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:ring-indigo-500">
+    {# Bottone solo icona: aria-label = il nome che legge lo screen reader (l'SVG è aria-hidden) #}
+    <button type="submit" aria-label="Cerca" class="shrink-0 rounded-lg bg-slate-700 px-4 py-2 text-slate-100 hover:bg-slate-600">
+      {# currentColor = l'icona prende il colore del testo del bottone (text-slate-100) #}
+      <svg class="size-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
+      </svg>
+    </button>
+  </form>
+
+  {# ===== Pillole categorie ===== #}
+  {# querystring categoria=... page=None = cambia la categoria, TIENE la ricerca (q), torna a pagina 1 #}
+  {# flex-wrap = su schermi stretti le pillole vanno a capo da sole #}
+  <nav aria-label="Categorie" class="mb-4 flex flex-wrap gap-2">
+    {# "Tutte": categoria=None TOGLIE il filtro; attiva quando non c'è nessuna categoria scelta #}
+    <a href="{% querystring categoria=None page=None %}"
+       class="rounded-full px-3 py-1 text-sm font-medium {% if not selected_category %}bg-indigo-600 text-indigo-50{% else %}border border-slate-300 bg-white text-slate-700 hover:bg-slate-100{% endif %}">
+      Tutte <span class="ml-1 text-xs opacity-75">{{ total_products }}</span>
+    </a>
+    {% for category in categories %}
+      {# pk è un numero, selected_category una stringa: stringformat:"s" li rende confrontabili #}
+      <a href="{% querystring categoria=category.pk page=None %}"
+         class="rounded-full px-3 py-1 text-sm font-medium {% if category.pk|stringformat:'s' == selected_category %}bg-indigo-600 text-indigo-50{% else %}border border-slate-300 bg-white text-slate-700 hover:bg-slate-100{% endif %}">
+        {{ category.name }} <span class="ml-1 text-xs opacity-75">{{ category.products_count }}</span>
+      </a>
+    {% endfor %}
+  </nav>
+
+  {# Se c'è una ricerca attiva: promemoria + link per toglierla (q=None) tenendo la categoria #}
+  {% if search %}
+    <p class="mb-3 text-sm text-slate-600">
+      Risultati per «{{ search }}» ·
+      <a href="{% querystring q=None page=None %}" class="font-medium text-indigo-600 hover:underline">Cancella ricerca</a>
+    </p>
+  {% endif %}
+
+  {# Card + overflow-x-auto = su schermi stretti scorre la TABELLA, non la pagina #}
+  <section class="overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 shadow-sm mb-4">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-slate-200 text-xs uppercase text-slate-500">
+        <tr>
+          <th scope="col" class="px-4 py-3">Immagine</th>
+          <th scope="col" class="px-4 py-3">Codice</th>
+          <th scope="col" class="px-4 py-3">Nome</th>
+          <th scope="col" class="px-4 py-3">Categoria</th>
+          <th scope="col" class="px-4 py-3">Stato</th>
+          <th scope="col" class="px-4 py-3 text-right">Azioni</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        {# products = SOLO i 10 della pagina corrente (la ListView ha già tagliato la lista) #}
+        {% for product in products %}
+          <tr class="hover:bg-slate-100">
+            <td class="px-4 py-3">
+              {# img facoltativa: .url solo se c'è un file #}
+              {% if product.img %}
+                <img src="{{ product.img.url }}" alt="{{ product.name }}" class="size-12 rounded-lg object-cover">
+              {% else %}
+                <span class="flex size-12 items-center justify-center rounded-lg bg-slate-200 text-xs text-slate-400">—</span>
+              {% endif %}
+            </td>
+            <td class="px-4 py-3 font-mono">{{ product.code }}</td>
+            <td class="whitespace-nowrap px-4 py-3 font-medium">{{ product.name }}</td>
+            {# product.category.name = nessuna query in più grazie a select_related #}
+            <td class="whitespace-nowrap px-4 py-3">{{ product.category.name }}</td>
+            <td class="px-4 py-3">
+              {# Badge: verde se disponibile, grigio se no #}
+              {% if product.available %}
+                <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800">Disponibile</span>
+              {% else %}
+                <span class="rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-medium text-slate-600">Non disponibile</span>
+              {% endif %}
+            </td>
+            <td class="whitespace-nowrap px-4 py-3 text-right">
+              {# Passo 2: Modifica → product_update; Passo 3: Elimina → modale (soft delete) #}
+              <a href="#" class="font-medium text-indigo-600 hover:underline">Modifica</a>
+              <a href="#" class="ml-3 font-medium text-red-600 hover:underline">Elimina</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            {# Messaggio diverso se si sta cercando #}
+            <td colspan="6" class="px-4 py-6 text-center text-slate-500">
+              {% if search %}Nessun prodotto trovato per «{{ search }}».{% else %}Nessun prodotto in questa categoria.{% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  {# ===== Paginazione: solo se le pagine sono più di una ===== #}
+  {% if is_paginated %}
+    {# querystring page=... = cambia SOLO la pagina e TIENE categoria e ricerca #}
+    <nav aria-label="Pagine" class="mt-4 flex items-center justify-between text-sm">
+      {# number = pagina corrente; num_pages = totale pagine #}
+      <span class="text-slate-500">Pagina {{ page_obj.number }} di {{ paginator.num_pages }}</span>
+      <div class="flex gap-2">
+        {% if page_obj.has_previous %}
+          <a href="{% querystring page=page_obj.previous_page_number %}"
+             class="rounded-lg border border-slate-300 bg-white px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">← Precedente</a>
+        {% endif %}
+        {% if page_obj.has_next %}
+          <a href="{% querystring page=page_obj.next_page_number %}"
+             class="rounded-lg border border-slate-300 bg-white px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">Successiva →</a>
+        {% endif %}
+      </div>
+    </nav>
+  {% endif %}
+{% endblock %}

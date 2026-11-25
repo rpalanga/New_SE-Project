@@ -121,7 +121,46 @@ class ClientMarkReadView(LoginRequiredMixin, View):
         return HttpResponse(status=204)
     
         
+# ======== Sezione Prodotti ========
+
+class ProductListView(LoginRequiredMixin, ListView):
+    template_name = "dashboard/products/list.html"
+    context_object_name = "products"
+    paginate_by = 10
     
+    def get_queryset(self):
+        # objects = solo prodotti NON cancellati (manager del soft delete).
+        # select_related("category") = JOIN: nome categoria nella STESSA query (senza, 1 query per riga)
+        queryset = Product.objects.select_related("category").order_by("code")
+        # request.GET = parametri dopo "?" nell'URL; get(..., "") = stringa vuota se manca.
+        # Li salvo in self per riusarli in get_context_data (pillola attiva, testo nel campo).
+        self.selected_category = self.request.GET.get("categoria","")
+        # strip toglie gli spazi
+        self.search = self.request.GET.get("q","").strip()
+        # isdigit filtro solo se è un numero 
+        if self.selected_category.isdigit():
+            queryset = queryset.filter(category_id=self.selected_category)
+            # icontains = "contiene", senza distinguere maiuscole/minuscole.
+            # Q(...) | Q(...) = OR: il nome contiene il testo OPPURE il codice lo contiene
+        if self.search:
+            queryset = queryset.filter(Q(name__icontains=self.search) | Q(code__icontains=self.search))
+        
+        return queryset
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["categories"] = (
+            Category.objects
+            .annotate(products_count=Count("products",
+            filter=Q(products__deleted_at__isnull=True)))
+            .order_by('name')
+            )
+        context["total_products"] = Product.objects.count()
+        context["selected_category"] = self.selected_category
+        context["search"] = self.search
+        return context
+        
+        
             
         
     
