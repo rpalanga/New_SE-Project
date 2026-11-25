@@ -27,7 +27,7 @@ class HomeView(LoginRequiredMixin, TemplateView):
     template_name = "dashboard/home.html"
 
     def get_context_data(self, **kwargs):
-
+        # super() = il contesto di base (view, ecc.); poi aggiungiamo i nostri dati
         context = super().get_context_data(**kwargs)
 
         context["products_count"] = Product.objects.count()
@@ -72,6 +72,7 @@ class CategoryCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
     form_class = CategoryForm
     template_name = "dashboard/categories/form.html"
     success_url = reverse_lazy("dashboard:category_list")
+    # super() = il contesto di base (view, ecc.); poi aggiungiamo i nostri dati
     success_message = 'Categoria "%(name)s" creata. '
     
     

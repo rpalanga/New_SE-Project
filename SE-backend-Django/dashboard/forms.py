@@ -4,6 +4,8 @@ from django.core.files.uploadedfile import UploadedFile
 from django.core.validators import FileExtensionValidator, RegexValidator
 from catalog.models import Category, Product
 
+# Classi Tailwind dei campi: costanti FUORI dalla classe, scritte una volta e riusate
+# (anche dal ProductForm nel giorno 8). input.css legge ../*/forms.py, quindi le classi vengono compilate.
 # focus:* = bordo e anello indigo quando il campo è attivo; disabled:* = aspetto "bloccato"
 INPUT_CLASSES = (
     "block w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-900 "
@@ -13,7 +15,7 @@ INPUT_CLASSES = (
 # file:* = stile del bottone "Scegli file" dentro l'input (stesso scuro della sidebar)
 FILE_CLASSES = (
     "block w-full cursor-pointer rounded-lg border border-slate-300 bg-white text-sm text-slate-900 "
-    "file:mr-4 file:border-0 file:bg-slate-800 file:px-4 file:py-2.5 file:text-slate-100 hover:file:bg-slate-700"
+    "file:mr-3 ml-3 file:border-0 file:bg-slate-800 file:px-4 file:py-2.5 file:text-slate-100 hover:file:bg-slate-700"
 )
 
 #GRANDEZZA MASSIMA IMG CARICABILE
@@ -25,7 +27,10 @@ code_validator = RegexValidator(
 )
 
 class CategoryForm(forms.ModelForm):
-    
+       # "code" dichiarato a mano: SOSTITUISCE quello generato dal modello, per aggiungere
+    # il validatore, il messaggio di "unique" e il widget con uppercase.
+    # Niente max_length: la regex {2,3} controlla già la lunghezza (altrimenti 4 lettere = DUE errori).
+    # maxlength nel widget = il browser non fa scrivere più di 3 caratteri.
     code = forms.CharField(
         label="Codice",
         validators=[code_validator],
