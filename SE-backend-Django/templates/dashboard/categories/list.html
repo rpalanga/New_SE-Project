@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Categorie{% endblock  %}
+
+{% block content %}
+  {# Intestazione: titolo a sinistra, bottone a destra (su mobile vanno uno sotto l'altro) #}
+  <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <h1 class="text-2xl font-bold">Categorie</h1>
+    {# Passo 3 (CreateView): href diventerà url 'dashboard:category_create' #}
+    <a href="{% url 'dashboard:category_create' %}" class="rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-medium text-indigo-50 hover:bg-indigo-700">+ Nuova categoria</a>
+  </div>
+
+  {# come nella dashboard superati tot elementi scrolling interno #}
+  <section class="max-h-[47.5rem] overflow-auto rounded-lg border border-slate-200 bg-slate-50 shadow-sm">
+    {# w-full = tabella larga quanto la card; text-left = intestazioni allineate a sinistra come le celle #}
+    <table class="w-full text-left text-sm">
+      {# Intestazione: sticky per non farlo scrollare #}
+      <thead class="sticky top-0 z-10 bg-slate-200 text-xs uppercase text-slate-500">
+        <tr>
+          <th scope="col" class="px-4 py-3">Immagine</th>
+          <th scope="col" class="px-4 py-3">Nome</th>
+          <th scope="col" class="px-4 py-3">Codice</th>
+          <th scope="col" class="px-4 py-3">Prodotti</th>
+          {# text-right = le azioni stanno sul bordo destro #}
+          <th scope="col" class="px-4 py-3 text-right">Azioni</th>
+        </tr>
+      </thead>
+      {# divide-y = linea sottile tra le righe (come nella lista richieste) #}
+      <tbody class="divide-y divide-slate-200">
+        {% for category in categories %}
+          <tr class="hover:bg-slate-100">
+            <td class="px-4 py-3">
+              {# img è facoltativa: .url esiste solo se c'è un file, altrimenti darebbe errore #}
+              {% if category.img %}
+                {# size-12 = 48x48px; object-cover = l'immagine riempie il quadrato senza deformarsi #}
+                <img src="{{ category.img.url }}" alt="{{ category.name }}" class="size-12 rounded-lg object-cover">
+              {% else %}
+                {# Segnaposto della stessa misura: le righe restano tutte alte uguali #}
+                <span class="flex size-12 items-center justify-center rounded-lg bg-slate-200 text-xs text-slate-400">—</span>
+              {% endif %}
+            </td>
+            {# whitespace-nowrap = il nome non va a capo (se serve, scorre la tabella) #}
+            <td class="whitespace-nowrap px-4 py-3 font-medium">{{ category.name }}</td>
+            {# font-mono = caratteri a larghezza fissa: i codici si leggono meglio #}
+            <td class="px-4 py-3 font-mono">{{ category.code }}</td>
+            {# products_count arriva da annotate() nella vista (solo prodotti non cancellati) #}
+            <td class="px-4 py-3">{{ category.products_count }}</td>
+            <td class="whitespace-nowrap px-4 py-3 text-right">
+              {# Passo 3: url 'dashboard:category_update' category.pk — Passo 5: modale di eliminazione #}
+              <a href="{% url 'dashboard:category_update' category.pk %}" class="font-medium text-indigo-600 hover:underline">Modifica</a>
+              <button type="button"
+                      data-modal-target="delete-modal-{{ category.pk }}"
+                      data-modal-toggle="delete-modal-{{ category.pk }}"
+                      class="ml-3 font-medium text-red-600 hover:underline">Elimina</button>
+            </td>
+          </tr>
+        {% empty %}
+          {# colspan="5" = la cella occupa tutte e 5 le colonne #}
+          <tr>
+            <td colspan="5" class="px-4 py-6 text-center text-slate-500">Nessuna categoria. Creane una con "+ Nuova categoria".</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {# ===== Modali di conferma eliminazione ===== #}
+  {% for category in categories %}
+    <div id="delete-modal-{{ category.pk }}" tabindex="-1" aria-hidden="true"
+         class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-4">
+      {# max-w-md = finestra piccola: è solo una domanda #}
+      <div class="w-full max-w-md rounded-lg border border-slate-200 bg-slate-50 p-6 text-center shadow-sm">
+        {% if category.products_count %}
+          {# Ha prodotti: spieghiamo perché non si può, senza bottone Elimina.             #}
+          {# (Se ha solo prodotti soft-deleted il conteggio è 0: lì blocca la vista con il messaggio rosso) #}
+          <h3 class="mb-2 text-lg font-semibold">Impossibile eliminare "{{ category.name }}"</h3>
+          <p class="mb-5 text-sm text-slate-600">
+            Contiene {{ category.products_count }} prodott{{ category.products_count|pluralize:"o,i" }}.
+            Spostal{{ category.products_count|pluralize:"o,i" }} in un'altra categoria o eliminal{{ category.products_count|pluralize:"o,i" }} prima.
+          </p>
+          <button type="button" data-modal-hide="delete-modal-{{ category.pk }}"
+                  class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">Ho capito</button>
+        {% else %}
+          <h3 class="mb-2 text-lg font-semibold">Eliminare "{{ category.name }}"?</h3>
+          <p class="mb-5 text-sm text-slate-600">L'operazione non si può annullare. Verrà cancellata anche l'immagine.</p>
+          {# Il form invia un POST alla DeleteView: il token CSRF è obbligatorio #}
+          <form method="post" action="{% url 'dashboard:category_delete' category.pk %}" class="flex justify-center gap-3">
+            {% csrf_token %}
+            {# data-modal-hide = chiude la modale senza fare nulla #}
+            <button type="button" data-modal-hide="delete-modal-{{ category.pk }}"
+                    class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">Annulla</button>
+            {# Rosso = azione distruttiva #}
+            <button type="submit"
+                    class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-red-50 hover:bg-red-700">Elimina</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+{% endblock %}

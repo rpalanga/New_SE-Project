@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if object %}Modifica Categorie{% else %}Nuova Categoria{% endif %}{% endblock  %}
+
+{% block content %}
+  {# max-w-2xl mx-auto = form centrato e non troppo largo su desktop #}
+  <div class="mx-auto max-w-2xl">
+    <div class="mb-4 flex items-center justify-between gap-4">
+      <h1 class="text-2xl font-bold">{% if object %}Modifica "{{ object.name }}"{% else %}Nuova categoria{% endif %}</h1>
+      <a href="{% url 'dashboard:category_list' %}" class="shrink-0 text-sm font-medium text-indigo-600 hover:underline">← Torna all'elenco</a>
+    </div>
+
+    <section class="rounded-lg border border-slate-200 bg-slate-50 p-6 shadow-sm">
+      {# enctype multipart = OBBLIGATORIO per inviare file: senza, l'immagine non arriva mai alla vista #}
+      {# novalidate = niente controlli del browser: vedi gli errori di Django (utile per provarli) #}
+      <form method="post" enctype="multipart/form-data" novalidate class="flex flex-col gap-5">
+        {# Token anti-CSRF: senza, Django rifiuta il POST con errore 403 #}
+        {% csrf_token %}
+
+        {# Errori non legati a un campo preciso (per ora nessuno, ma il posto c'è) #}
+        {% for error in form.non_field_errors %}
+          <p class="rounded-lg bg-red-50 p-3 text-sm text-red-700">{{ error }}</p>
+        {% endfor %}
+
+        {# Ciclo sui campi: per ognuno etichetta, campo (con le classi dei widget), aiuto, errori #}
+        {% for field in form %}
+          <div>
+            {# id_for_label = id del campo: cliccando l'etichetta si attiva il campo #}
+            <label for="{{ field.id_for_label }}" class="mb-2 block text-sm font-medium text-slate-700">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}
+              <p class="mt-1 text-xs text-slate-500">{{ field.help_text }}</p>
+            {% endif %}
+            {# Un paragrafo rosso per ogni errore del campo #}
+            {% for error in field.errors %}
+              <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+            {% endfor %}
+          </div>
+        {% endfor %}
+
+        {# Bottoni a destra: Annulla (secondario) e Salva (principale indigo) #}
+        <div class="flex justify-end gap-3">
+          <a href="{% url 'dashboard:category_list' %}" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">Annulla</a>
+          <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-indigo-50 hover:bg-indigo-700">
+            {% if object %}Salva modifiche{% else %}Crea categoria{% endif %}
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+{% endblock  %}

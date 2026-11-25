@@ -5,7 +5,7 @@
 {% block title %}Home{% endblock %}
 
 {% block content %}
-  <h1 class="mb-4 text-center text-2xl font-bold">Bentornato {{ user.get_username }}</h1>
+  <h1 class="mb-2 text-center text-2xl font-bold">Bentornato {{ user.get_username }}</h1>
 
   {# Griglia: 1 colonna su mobile, 3 colonne da lg in su.                       #}
   {# Le richieste vengono PRIMA nell'HTML → a sinistra su desktop               #}
@@ -145,7 +145,7 @@
           {# text-center perché il link è largo quanto la card (flex-col lo stira) #}
           {# href="#" per ora: nel 7b → url 'dashboard:category_create'; giorno 8 → prodotti #}
           <a href="#" class="rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-medium text-indigo-50 hover:bg-indigo-700">+ Nuovo prodotto</a>
-          <a href="#" class="rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-medium text-indigo-50 hover:bg-indigo-700">+ Nuova categoria</a>
+          <a href="{% url 'dashboard:category_create' %}" class="rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-medium text-indigo-50 hover:bg-indigo-700">+ Nuova categoria</a>
         </div>
       </section>
 

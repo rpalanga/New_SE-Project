@@ -18,6 +18,22 @@
   {# sm:ml-64 = su schermi >= sm lascia lo spazio della sidebar fissa (w-64) #}
   {# pt-20 = spazio per la navbar fissa in alto #}
   <main class="p-4 pt-20 sm:ml-64">
+        {# Messaggi del framework messages (es. "Categoria creata"): li mostra UNA volta, poi spariscono #}
+    {% if messages %}
+      <div class="mb-4 flex flex-col gap-2">
+        {% for message in messages %}
+          {# id unico per ogni avviso: serve al bottone ✕ per sapere quale chiudere #}
+          {# level_tag = success / error / warning / info → rosso per gli errori, verde per il resto #}
+          <div id="alert-{{ forloop.counter }}" role="alert"
+               class="flex items-center justify-between gap-4 rounded-lg p-4 text-sm {% if message.level_tag == 'error' %}bg-red-50 text-red-800{% else %}bg-emerald-50 text-emerald-800{% endif %}">
+            <span>{{ message }}</span>
+            {# data-dismiss-target = Flowbite nasconde l'elemento con quell'id al clic #}
+            <button type="button" data-dismiss-target="#alert-{{ forloop.counter }}" aria-label="Chiudi"
+                    class="shrink-0 rounded-lg p-1 hover:bg-black/5">✕</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
     {% block content %}{% endblock %}
   </main>
 

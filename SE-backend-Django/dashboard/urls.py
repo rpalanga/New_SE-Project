@@ -4,5 +4,13 @@ from . import views
 app_name = "dashboard"
 
 urlpatterns = [
-    path("", views.HomeView.as_view(), name="home")
+    path("", views.HomeView.as_view(), name="home"),
+    path("categorie/", views.CategoryListView.as_view(), name="category_list"),
+    
+    #path per le nuove categorie con il form vuoto
+    path("categorie/nuova/", views.CategoryCreateView.as_view(), name="category_create"),
+    #<int:pk> = numero dell'url passato alla vista (es. /categoria/43/modifica/)
+    path("categorie/<int:pk>/modifica/", views.CategoryUpdateView.as_view(), name="category_update"),
+    # Solo POST (vedi http_method_names): ci arriva il form della modale di conferma
+    path("categorie/<int:pk>/elimina/", views.CategoryDeleteView.as_view(), name="category_delete"),
 ]
