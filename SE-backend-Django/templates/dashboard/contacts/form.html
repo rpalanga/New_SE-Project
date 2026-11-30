@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}{% if object %}Modifica recapito{% else %}Nuovo recapito{% endif %}{% endblock %}
+
+{% block content %}
+  <div class="mx-auto max-w-2xl">
+    <div class="mb-4 flex items-center justify-between gap-4">
+      <h1 class="text-2xl font-bold">{% if object %}Modifica "{{ object.name }}"{% else %}Nuovo recapito{% endif %}</h1>
+      <a href="{% url 'dashboard:contact_list' %}" class="shrink-0 text-sm font-medium text-indigo-600 hover:underline">← Torna all'elenco</a>
+    </div>
+
+    <section class="rounded-lg border border-slate-200 bg-slate-50 p-6 shadow-sm">
+      {# Niente enctype multipart: non ci sono file. novalidate = vedi gli errori di Django #}
+      <form method="post" novalidate class="flex flex-col gap-5">
+        {% csrf_token %}
+        {% for error in form.non_field_errors %}
+          <p class="rounded-lg bg-red-50 p-3 text-sm text-red-700">{{ error }}</p>
+        {% endfor %}
+
+        {% for field in form %}
+          <div>
+            <label for="{{ field.id_for_label }}" class="mb-2 block text-sm font-medium text-slate-700">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}
+              <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+            {% endfor %}
+          </div>
+        {% endfor %}
+
+        <div class="flex justify-end gap-3">
+          <a href="{% url 'dashboard:contact_list' %}" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">Annulla</a>
+          <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-indigo-50 hover:bg-indigo-700">
+            {% if object %}Salva modifiche{% else %}Crea recapito{% endif %}
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+{% endblock %}

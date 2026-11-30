@@ -25,4 +25,10 @@ urlpatterns = [
     #Per i Clienti
     path("richieste/", views.ClientListView.as_view(), name="client_list"),
     path("richieste/<int:pk>/", views.ClientDetailView.as_view(), name="client_detail"),
+    
+        # Recapiti
+    path("recapiti/", views.ContactDashboardListView.as_view(), name="contact_list"),
+    path("recapiti/nuovo/", views.ContactCreateView.as_view(), name="contact_create"),
+    path("recapiti/<int:pk>/modifica/", views.ContactUpdateView.as_view(), name="contact_update"),
+    path("recapiti/<int:pk>/elimina/", views.ContactDeleteView.as_view(), name="contact_delete"),
 ]

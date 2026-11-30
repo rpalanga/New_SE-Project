@@ -3,6 +3,7 @@ from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import UploadedFile
 from django.core.validators import FileExtensionValidator, RegexValidator
 from catalog.models import Category, Product
+from contacts.models import Contact
 
 # Classi Tailwind dei campi: costanti FUORI dalla classe, scritte una volta e riusate
 # (anche dal ProductForm nel giorno 8). input.css legge ../*/forms.py, quindi le classi vengono compilate.
@@ -135,3 +136,32 @@ class ProductForm(forms.ModelForm):
 
     def clean_img(self):
         return validate_image(self.cleaned_data.get("img"))
+    
+    
+    
+phone_validator = RegexValidator(
+    regex=r"^\+?[0-9 ]{6,20}$",
+    message="Inserisci un numero valido: solo cifre e spazi, con + facoltativo davanti.",
+)
+
+class ContactForm(forms.ModelForm):
+    class Meta:
+        model = Contact
+        fields = ["name", "email", "cell", "address"]
+        labels = {
+            "name":"Nome",
+            "email":"Email",
+            "cell":"Telefono",
+            "address":"Indirizzo",
+        }
+        widgets = {
+            "name": forms.TextInput(attrs={"class": INPUT_CLASSES}),
+            "email": forms.EmailInput(attrs={"class": INPUT_CLASSES}),
+            "cell": forms.TextInput(attrs={"class": INPUT_CLASSES, "type": "tel"}),
+            "address": forms.TextInput(attrs={"class": INPUT_CLASSES}),
+        }
+        
+    def clean_cell(self):
+        cell = self.cleaned_data["cell"].strip()
+        phone_validator(cell)
+        return cell

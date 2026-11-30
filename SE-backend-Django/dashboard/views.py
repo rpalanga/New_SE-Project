@@ -10,10 +10,10 @@ from django.views.generic import TemplateView, ListView, CreateView, UpdateView,
 from django.views import View
 from django.http import HttpResponse
 
-from .forms import CategoryForm, ProductForm
+from .forms import CategoryForm, ProductForm, ContactForm
 
 from catalog.models import Category, Product
-from contacts.models import Client
+from contacts.models import Client, Contact
 
 from django.contrib.messages.views import SuccessMessageMixin
 
@@ -301,3 +301,48 @@ class ClientDetailView(LoginRequiredMixin, DetailView):
             # update_fields = UPDATE solo di read_at: updated_at resta com'era (leggere non è modificare)
             client.save(update_fields=["read_at"])
         return client
+
+
+# ======== Sezione Recapiti (Contact = recapiti aziendali del footer) ========
+# NB: in contacts/views.py esiste già un ContactListView (API DRF). Sono in moduli diversi,
+# quindi non si scontrano; qui usiamo comunque nomi con "Dashboard" per non confonderli.
+
+
+class ContactDashboardListView(LoginRequiredMixin,ListView):
+    model = Contact
+    template_name = "dashboard/contacts/list.html"
+    context_object_name = "contacts"
+    ordering = ["name"] 
+    
+class ContactCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
+    model = Contact
+    form_class = ContactForm
+    template_name = "dashboard/contacts/form.html"
+    success_url = reverse_lazy("dashboard:contact_list")
+    success_message = 'Recapito "%(name)s" creato.'
+    
+class ContactUpdateView(LoginRequiredMixin,SuccessMessageMixin, UpdateView):
+    model = Contact
+    form_class = ContactForm
+    template_name = "dashboard/contacts/form.html"
+    success_url = reverse_lazy("dashboard:contact_list")
+    success_message = 'Recapito "%(name)s" aggiornato.'
+    
+class ContactDeleteView(LoginRequiredMixin, DeleteView):
+    model = Contact
+    success_url = reverse_lazy("dashboard:contact_list")
+    http_method_names  = ["post"]
+    
+    def form_valid(self, form):
+        name = self.object.name
+        response = super().form_valid(form)
+        messages.success(self.request, f'Recapito "{name}" eliminato')
+        return response
+
+
+
+
+
+
+            
+     
