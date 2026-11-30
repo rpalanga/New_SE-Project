@@ -209,6 +209,18 @@ class ProductDeleteView(LoginRequiredMixin, DeleteView):
         # Immagine NON cancellata: il prodotto si può ripristinare con restore()
         messages.success(self.request, f"Prodotto «{name}» eliminato.")
         return response
+    
+class ProductDetailView(LoginRequiredMixin, DetailView):
+    template_name = "dashboard/products/detail.html"
+    context_object_name = "product"
+    # Product.objects = solo NON cancellati → un prodotto soft-deleted dà 404 (come nell'UpdateView)
+    # select_related = nome categoria nella stessa query
+    # requests_count = in quante richieste dei clienti compare (related_name="client_items" su ClientItem)
+    queryset = (
+        Product.objects
+        .select_related("category")
+        .annotate(requests_count=Count("client_items"))
+    )
         
         
 # ======= Sezione dei Clienti ==========

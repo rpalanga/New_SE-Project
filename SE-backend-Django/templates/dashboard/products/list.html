@@ -84,7 +84,7 @@
               {% endif %}
             </td>
             <td class="px-4 py-3 font-mono">{{ product.code }}</td>
-            <td class="whitespace-nowrap px-4 py-3 font-medium">{{ product.name }}</td>
+            <td class="whitespace-nowrap px-4 py-3 font-medium"><a href="{% url 'dashboard:product_detail' product.pk %}" class="hover:text-indigo-600 hover:underline">{{ product.name }}</a></td>
             {# product.category.name = nessuna query in più grazie a select_related #}
             <td class="whitespace-nowrap px-4 py-3">{{ product.category.name }}</td>
             <td class="px-4 py-3">

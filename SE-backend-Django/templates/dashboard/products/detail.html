@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+  <a href="{% url 'dashboard:product_list' %}" class="mb-4 inline-block text-sm font-medium text-indigo-600 hover:underline">← Tutti i prodotti</a>
+
+  {# Intestazione: nome + codice a sinistra, azioni a destra (su mobile una sotto l'altra) #}
+  <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <h1 class="text-2xl font-bold">{{ product.name }} <span class="font-mono text-base font-normal text-slate-500">{{ product.code }}</span></h1>
+    <div class="flex gap-3">
+      <a href="{% url 'dashboard:product_update' product.pk %}"
+         class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-indigo-50 hover:bg-indigo-700">Modifica</a>
+      {# Stessa modale della lista: qui c'è un solo prodotto, quindi l'id non ha bisogno della pk #}
+      <button type="button" data-modal-target="delete-modal" data-modal-toggle="delete-modal"
+              class="rounded-lg border border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50">Elimina</button>
+    </div>
+  </div>
+
+  {# Griglia: immagine a sinistra (1/3), dati a destra (2/3) da lg in su #}
+  <div class="grid items-start gap-4 lg:grid-cols-3">
+
+    {# ===== Immagine grande ===== #}
+    <section class="overflow-hidden rounded-lg border border-slate-200 bg-slate-50 shadow-sm">
+      {% if product.img %}
+        {# aspect-square + object-cover = riquadro quadrato, la foto si ritaglia senza deformarsi #}
+        <img src="{{ product.img.url }}" alt="{{ product.name }}" class="aspect-square w-full object-cover">
+      {% else %}
+        <div class="flex aspect-square items-center justify-center bg-slate-200 text-sm text-slate-400">Nessuna immagine</div>
+      {% endif %}
+    </section>
+
+    {# ===== Dati ===== #}
+    <section class="rounded-lg border border-slate-200 bg-slate-50 p-6 shadow-sm lg:col-span-2">
+      <dl class="grid gap-4 text-sm sm:grid-cols-3">
+        <div>
+          <dt class="text-slate-500">Categoria</dt>
+          {# link alla lista prodotti già filtrata per questa categoria #}
+          <dd><a href="{% url 'dashboard:product_list' %}?categoria={{ product.category.pk }}" class="font-medium text-indigo-600 hover:underline">{{ product.category.name }}</a></dd>
+        </div>
+        <div>
+          <dt class="text-slate-500">Stato</dt>
+          <dd>
+            {% if product.available %}
+              <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800">Disponibile</span>
+            {% else %}
+              <span class="rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-medium text-slate-600">Non disponibile</span>
+            {% endif %}
+          </dd>
+        </div>
+        <div>
+          <dt class="text-slate-500">Richiesto in</dt>
+          {# requests_count viene dall'annotate; pluralize aggiunge "e" se diverso da 1 (richiesta/richieste) #}
+          <dd class="font-medium">{{ product.requests_count }} richiest{{ product.requests_count|pluralize:"a,e" }}</dd>
+        </div>
+        {# sm:col-span-3 = la descrizione occupa tutta la riga #}
+        <div class="sm:col-span-3">
+          <dt class="mb-1 text-slate-500">Descrizione</dt>
+          <dd class="text-slate-700">{{ product.description|linebreaksbr }}</dd>
+        </div>
+        <div>
+          <dt class="text-slate-500">Creato il</dt>
+          <dd>{{ product.created_at|date:"d/m/Y" }}</dd>
+        </div>
+        <div>
+          <dt class="text-slate-500">Ultima modifica</dt>
+          <dd>{{ product.updated_at|date:"d/m/Y H:i" }}</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+
+  {# ===== Modale di conferma eliminazione (stesso testo della lista) ===== #}
+  <div id="delete-modal" tabindex="-1" aria-hidden="true"
+       class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-4">
+    <div class="w-full max-w-md rounded-lg border border-slate-200 bg-slate-50 p-6 text-center shadow-sm">
+      <h3 class="mb-2 text-lg font-semibold">Eliminare «{{ product.name }}» ({{ product.code }})?</h3>
+      <p class="mb-5 text-sm text-slate-600">Il prodotto sparirà dal catalogo e dal sito. Le richieste dei clienti che lo contengono restano invariate.</p>
+      {# Dopo il POST la DeleteView rimanda alla lista (success_url): giusto, il dettaglio non esiste più #}
+      <form method="post" action="{% url 'dashboard:product_delete' product.pk %}" class="flex justify-center gap-3">
+        {% csrf_token %}
+        <button type="button" data-modal-hide="delete-modal"
+                class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">Annulla</button>
+        <button type="submit"
+                class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-red-50 hover:bg-red-700">Elimina</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

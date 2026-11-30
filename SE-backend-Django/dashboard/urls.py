@@ -17,6 +17,7 @@ urlpatterns = [
     path("richieste/<int:pk>/letta/", views.ClientMarkReadView.as_view(), name="client_mark_read"),
     # Prodotti
     path("prodotti/", views.ProductListView.as_view(), name="product_list"),
+    path("prodotti/<int:pk>/", views.ProductDetailView.as_view(), name="product_detail"),
     path("prodotti/nuovo/", views.ProductCreateView.as_view(), name="product_create"),
     path("prodotti/<int:pk>/modifica/", views.ProductUpdateView.as_view(), name="product_update"),
     path("prodotti/<int:pk>/elimina/", views.ProductDeleteView.as_view(), name="product_delete"),
