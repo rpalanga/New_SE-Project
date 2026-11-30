@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Richiesta di {{ client.client_name }}{% endblock %}
+
+{% block content %}
+  {# Link per tornare all'elenco #}
+  <a href="{% url 'dashboard:client_list' %}" class="mb-4 inline-block text-sm font-medium text-indigo-600 hover:underline">← Tutte le richieste</a>
+
+  <h1 class="mb-4 text-2xl font-bold">{{ client.client_name }}</h1>
+
+  {# Griglia: su lg dati a sinistra (1/3) e messaggio + prodotti a destra (2/3) #}
+  <div class="grid items-start gap-4 lg:grid-cols-3">
+
+    {# ===== Dati del cliente ===== #}
+    <section class="rounded-lg border border-slate-200 bg-slate-50 p-6 shadow-sm">
+      <h2 class="mb-4 text-lg font-semibold">Dati</h2>
+      {# dl/dt/dd = lista "etichetta → valore", il tag HTML giusto per questi dati #}
+      <dl class="space-y-3 text-sm">
+        <div>
+          <dt class="text-slate-500">Email</dt>
+          {# mailto: = clic → si apre il programma di posta #}
+          <dd><a href="mailto:{{ client.client_email }}" class="font-medium text-indigo-600 hover:underline">{{ client.client_email }}</a></dd>
+        </div>
+        <div>
+          <dt class="text-slate-500">Telefono</dt>
+          {# client_cell è facoltativo: default mostra un trattino se è vuoto #}
+          <dd>{% if client.client_cell %}<a href="tel:{{ client.client_cell }}" class="font-medium text-indigo-600 hover:underline">{{ client.client_cell }}</a>{% else %}—{% endif %}</dd>
+        </div>
+        <div>
+          <dt class="text-slate-500">Data evento</dt>
+          <dd class="font-medium">{{ client.event_date|date:"d/m/Y" }}</dd>
+        </div>
+        <div>
+          <dt class="text-slate-500">Arrivata il</dt>
+          <dd>{{ client.created_at|date:"d/m/Y H:i" }}</dd>
+        </div>
+        <div>
+          <dt class="text-slate-500">Letta il</dt>
+          {# Alla prima apertura è "adesso": get_object l'ha appena impostata #}
+          <dd>{{ client.read_at|date:"d/m/Y H:i" }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    {# ===== Messaggio + prodotti richiesti ===== #}
+    <div class="space-y-4 lg:col-span-2">
+      <section class="rounded-lg border border-slate-200 bg-slate-50 p-6 shadow-sm">
+        <h2 class="mb-2 text-lg font-semibold">Messaggio</h2>
+        {# linebreaksbr = gli "a capo" scritti dal cliente diventano a capo veri #}
+        <p class="text-sm text-slate-700">{{ client.message|linebreaksbr }}</p>
+      </section>
+
+      <section class="overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 shadow-sm">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-200 text-xs uppercase text-slate-500">
+            <tr>
+              <th scope="col" class="px-4 py-3">Immagine</th>
+              <th scope="col" class="px-4 py-3">Codice</th>
+              <th scope="col" class="px-4 py-3">Prodotto</th>
+              <th scope="col" class="px-4 py-3 text-right">Quantità</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            {# client.items.all = già in memoria grazie al prefetch: nessuna query per riga #}
+            {% for item in client.items.all %}
+              <tr>
+                <td class="px-4 py-3">
+                  {% if item.product.img %}
+                    <img src="{{ item.product.img.url }}" alt="{{ item.product.name }}" class="size-12 rounded-lg object-cover">
+                  {% else %}
+                    <span class="flex size-12 items-center justify-center rounded-lg bg-slate-200 text-xs text-slate-400">—</span>
+                  {% endif %}
+                </td>
+                <td class="px-4 py-3 font-mono">{{ item.product.code }}</td>
+                <td class="px-4 py-3 font-medium">
+                  {{ item.product.name }}
+                  {# Prodotto eliminato (soft delete) dopo la richiesta: lo segnaliamo #}
+                  {% if item.product.deleted_at %}
+                    <span class="ml-2 rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700">eliminato dal catalogo</span>
+                  {% endif %}
+                </td>
+                <td class="px-4 py-3 text-right font-medium">{{ item.quantity }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">Nessun prodotto indicato.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+{% endblock %}

@@ -6,7 +6,7 @@ from django.utils import timezone
 
 from django.urls import reverse_lazy 
 
-from django.views.generic import TemplateView, ListView, CreateView, UpdateView, DeleteView
+from django.views.generic import TemplateView, ListView, CreateView, UpdateView, DeleteView, DetailView
 from django.views import View
 from django.http import HttpResponse
 
@@ -16,6 +16,8 @@ from catalog.models import Category, Product
 from contacts.models import Client
 
 from django.contrib.messages.views import SuccessMessageMixin
+
+from django.utils.dateparse import parse_date
 
 
 
@@ -208,7 +210,82 @@ class ProductDeleteView(LoginRequiredMixin, DeleteView):
         messages.success(self.request, f"Prodotto «{name}» eliminato.")
         return response
         
-    
         
+# ======= Sezione dei Clienti ==========
+
+def parse_date_or_none(value):
+    """Converte "2026-12-24" in date. Restituisce None se è vuota o non valida."""
+    try:
+        #None se il formato è sbagliato 
+        return parse_date(value)
+    except ValueError:
+        # formato giusto ma data impossibile (es. 2026-30-30)
+        return None
     
+class ClientListView(LoginRequiredMixin,ListView):
+    template_name = "dashboard/clients/list.html"
+    context_object_name = "clients"
+    paginate_by = 10
     
+    def get_queryset(self):
+        #items_count per quanti prodotto ha richiesto il cliente
+        queryset = (
+            Client.objects
+            .annotate(items_count=Count("items"))
+            .order_by("-created_at")
+        )
+        
+        # Leggere i parametri del Get e li salvo in self
+        
+        self.search = self.request.GET.get("q", "").strip()
+        self.date_from = self.request.GET.get("dal","")
+        self.date_to = self.request.GET.get("al","")
+        # True solo se nell'URL c'è ?stato=da_leggere
+        self.unread = self.request.GET.get("stato") == "da_leggere"
+        
+        if self.search:
+            queryset = queryset.filter(
+                Q(client_name__icontains=self.search) | Q(client_email__icontains=self.search))
+        # Filtro date sull'EVENTO (non sulla data di arrivo della richiesta)
+        # gte = maggiore o uguale ("dal"), lte = minore o uguale ("al"): gli estremi sono inclusi
+        date_from = parse_date_or_none(self.date_from)
+        if date_from:
+            queryset = queryset.filter(event_date__gte=date_from)
+        date_to = parse_date_or_none(self.date_to)
+        if date_to:
+            queryset = queryset.filter(event_date__lte=date_to)
+
+        # "Da leggere" = read_at vuoto (richiesta mai aperta)
+        if self.unread:
+            queryset = queryset.filter(read_at__isnull=True)
+
+        return queryset
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # Conteggi per le pillole: valgono sempre su TUTTE le richieste, non solo su quelle filtrate
+        context["total_clients"] = Client.objects.count()
+        context["unread_count"] = Client.objects.filter(read_at__isnull=True).count()
+        context["search"] = self.search
+        context["date_from"] = self.date_from
+        context["date_to"] = self.date_to
+        context["unread"] = self.unread
+        return context
+
+
+        
+class ClientDetailView(LoginRequiredMixin, DetailView):
+    template_name = "dashboard/clients/detail.html"
+    context_object_name = "client"
+    
+    queryset = Client.objects.prefetch_related("items__product")
+    
+    def get_object(self, queryset = None):
+        
+        client = super().get_object(queryset)
+        
+        if client.read_at is None:
+            client.read_at = timezone.now()
+            # update_fields = UPDATE solo di read_at: updated_at resta com'era (leggere non è modificare)
+            client.save(update_fields=["read_at"])
+        return client

@@ -21,8 +21,7 @@
       {# Intestazione: titolo a sinistra, link a destra #}
       <div class="mb-4 flex items-center justify-between">
         <h2 class="text-lg font-semibold">Ultime richieste dei clienti</h2>
-        {# Giorno 8: url 'dashboard:client_list' #}
-        <a href="#" class="text-sm font-medium text-indigo-600 hover:underline">Vedi tutte</a>
+        <a href="{% url 'dashboard:client_list' %}" class="text-sm font-medium text-indigo-600 hover:underline">Vedi tutte</a>
       </div>
 
       {# divide-y = linea sottile TRA una riga e l'altra (non sopra la prima)          #}

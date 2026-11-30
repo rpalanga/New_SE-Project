@@ -20,4 +20,8 @@ urlpatterns = [
     path("prodotti/nuovo/", views.ProductCreateView.as_view(), name="product_create"),
     path("prodotti/<int:pk>/modifica/", views.ProductUpdateView.as_view(), name="product_update"),
     path("prodotti/<int:pk>/elimina/", views.ProductDeleteView.as_view(), name="product_delete"),
+    
+    #Per i Clienti
+    path("richieste/", views.ClientListView.as_view(), name="client_list"),
+    path("richieste/<int:pk>/", views.ClientDetailView.as_view(), name="client_detail"),
 ]

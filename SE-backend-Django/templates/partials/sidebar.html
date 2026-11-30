@@ -19,7 +19,8 @@
          hover:text-slate-100 {% if 'category' in current %}bg-slate-700 text-indigo-100{% endif %}">Categorie</a></li>
       <li><a href="{% url 'dashboard:product_list' %}" class="block rounded-lg px-3 py-2 hover:bg-slate-700 hover:text-slate-100 
         {% if 'product' in current %}bg-slate-700 text-indigo-100{% endif %}">Prodotti</a></li>
-      <li><a href="#" class="block rounded-lg px-3 py-2 hover:bg-slate-700 hover:text-slate-100">Richieste clienti</a></li>
+      <li><a href="{% url 'dashboard:client_list' %}" class="block rounded-lg px-3 py-2 hover:bg-slate-700 hover:text-slate-100 
+        {% if 'client' in current %}bg-slate-700 text-indigo-100{% endif %}">Richieste clienti</a></li>
       <li><a href="#" class="block rounded-lg px-3 py-2 hover:bg-slate-700 hover:text-slate-100">Rubrica</a></li>
       <li><a href="#" class="block rounded-lg px-3 py-2 hover:bg-slate-700 hover:text-slate-100">Recapiti</a></li>
     </ul>
