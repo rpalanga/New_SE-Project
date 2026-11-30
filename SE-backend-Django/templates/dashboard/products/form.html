@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{# Su UNA riga: se il formattatore lo spezza, il titolo prende spazi e a capo #}
+{% block title %}{% if object %}Modifica prodotto{% else %}Nuovo prodotto{% endif %}{% endblock %}
+
+{% block content %}
+  {# max-w-2xl mx-auto = form centrato e non troppo largo su desktop #}
+  <div class="mx-auto max-w-2xl">
+    <div class="mb-4 flex items-center justify-between gap-4">
+      <h1 class="text-2xl font-bold">{% if object %}Modifica «{{ object.name }}»{% else %}Nuovo prodotto{% endif %}</h1>
+      <a href="{% url 'dashboard:product_list' %}" class="shrink-0 text-sm font-medium text-indigo-600 hover:underline">← Torna all'elenco</a>
+    </div>
+
+    <section class="rounded-lg border border-slate-200 bg-slate-50 p-6 shadow-sm">
+      {# Solo in modifica: il codice si vede ma NON è un campo del form (lo crea save() e non cambia più) #}
+      {% if object %}
+        <p class="mb-5 text-sm text-slate-600">Codice: <span class="font-mono font-medium text-slate-900">{{ object.code }}</span></p>
+      {% endif %}
+
+      {# enctype multipart = OBBLIGATORIO per inviare file: senza, l'immagine non arriva mai alla vista #}
+      {# novalidate = niente controlli del browser: vedi gli errori di Django #}
+      <form method="post" enctype="multipart/form-data" novalidate class="flex flex-col gap-5">
+        {# Token anti-CSRF: senza, Django rifiuta il POST con errore 403 #}
+        {% csrf_token %}
+
+        {# Errori non legati a un campo preciso #}
+        {% for error in form.non_field_errors %}
+          <p class="rounded-lg bg-red-50 p-3 text-sm text-red-700">{{ error }}</p>
+        {% endfor %}
+
+        {% for field in form %}
+          <div>
+            {# widget_type = che widget è il campo: la checkbox va disegnata diversa #}
+            {% if field.widget_type == "checkbox" %}
+              {# Checkbox: casella ed etichetta sulla stessa riga, etichetta a destra #}
+              <div class="flex items-center gap-2">
+                {{ field }}
+                <label for="{{ field.id_for_label }}" class="cursor-pointer text-sm font-medium text-slate-700">{{ field.label }}</label>
+              </div>
+            {% else %}
+              {# Tutti gli altri campi: etichetta sopra, campo sotto #}
+              <label for="{{ field.id_for_label }}" class="mb-2 block text-sm font-medium text-slate-700">{{ field.label }}</label>
+              {{ field }}
+            {% endif %}
+
+            {# help_text: per la categoria cambia tra creazione e modifica (vedi __init__ del form) #}
+            {% if field.help_text %}
+              <p class="mt-1 text-xs text-slate-500">{{ field.help_text }}</p>
+            {% endif %}
+            {# Un paragrafo rosso per ogni errore del campo #}
+            {% for error in field.errors %}
+              <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+            {% endfor %}
+          </div>
+        {% endfor %}
+
+        {# Bottoni a destra: Annulla (secondario) e Salva (principale indigo) #}
+        <div class="flex justify-end gap-3">
+          <a href="{% url 'dashboard:product_list' %}" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">Annulla</a>
+          <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-indigo-50 hover:bg-indigo-700">
+            {% if object %}Salva modifiche{% else %}Crea prodotto{% endif %}
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+{% endblock %}

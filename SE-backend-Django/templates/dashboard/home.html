@@ -156,7 +156,7 @@
           {# Bottone principale della variante B: indigo-600, più scuro al passaggio #}
           {# text-center perché il link è largo quanto la card (flex-col lo stira) #}
           {# href="#" per ora: nel 7b → url 'dashboard:category_create'; giorno 8 → prodotti #}
-          <a href="#" class="rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-medium text-indigo-50 hover:bg-indigo-700">+ Nuovo prodotto</a>
+          <a href="{% url 'dashboard:product_create' %}" class="rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-medium text-indigo-50 hover:bg-indigo-700">+ Nuovo prodotto</a>
           <a href="{% url 'dashboard:category_create' %}" class="rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-medium text-indigo-50 hover:bg-indigo-700">+ Nuova categoria</a>
         </div>
       </section>

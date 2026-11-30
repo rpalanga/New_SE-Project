@@ -10,7 +10,7 @@ from django.views.generic import TemplateView, ListView, CreateView, UpdateView,
 from django.views import View
 from django.http import HttpResponse
 
-from .forms import CategoryForm 
+from .forms import CategoryForm, ProductForm
 
 from catalog.models import Category, Product
 from contacts.models import Client
@@ -159,8 +159,56 @@ class ProductListView(LoginRequiredMixin, ListView):
         context["selected_category"] = self.selected_category
         context["search"] = self.search
         return context
-        
+
+class ProductCreateView(LoginRequiredMixin,SuccessMessageMixin, CreateView):
+    model = Product
+    form_class = ProductForm
+    template_name = "dashboard/products/form.html"
+    success_url = reverse_lazy("dashboard:product_list")        
+    success_message = 'Prodotto "%(name)s" creato con successo. '
+    
+    def get_initial(self):
+        initial = super().get_initial()
+        category = self.request.GET.get("categoria", "")
+        # isdigit ingora i valori non numerici 
+        if category.isdigit():
+            initial["category"] = category
+        return initial
+             
         
             
+class ProductUpdateView(LoginRequiredMixin,SuccessMessageMixin, UpdateView):
+    
+    model = Product
+    form_class = ProductForm
+    template_name = "dashboard/products/form.html"
+    success_url = reverse_lazy("dashboard:product_list")
+    success_message = 'Prodotto "%(name)s" aggiornato. '
+    
+    def form_valid(self, form):
         
+        old_img = Product.objects.get(pk=self.object.pk).img
+        response = super().form_valid(form)
+        
+        if 'img' in form.changed_data and old_img:
+            old_img.delete(save=False)
+        return response
+        
+        
+class ProductDeleteView(LoginRequiredMixin, DeleteView):
+    model = Product
+    success_url = reverse_lazy("dashboard:product_list")
+    http_method_names = ["post"]
+    
+    def form_valid(self, form):
+        
+        name = self.object.name
+        response = super().form_valid(form)
+        # Immagine NON cancellata: il prodotto si può ripristinare con restore()
+        messages.success(self.request, f"Prodotto «{name}» eliminato.")
+        return response
+        
+    
+        
+    
     

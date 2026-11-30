@@ -16,5 +16,8 @@ urlpatterns = [
     # Solo POST (fetch dalla home): segna come letta la richiesta con questa pk
     path("richieste/<int:pk>/letta/", views.ClientMarkReadView.as_view(), name="client_mark_read"),
     # Prodotti
-    path("prodotti/", views.ProductListView.as_view(), name="product_list")
+    path("prodotti/", views.ProductListView.as_view(), name="product_list"),
+    path("prodotti/nuovo/", views.ProductCreateView.as_view(), name="product_create"),
+    path("prodotti/<int:pk>/modifica/", views.ProductUpdateView.as_view(), name="product_update"),
+    path("prodotti/<int:pk>/elimina/", views.ProductDeleteView.as_view(), name="product_delete"),
 ]

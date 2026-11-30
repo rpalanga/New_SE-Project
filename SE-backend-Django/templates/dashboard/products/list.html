@@ -9,7 +9,7 @@
     {# paginator.count = quanti prodotti corrispondono ai filtri attuali (tutte le pagine) #}
     <h1 class="text-2xl font-bold">Prodotti <span class="text-base font-normal text-slate-500">({{ paginator.count }})</span></h1>
     {# Passo 2: href diventerà url 'dashboard:product_create' #}
-    <a href="#" class="rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-medium text-indigo-50 hover:bg-indigo-700">+ Nuovo prodotto</a>
+    <a href="{% url 'dashboard:product_create' %}" class="rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-medium text-indigo-50 hover:bg-indigo-700">+ Nuovo prodotto</a>
   </div>
 
   {# ===== Ricerca ===== #}
@@ -19,8 +19,8 @@
     {% if selected_category %}
       <input type="hidden" name="categoria" value="{{ selected_category }}">
     {% endif %}
-    {# type="search" = su mobile la tastiera mostra "Cerca"; value = il testo resta dopo l'invio #}
-    <input type="search" name="q" value="{{ search }}" placeholder="Cerca per nome o codice (es. folder, AR00)"
+    {# Ho tolto il value={{ search}} così ogni volta che si effettua una ricerca si cancella, se lo si vuole reinserire basta rimetterlo  #}
+    <input type="search" name="q" placeholder="Cerca per nome o codice (es. folder, AR00)"
            aria-label="Cerca prodotti"
            class="block w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:ring-indigo-500">
     {# Bottone solo icona: aria-label = il nome che legge lo screen reader (l'SVG è aria-hidden) #}
@@ -97,8 +97,11 @@
             </td>
             <td class="whitespace-nowrap px-4 py-3 text-right">
               {# Passo 2: Modifica → product_update; Passo 3: Elimina → modale (soft delete) #}
-              <a href="#" class="font-medium text-indigo-600 hover:underline">Modifica</a>
-              <a href="#" class="ml-3 font-medium text-red-600 hover:underline">Elimina</a>
+              <a href="{% url 'dashboard:product_update' product.pk %}" class="font-medium text-indigo-600 hover:underline">Modifica</a>
+              <button type="button"
+                      data-modal-target="delete-modal-{{ product.pk }}"
+                      data-modal-toggle="delete-modal-{{ product.pk }}"
+                      class="ml-3 font-medium text-red-600 hover:underline">Elimina</button>
             </td>
           </tr>
         {% empty %}
@@ -112,6 +115,30 @@
       </tbody>
     </table>
   </section>
+
+    {# ===== Modali di conferma eliminazione (una per prodotto della pagina) ===== #}
+  {# Secondo ciclo sugli stessi 10 prodotti: la lista è già in memoria, nessuna query in più #}
+  {% for product in products %}
+    <div id="delete-modal-{{ product.pk }}" tabindex="-1" aria-hidden="true"
+         class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-4">
+      {# max-w-md = finestra piccola: è solo una domanda #}
+      <div class="w-full max-w-md rounded-lg border border-slate-200 bg-slate-50 p-6 text-center shadow-sm">
+        <h3 class="mb-2 text-lg font-semibold">Eliminare «{{ product.name }}» ({{ product.code }})?</h3>
+        {# Soft delete: la riga resta nel database con deleted_at, le richieste dei clienti non si rompono #}
+        <p class="mb-5 text-sm text-slate-600">Il prodotto sparirà dal catalogo e dal sito. Le richieste dei clienti che lo contengono restano invariate.</p>
+        {# Il form invia un POST alla DeleteView: il token CSRF è obbligatorio #}
+        <form method="post" action="{% url 'dashboard:product_delete' product.pk %}" class="flex justify-center gap-3">
+          {% csrf_token %}
+          {# data-modal-hide = chiude la modale senza fare nulla #}
+          <button type="button" data-modal-hide="delete-modal-{{ product.pk }}"
+                  class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">Annulla</button>
+          {# Rosso = azione distruttiva #}
+          <button type="submit"
+                  class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-red-50 hover:bg-red-700">Elimina</button>
+        </form>
+      </div>
+    </div>
+  {% endfor %}
 
   {# ===== Paginazione: solo se le pagine sono più di una ===== #}
   {% if is_paginated %}
