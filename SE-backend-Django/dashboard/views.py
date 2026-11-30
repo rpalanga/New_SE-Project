@@ -10,7 +10,7 @@ from django.views.generic import TemplateView, ListView, CreateView, UpdateView,
 from django.views import View
 from django.http import HttpResponse
 
-from .forms import CategoryForm, ProductForm, ContactForm
+from .forms import CategoryForm, ProductForm, ContactForm, ProfileForm
 
 from catalog.models import Category, Product
 from contacts.models import Client, Contact
@@ -18,6 +18,9 @@ from contacts.models import Client, Contact
 from django.contrib.messages.views import SuccessMessageMixin
 
 from django.utils.dateparse import parse_date
+
+from django.contrib.auth.forms import PasswordChangeForm
+from django.contrib.auth.views import PasswordChangeView
 
 
 
@@ -341,7 +344,44 @@ class ContactDeleteView(LoginRequiredMixin, DeleteView):
 
 
 
+# ======== Profilo: dati personali + cambio password nella STESSA pagina ========
 
+class ProfileUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
+    form_class = ProfileForm
+    template_name = "dashboard/profile.html"
+    success_url = reverse_lazy("dashboard:profile")
+    # %(username)s = preso da cleaned_data: il cliente legge subito con cosa accederà
+    success_message = 'Dati aggiornati. Per accedere usa il nome utente "%(username)s".'
+
+    def get_object(self, queryset=None):
+        # Niente pk nell'URL: si modifica SEMPRE e SOLO l'utente loggato
+        return self.request.user
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # "form" di questa vista = dati personali → nel template si chiama profile_form
+        context["profile_form"] = context["form"]
+        # l'altra card: form password VUOTO (vuole l'utente come primo argomento)
+        context["password_form"] = PasswordChangeForm(self.request.user)
+        return context
+
+
+class ProfilePasswordView(LoginRequiredMixin, SuccessMessageMixin, PasswordChangeView):
+    # Eredita TUTTO da Django: controllo vecchia password, validatori,
+    # update_session_auth_hash (= resti connesso). Cambiamo solo template e destinazione.
+    template_name = "dashboard/profile.html"
+    success_url = reverse_lazy("dashboard:profile")
+    success_message = "Password cambiata. Sei ancora connesso."
+    # Ci arriva solo il form della pagina Profilo: niente GET
+    http_method_names = ["post"]
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # "form" di questa vista = PasswordChangeForm (con eventuali errori) → password_form
+        context["password_form"] = context["form"]
+        # l'altra card: dati attuali dell'utente, senza errori
+        context["profile_form"] = ProfileForm(instance=self.request.user)
+        return context
 
 
             

@@ -4,6 +4,7 @@ from django.core.files.uploadedfile import UploadedFile
 from django.core.validators import FileExtensionValidator, RegexValidator
 from catalog.models import Category, Product
 from contacts.models import Contact
+from django.contrib.auth import get_user_model
 
 # Classi Tailwind dei campi: costanti FUORI dalla classe, scritte una volta e riusate
 # (anche dal ProductForm nel giorno 8). input.css legge ../*/forms.py, quindi le classi vengono compilate.
@@ -165,3 +166,21 @@ class ContactForm(forms.ModelForm):
         cell = self.cleaned_data["cell"].strip()
         phone_validator(cell)
         return cell
+    
+    
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        model = get_user_model()
+        fields = ["username", "first_name", "last_name", "email"]
+        labels = {
+            "username": "Nome utente (per l'accesso)",
+            "first_name": "Nome",
+            "last_name": "Cognome",
+            "email": "Email",
+        }
+        widgets = {
+            "username": forms.TextInput(attrs={"class": INPUT_CLASSES, "autocomplete": "username"}),
+            "first_name": forms.TextInput(attrs={"class": INPUT_CLASSES, "autocomplete": "given-name"}),
+            "last_name": forms.TextInput(attrs={"class": INPUT_CLASSES, "autocomplete": "family-name"}),
+            "email": forms.EmailInput(attrs={"class": INPUT_CLASSES, "autocomplete": "email"}),
+        }

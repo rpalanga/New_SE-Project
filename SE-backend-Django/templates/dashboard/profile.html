@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Profilo{% endblock %}
+
+{% block content %}
+  <div class="mx-auto max-w-2xl space-y-4">
+    <h1 class="text-2xl font-bold">Profilo</h1>
+
+    {# ===== Card 1: dati personali → POST a dashboard:profile ===== #}
+    <section class="rounded-lg border border-slate-200 bg-slate-50 p-6 shadow-sm">
+      <h2 class="mb-4 text-lg font-semibold">Dati personali</h2>
+      <form method="post" action="{% url 'dashboard:profile' %}" novalidate class="flex flex-col gap-5">
+        {% csrf_token %}
+        {# Da sm in su: username ed email a tutta riga, nome e cognome affiancati #}
+        <div class="grid gap-5 sm:grid-cols-2">
+          {% for field in profile_form %}
+            <div class="{% if field.name == 'username' or field.name == 'email' %}sm:col-span-2{% endif %}">
+              <label for="{{ field.id_for_label }}" class="mb-2 block text-sm font-medium text-slate-700">{{ field.label }}</label>
+              {{ field }}
+              {% for error in field.errors %}
+                <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+        <div class="flex justify-end">
+          <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-indigo-50 hover:bg-indigo-700">Salva dati</button>
+        </div>
+      </form>
+    </section>
+
+    {# ===== Card 2: cambio password → POST a dashboard:profile_password ===== #}
+    <section class="rounded-lg border border-slate-200 bg-slate-50 p-6 shadow-sm">
+      <h2 class="mb-4 text-lg font-semibold">Cambia password</h2>
+      <form method="post" action="{% url 'dashboard:profile_password' %}" novalidate class="flex flex-col gap-5">
+        {% csrf_token %}
+        {% for error in password_form.non_field_errors %}
+          <p class="rounded-lg bg-red-50 p-3 text-sm text-red-700">{{ error }}</p>
+        {% endfor %}
+
+        {# 3 campi di Django: old_password, new_password1, new_password2 #}
+        {% for field in password_form %}
+          <div>
+            <label for="{{ field.id_for_label }}" class="mb-2 block text-sm font-medium text-slate-700">{{ field.label }}</label>
+            {# Input scritto a mano per avere le nostre classi.                                 #}
+            {# NIENTE value: le password non si ripresentano mai nella pagina, nemmeno con errori #}
+            <input type="password" name="{{ field.html_name }}" id="{{ field.id_for_label }}"
+                   autocomplete="{% if field.name == 'old_password' %}current-password{% else %}new-password{% endif %}"
+                   class="block w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:ring-indigo-500">
+            {# help_text = regole della password, lista HTML generata da Django (quindi |safe) #}
+            {% if field.help_text %}
+              <div class="mt-2 text-xs text-slate-500 [&_ul]:list-disc [&_ul]:pl-5">{{ field.help_text|safe }}</div>
+            {% endif %}
+            {% for error in field.errors %}
+              <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+            {% endfor %}
+          </div>
+        {% endfor %}
+
+        <div class="flex justify-end">
+          <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-indigo-50 hover:bg-indigo-700">Cambia password</button>
+        </div>
+      </form>
+    </section>
+  </div>
+{% endblock %}

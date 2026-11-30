@@ -16,13 +16,13 @@
     <div class="relative">
       <button type="button" data-dropdown-toggle="user-menu" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200">
         {# Ora la dashboard è protetta: user è sempre loggato, il default "Ospite" non serve più #}
-        {{ user.get_username }}
+        {{ user.get_full_name|default:user.get_username }}
       </button>
       {# hidden = chiuso all'avvio; il JS di Flowbite lo mostra/nasconde al clic #}
       <div id="user-menu" class="z-50 hidden w-44 rounded-lg border border-slate-200 bg-slate-50 shadow-sm">
         <ul class="py-2 text-sm text-slate-700">
           <li>
-            <a href="#" class="block px-4 py-2 hover:bg-slate-100">Profilo</a>
+            <a href="{% url 'dashboard:profile' %}" class="block px-4 py-2 hover:bg-slate-100">Profilo</a>
           </li>
           <li>
             {# Logout = POST (Django 5): un form con il solo bottone, stilizzato come le altre voci #}

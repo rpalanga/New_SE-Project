@@ -31,4 +31,8 @@ urlpatterns = [
     path("recapiti/nuovo/", views.ContactCreateView.as_view(), name="contact_create"),
     path("recapiti/<int:pk>/modifica/", views.ContactUpdateView.as_view(), name="contact_update"),
     path("recapiti/<int:pk>/elimina/", views.ContactDeleteView.as_view(), name="contact_delete"),
+    
+        # Profilo: GET/POST dati personali; solo POST per la password
+    path("profilo/", views.ProfileUpdateView.as_view(), name="profile"),
+    path("profilo/password/", views.ProfilePasswordView.as_view(), name="profile_password"),
 ]
