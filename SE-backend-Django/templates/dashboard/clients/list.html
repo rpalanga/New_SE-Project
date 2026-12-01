@@ -66,17 +66,21 @@
       <thead class="bg-slate-200 text-xs uppercase text-slate-500">
         <tr>
           <th scope="col" class="px-4 py-3">Cliente</th>
-          <th scope="col" class="px-4 py-3">Email</th>
+          {# hidden lg:table-cell = colonna nascosta sotto i 1024px (lg). Non sm: da sm in su la sidebar occupa 256px #}
+          {# e fino a lg la card è larga 350-730px, troppo poco per la tabella intera. Stessa coppia sul <th> e sul suo <td> #}
+          <th scope="col" class="hidden px-4 py-3 lg:table-cell">Email</th>
           <th scope="col" class="px-4 py-3">Evento</th>
-          <th scope="col" class="px-4 py-3">Prodotti</th>
-          <th scope="col" class="px-4 py-3">Arrivata il</th>
+          <th scope="col" class="hidden px-4 py-3 lg:table-cell">Prodotti</th>
+          {# xl:table-cell = "Arrivata il" compare solo da 1280px: a 1024px la tabella intera non ci sta #}
+          <th scope="col" class="hidden px-4 py-3 xl:table-cell">Arrivata il</th>
           <th scope="col" class="px-4 py-3 text-right">Azioni</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-200">
         {% for client in clients %}
           <tr class="hover:bg-slate-100">
-            <td class="whitespace-nowrap px-4 py-3">
+            {# lg:whitespace-nowrap = sotto lg il nome può andare a capo (sui telefoni da 360px non ci stava) #}
+            <td class="px-4 py-3 lg:whitespace-nowrap">
               {# Stesso pallino della home: invisible (non hidden) tiene i nomi allineati #}
               <span class="flex items-center gap-2">
                 <span class="size-2 shrink-0 rounded-full bg-indigo-600 {% if client.read_at %}invisible{% endif %}"></span>
@@ -84,11 +88,11 @@
                 <span class="{% if client.read_at %}font-medium text-slate-600{% else %}font-semibold text-slate-900{% endif %}">{{ client.client_name }}</span>
               </span>
             </td>
-            <td class="px-4 py-3">{{ client.client_email }}</td>
+            <td class="hidden px-4 py-3 lg:table-cell">{{ client.client_email }}</td>
             <td class="whitespace-nowrap px-4 py-3">{{ client.event_date|date:"d/m/Y" }}</td>
             {# items_count viene dall'annotate: nessuna query in più #}
-            <td class="px-4 py-3">{{ client.items_count }}</td>
-            <td class="whitespace-nowrap px-4 py-3 text-slate-500">{{ client.created_at|date:"d/m/Y H:i" }}</td>
+            <td class="hidden px-4 py-3 lg:table-cell">{{ client.items_count }}</td>
+            <td class="hidden whitespace-nowrap px-4 py-3 text-slate-500 xl:table-cell">{{ client.created_at|date:"d/m/Y H:i" }}</td>
             <td class="px-4 py-3 text-right">
               <a href="{% url 'dashboard:client_detail' client.pk %}" class="font-medium text-indigo-600 hover:underline">Apri</a>
             </td>

@@ -1,3 +1,4 @@
+{% load static %}
 {# Variante B: navbar chiara (slate-50) con bordo sottile slate-200 #}
 <nav class="fixed top-0 z-50 w-full border-b border-slate-300 bg-slate-200">
   <div class="flex items-center justify-between px-3 py-3 lg:px-5">
@@ -9,7 +10,7 @@
           <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>
-      <a href="{% url 'dashboard:home' %}" class="text-xl font-semibold text-slate-800">Saponari Eventi</a>
+      <a href="{% url 'dashboard:home' %}" class="text-xl font-semibold text-slate-800"><img src="{% static 'img/logo-2.png' %}" alt="Saponari Eventi" class="h-12 w-auto" /></a>
     </div>
 
     {# Menu utente: il bottone apre il pannello con id="user-menu" #}

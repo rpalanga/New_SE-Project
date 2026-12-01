@@ -17,10 +17,12 @@
       {# Intestazione: sticky per non farlo scrollare #}
       <thead class="sticky top-0 z-10 bg-slate-200 text-xs uppercase text-slate-500">
         <tr>
-          <th scope="col" class="px-4 py-3">Immagine</th>
+          {# hidden lg:table-cell = colonna nascosta sotto i 1024px (lg). Non sm: da sm in su la sidebar occupa 256px #}
+          {# e fino a lg la card è larga 350-730px, troppo poco per la tabella intera. Stessa coppia sul <th> e sul suo <td> #}
+          <th scope="col" class="hidden px-4 py-3 lg:table-cell">Immagine</th>
           <th scope="col" class="px-4 py-3">Nome</th>
-          <th scope="col" class="px-4 py-3">Codice</th>
-          <th scope="col" class="px-4 py-3">Prodotti</th>
+          <th scope="col" class="hidden px-4 py-3 lg:table-cell">Codice</th>
+          <th scope="col" class="hidden px-4 py-3 lg:table-cell">Prodotti</th>
           {# text-right = le azioni stanno sul bordo destro #}
           <th scope="col" class="px-4 py-3 text-right">Azioni</th>
         </tr>
@@ -29,7 +31,8 @@
       <tbody class="divide-y divide-slate-200">
         {% for category in categories %}
           <tr class="hover:bg-slate-100">
-            <td class="px-4 py-3">
+            {# Immagine: nascosta sotto lg #}
+            <td class="hidden px-4 py-3 lg:table-cell">
               {# img è facoltativa: .url esiste solo se c'è un file, altrimenti darebbe errore #}
               {% if category.img %}
                 {# size-12 = 48x48px; object-cover = l'immagine riempie il quadrato senza deformarsi #}
@@ -42,9 +45,9 @@
             {# whitespace-nowrap = il nome non va a capo (se serve, scorre la tabella) #}
             <td class="whitespace-nowrap px-4 py-3 font-medium">{{ category.name }}</td>
             {# font-mono = caratteri a larghezza fissa: i codici si leggono meglio #}
-            <td class="px-4 py-3 font-mono">{{ category.code }}</td>
+            <td class="hidden px-4 py-3 font-mono lg:table-cell">{{ category.code }}</td>
             {# products_count arriva da annotate() nella vista (solo prodotti non cancellati) #}
-            <td class="px-4 py-3">{{ category.products_count }}</td>
+            <td class="hidden px-4 py-3 lg:table-cell">{{ category.products_count }}</td>
             <td class="whitespace-nowrap px-4 py-3 text-right">
               {# Passo 3: url 'dashboard:category_update' category.pk — Passo 5: modale di eliminazione #}
               <a href="{% url 'dashboard:category_update' category.pk %}" class="font-medium text-indigo-600 hover:underline">Modifica</a>

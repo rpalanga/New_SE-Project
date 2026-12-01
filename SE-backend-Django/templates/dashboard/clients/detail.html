@@ -9,7 +9,8 @@
   <h1 class="mb-4 text-2xl font-bold">{{ client.client_name }}</h1>
 
   {# Griglia: su lg dati a sinistra (1/3) e messaggio + prodotti a destra (2/3) #}
-  <div class="grid items-start gap-4 lg:grid-cols-3">
+  {# grid-cols-1 = su mobile UNA colonna larga quanto lo schermo (senza, si allarga quanto la tabella e la pagina esce di lato) #}
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
 
     {# ===== Dati del cliente ===== #}
     <section class="rounded-lg border border-slate-200 bg-slate-50 p-6 shadow-sm">
@@ -54,8 +55,9 @@
         <table class="w-full text-left text-sm">
           <thead class="bg-slate-200 text-xs uppercase text-slate-500">
             <tr>
-              <th scope="col" class="px-4 py-3">Immagine</th>
-              <th scope="col" class="px-4 py-3">Codice</th>
+              {# hidden lg:table-cell = colonna nascosta sotto i 1024px (lg), dove la tabella intera non ci sta #}
+              <th scope="col" class="hidden px-4 py-3 lg:table-cell">Immagine</th>
+              <th scope="col" class="hidden px-4 py-3 lg:table-cell">Codice</th>
               <th scope="col" class="px-4 py-3">Prodotto</th>
               <th scope="col" class="px-4 py-3 text-right">Quantità</th>
             </tr>
@@ -64,14 +66,15 @@
             {# client.items.all = già in memoria grazie al prefetch: nessuna query per riga #}
             {% for item in client.items.all %}
               <tr>
-                <td class="px-4 py-3">
+                {# Immagine: nascosta sotto lg #}
+                <td class="hidden px-4 py-3 lg:table-cell">
                   {% if item.product.img %}
                     <img src="{{ item.product.img.url }}" alt="{{ item.product.name }}" class="size-12 rounded-lg object-cover">
                   {% else %}
                     <span class="flex size-12 items-center justify-center rounded-lg bg-slate-200 text-xs text-slate-400">—</span>
                   {% endif %}
                 </td>
-                <td class="px-4 py-3 font-mono">{{ item.product.code }}</td>
+                <td class="hidden px-4 py-3 font-mono lg:table-cell">{{ item.product.code }}</td>
                 <td class="px-4 py-3 font-medium">
                   {{ item.product.name }}
                   {# Prodotto eliminato (soft delete) dopo la richiesta: lo segnaliamo #}

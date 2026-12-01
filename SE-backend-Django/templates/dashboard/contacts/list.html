@@ -17,9 +17,11 @@
       <thead class="bg-slate-200 text-xs uppercase text-slate-500">
         <tr>
           <th scope="col" class="px-4 py-3">Nome</th>
-          <th scope="col" class="px-4 py-3">Email</th>
-          <th scope="col" class="px-4 py-3">Telefono</th>
-          <th scope="col" class="px-4 py-3">Indirizzo</th>
+          {# hidden lg:table-cell = colonna nascosta sotto i 1024px (lg). Non sm: da sm in su la sidebar occupa 256px #}
+          {# e fino a lg la card è larga 350-730px, troppo poco per la tabella intera. Stessa coppia sul <th> e sul suo <td> #}
+          <th scope="col" class="hidden px-4 py-3 lg:table-cell">Email</th>
+          <th scope="col" class="hidden px-4 py-3 lg:table-cell">Telefono</th>
+          <th scope="col" class="hidden px-4 py-3 lg:table-cell">Indirizzo</th>
           <th scope="col" class="px-4 py-3 text-right">Azioni</th>
         </tr>
       </thead>
@@ -27,9 +29,9 @@
         {% for contact in contacts %}
           <tr class="hover:bg-slate-100">
             <td class="whitespace-nowrap px-4 py-3 font-medium">{{ contact.name }}</td>
-            <td class="px-4 py-3">{{ contact.email }}</td>
-            <td class="whitespace-nowrap px-4 py-3">{{ contact.cell }}</td>
-            <td class="px-4 py-3">{{ contact.address }}</td>
+            <td class="hidden px-4 py-3 lg:table-cell">{{ contact.email }}</td>
+            <td class="hidden whitespace-nowrap px-4 py-3 lg:table-cell">{{ contact.cell }}</td>
+            <td class="hidden px-4 py-3 lg:table-cell">{{ contact.address }}</td>
             <td class="whitespace-nowrap px-4 py-3 text-right">
               <a href="{% url 'dashboard:contact_update' contact.pk %}" class="font-medium text-indigo-600 hover:underline">Modifica</a>
               <button type="button"

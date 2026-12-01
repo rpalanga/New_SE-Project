@@ -63,11 +63,14 @@
     <table class="w-full text-left text-sm">
       <thead class="bg-slate-200 text-xs uppercase text-slate-500">
         <tr>
-          <th scope="col" class="px-4 py-3">Immagine</th>
-          <th scope="col" class="px-4 py-3">Codice</th>
+          {# hidden lg:table-cell = colonna nascosta sotto i 1024px (lg). Non sm: da sm in su la sidebar occupa 256px #}
+          {# e fino a lg la card è larga 350-730px, troppo poco per la tabella intera. Stessa coppia sul <th> e sul suo <td> #}
+          <th scope="col" class="hidden px-4 py-3 lg:table-cell">Immagine</th>
+          <th scope="col" class="hidden px-4 py-3 lg:table-cell">Codice</th>
           <th scope="col" class="px-4 py-3">Nome</th>
-          <th scope="col" class="px-4 py-3">Categoria</th>
-          <th scope="col" class="px-4 py-3">Stato</th>
+          {# xl:table-cell = Categoria compare solo da 1280px: a 1024px la tabella intera non ci sta (e le pillole sopra mostrano già la categoria) #}
+          <th scope="col" class="hidden px-4 py-3 xl:table-cell">Categoria</th>
+          <th scope="col" class="hidden px-4 py-3 lg:table-cell">Stato</th>
           <th scope="col" class="px-4 py-3 text-right">Azioni</th>
         </tr>
       </thead>
@@ -75,7 +78,8 @@
         {# products = SOLO i 10 della pagina corrente (la ListView ha già tagliato la lista) #}
         {% for product in products %}
           <tr class="hover:bg-slate-100">
-            <td class="px-4 py-3">
+            {# Immagine: nascosta sotto lg #}
+            <td class="hidden px-4 py-3 lg:table-cell">
               {# img facoltativa: .url solo se c'è un file #}
               {% if product.img %}
                 <img src="{{ product.img.url }}" alt="{{ product.name }}" class="size-12 rounded-lg object-cover">
@@ -83,11 +87,16 @@
                 <span class="flex size-12 items-center justify-center rounded-lg bg-slate-200 text-xs text-slate-400">—</span>
               {% endif %}
             </td>
-            <td class="px-4 py-3 font-mono">{{ product.code }}</td>
-            <td class="whitespace-nowrap px-4 py-3 font-medium"><a href="{% url 'dashboard:product_detail' product.pk %}" class="hover:text-indigo-600 hover:underline">{{ product.name }}</a></td>
+            <td class="hidden px-4 py-3 font-mono lg:table-cell">{{ product.code }}</td>
+            {# lg:whitespace-nowrap = sotto lg il nome può andare a capo (i nomi lunghi spingevano fuori le Azioni) #}
+            {# Sotto lg la colonna Stato è nascosta: "Non disponibile" compare sotto il nome (lg:hidden = solo su schermi piccoli) #}
+            <td class="px-4 py-3 font-medium lg:whitespace-nowrap">
+              <a href="{% url 'dashboard:product_detail' product.pk %}" class="hover:text-indigo-600 hover:underline">{{ product.name }}</a>
+              {% if not product.available %}<span class="mt-1 block text-xs font-normal text-slate-500 lg:hidden">Non disponibile</span>{% endif %}
+            </td>
             {# product.category.name = nessuna query in più grazie a select_related #}
-            <td class="whitespace-nowrap px-4 py-3">{{ product.category.name }}</td>
-            <td class="px-4 py-3">
+            <td class="hidden whitespace-nowrap px-4 py-3 xl:table-cell">{{ product.category.name }}</td>
+            <td class="hidden px-4 py-3 lg:table-cell">
               {# Badge: verde se disponibile, grigio se no #}
               {% if product.available %}
                 <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800">Disponibile</span>
