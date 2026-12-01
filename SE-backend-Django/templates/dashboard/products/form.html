@@ -28,31 +28,24 @@
           <p class="rounded-lg bg-red-50 p-3 text-sm text-red-700">{{ error }}</p>
         {% endfor %}
 
-        {% for field in form %}
-          <div>
-            {# widget_type = che widget è il campo: la checkbox va disegnata diversa #}
-            {% if field.widget_type == "checkbox" %}
-              {# Checkbox: casella ed etichetta sulla stessa riga, etichetta a destra #}
-              <div class="flex items-center gap-2">
-                {{ field }}
-                <label for="{{ field.id_for_label }}" class="cursor-pointer text-sm font-medium text-slate-700">{{ field.label }}</label>
-              </div>
-            {% else %}
-              {# Tutti gli altri campi: etichetta sopra, campo sotto #}
-              <label for="{{ field.id_for_label }}" class="mb-2 block text-sm font-medium text-slate-700">{{ field.label }}</label>
-              {{ field }}
-            {% endif %}
+        {# Campi italiani (obbligatori e non): il markup di ogni campo è in _field.html #}
+        {# italian_fields viene da EnglishFieldsMixin: tutti i campi che NON finiscono con "_en" #}
+        {% for field in form.italian_fields %}
+          {% include "dashboard/_field.html" %}
+        {% endfor %}
 
-            {# help_text: per la categoria cambia tra creazione e modifica (vedi __init__ del form) #}
-            {% if field.help_text %}
-              <p class="mt-1 text-xs text-slate-500">{{ field.help_text }}</p>
-            {% endif %}
-            {# Un paragrafo rosso per ogni errore del campo #}
-            {% for error in field.errors %}
-              <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+        {# Campi inglesi in un riquadro richiudibile (<details>, niente JavaScript). #}
+        {# Si apre da solo se c'è già un testo inglese (modifica) o se il form ha errori #}
+        <details class="rounded-lg border border-slate-200 bg-white p-4" {% if form.name_en.value or form.description_en.value or form.errors %}open{% endif %}>
+          <summary class="cursor-pointer text-sm font-semibold text-slate-700">Inglese (facoltativo)</summary>
+          <p class="mt-2 text-xs text-slate-500">Se lasci vuoto, il sito in inglese mostra il testo italiano.</p>
+          <div class="mt-4 flex flex-col gap-5">
+            {# english_fields: i campi che finiscono con "_en" (name_en, description_en) #}
+            {% for field in form.english_fields %}
+              {% include "dashboard/_field.html" %}
             {% endfor %}
           </div>
-        {% endfor %}
+        </details>
 
         {# Bottoni a destra: Annulla (secondario) e Salva (principale indigo) #}
         <div class="flex justify-end gap-3">

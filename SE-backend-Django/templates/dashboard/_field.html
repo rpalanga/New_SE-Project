@@ -1,0 +1,25 @@
+{# Dato che il blocco del codice è identico sia in products/form che in categories/form ho inserito l'include per prender il codice direttamente da qui senza riperterlo #}
+
+<div class="wrap-anywhere">
+  {# widget_type = che widget è il campo: la checkbox va disegnata diversa #}
+  {% if field.widget_type == 'checkbox' %}
+    {# Checkbox: casella ed etichetta sulla stessa riga, etichetta a destra #}
+    <div class="flex items-center gap-2">
+      {{ field }}
+      <label for="{{ field.id_for_label }}" class="cursor-pointer text-sm font-medium text-slate-700">{{ field.label }}</label>
+    </div>
+  {% else %}
+    {# Tutti gli altri campi: etichetta sopra, campo sotto #}
+    <label for="{{ field.id_for_label }}" class="mb-2 block text-sm font-medium text-slate-700">{{ field.label }}</label>
+    {{ field }}
+  {% endif %}
+
+  {# help_text: per la categoria cambia tra creazione e modifica (vedi __init__ del form) #}
+  {% if field.help_text %}
+    <p class="mt-1 text-xs text-slate-500">{{ field.help_text }}</p>
+  {% endif %}
+  {# Un paragrafo rosso per ogni errore del campo #}
+  {% for error in field.errors %}
+    <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+  {% endfor %}
+</div>

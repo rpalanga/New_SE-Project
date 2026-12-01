@@ -5,6 +5,11 @@ from django.utils import timezone
 class Category(models.Model):
     
     name = models.CharField(max_length=255)
+    # Nome in inglese, facoltativo.
+    # blank=True: il form accetta il campo vuoto.
+    # Niente null=True: per i testi, "vuoto" vale "" (consiglio della documentazione di Django).
+    # Niente default: le righe che esistono già ricevono "" in automatico, perché blank=True senza null.
+    name_en = models.CharField('nome (inglese)', max_length=255,blank=True)
     img = models.ImageField(upload_to='categories/',max_length=255, null=True, blank=True)
     code = models.CharField(max_length=10, unique= True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -22,7 +27,11 @@ class ProductManager(models.Manager):
         return super().get_queryset().filter(deleted_at__isnull= True)
 class Product(models.Model):
     name = models.CharField(max_length=255)
+    # Nome in inglese, facoltativo: se è vuoto, Nuxt mostrerà quello italiano.
+    name_en = models.CharField('nome (inglese)', max_length=255,blank=True)
     description = models.TextField()
+    # Descrizione in inglese, facoltativa.
+    description_en = models.TextField('descrizione (inglese)', blank=True)
     img = models.ImageField( upload_to='products/',max_length=255, null= True, blank=True)
     code = models.CharField(max_length=10, unique=True,blank=True)
     available = models.BooleanField(default=True)

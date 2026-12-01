@@ -17,7 +17,7 @@ INPUT_CLASSES = (
 # file:* = stile del bottone "Scegli file" dentro l'input (stesso scuro della sidebar)
 FILE_CLASSES = (
     "block w-full cursor-pointer rounded-lg border border-slate-300 bg-white text-sm text-slate-900 "
-    "file:mr-3 ml-3 file:border-0 file:bg-slate-800 file:px-4 file:py-2.5 file:text-slate-100 hover:file:bg-slate-700"
+    "file:ms-0 file:mr-3 file:border-0 file:bg-slate-800 file:px-4 file:py-2.5 file:text-slate-100 hover:file:bg-slate-700"
 )
 
 # GRANDEZZA MASSIMA IMG CARICABILE
@@ -39,7 +39,20 @@ def validate_image(img):
     return img
 
 
-class CategoryForm(forms.ModelForm):
+# Divide i campi in italiani e inglesi per mostrarli in due sezioni del form.
+class EnglishFieldsMixin:
+    """Divide i campi del form in italiani ed inglesi (quelli che finiscono con "_en").
+    Si usa nei template: {% for field in form.italian_fields %} / {% for field in form.english_fields %}.
+    """
+
+    def italian_fields(self):
+        return [field for field in self if not field.name.endswith("_en")]
+
+    def english_fields(self):
+        return [field for field in self if field.name.endswith("_en")]
+
+
+class CategoryForm(EnglishFieldsMixin, forms.ModelForm):
     # "code" dichiarato a mano: SOSTITUISCE quello generato dal modello, per aggiungere
     # il validatore, il messaggio di "unique" e il widget con uppercase.
     # Niente max_length: la regex {2,3} controlla già la lunghezza (altrimenti 4 lettere = DUE errori).
@@ -56,10 +69,11 @@ class CategoryForm(forms.ModelForm):
 
     class Meta:
         model = Category
-        fields = ["name", "code", "img"]
-        labels = {"name": "Nome", "img": "Immagine"}
+        fields = ["name", "code", "img", "name_en"]
+        labels = {"name": "Nome", "img": "Immagine", "name_en": "Nome (inglese)"}
         widgets = {
             "name": forms.TextInput(attrs={"class": INPUT_CLASSES}),
+            "name_en": forms.TextInput(attrs={"class": INPUT_CLASSES}),
             "img": forms.ClearableFileInput(
                 attrs={
                     "class": FILE_CLASSES,
@@ -90,20 +104,31 @@ class CategoryForm(forms.ModelForm):
         return validate_image(self.cleaned_data.get("img"))
 
 
-class ProductForm(forms.ModelForm):
+class ProductForm(EnglishFieldsMixin, forms.ModelForm):
 
     class Meta:
         model = Product
-        fields = ["name", "category", "description", "available", "img"]
+        fields = [
+            "name",
+            "category",
+            "description",
+            "available",
+            "img",
+            "name_en",
+            "description_en",
+        ]
         labels = {
             "name": "Nome",
+            "name_en": "Nome (inglese)",
             "img": "Immagine",
             "available": "Disponibilità",
             "description": "Descrizione",
+            "description_en": "Descrizione (inglese)",
             "category": "Categoria di riferimento",
         }
         widgets = {
             "name": forms.TextInput(attrs={"class": INPUT_CLASSES}),
+            "name_en": forms.TextInput(attrs={"class": INPUT_CLASSES}),
             "img": forms.ClearableFileInput(
                 attrs={
                     "class": FILE_CLASSES,
@@ -114,6 +139,7 @@ class ProductForm(forms.ModelForm):
                 attrs={"class": "size-4 cursor-pointer accent-indigo-600"}
             ),
             "description": forms.Textarea(attrs={"class": INPUT_CLASSES}),
+            "description_en": forms.Textarea(attrs={"class": INPUT_CLASSES}),
             "category": forms.Select(attrs={"class": INPUT_CLASSES}),
         }
 
@@ -137,23 +163,23 @@ class ProductForm(forms.ModelForm):
 
     def clean_img(self):
         return validate_image(self.cleaned_data.get("img"))
-    
-    
-    
+
+
 phone_validator = RegexValidator(
     regex=r"^\+?[0-9 ]{6,20}$",
     message="Inserisci un numero valido: solo cifre e spazi, con + facoltativo davanti.",
 )
+
 
 class ContactForm(forms.ModelForm):
     class Meta:
         model = Contact
         fields = ["name", "email", "cell", "address"]
         labels = {
-            "name":"Nome",
-            "email":"Email",
-            "cell":"Telefono",
-            "address":"Indirizzo",
+            "name": "Nome",
+            "email": "Email",
+            "cell": "Telefono",
+            "address": "Indirizzo",
         }
         widgets = {
             "name": forms.TextInput(attrs={"class": INPUT_CLASSES}),
@@ -161,13 +187,13 @@ class ContactForm(forms.ModelForm):
             "cell": forms.TextInput(attrs={"class": INPUT_CLASSES, "type": "tel"}),
             "address": forms.TextInput(attrs={"class": INPUT_CLASSES}),
         }
-        
+
     def clean_cell(self):
         cell = self.cleaned_data["cell"].strip()
         phone_validator(cell)
         return cell
-    
-    
+
+
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = get_user_model()
@@ -179,8 +205,16 @@ class ProfileForm(forms.ModelForm):
             "email": "Email",
         }
         widgets = {
-            "username": forms.TextInput(attrs={"class": INPUT_CLASSES, "autocomplete": "username"}),
-            "first_name": forms.TextInput(attrs={"class": INPUT_CLASSES, "autocomplete": "given-name"}),
-            "last_name": forms.TextInput(attrs={"class": INPUT_CLASSES, "autocomplete": "family-name"}),
-            "email": forms.EmailInput(attrs={"class": INPUT_CLASSES, "autocomplete": "email"}),
+            "username": forms.TextInput(
+                attrs={"class": INPUT_CLASSES, "autocomplete": "username"}
+            ),
+            "first_name": forms.TextInput(
+                attrs={"class": INPUT_CLASSES, "autocomplete": "given-name"}
+            ),
+            "last_name": forms.TextInput(
+                attrs={"class": INPUT_CLASSES, "autocomplete": "family-name"}
+            ),
+            "email": forms.EmailInput(
+                attrs={"class": INPUT_CLASSES, "autocomplete": "email"}
+            ),
         }

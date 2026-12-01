@@ -5,13 +5,13 @@ from .models import Category, Product
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
     list_display = ['id','name', 'created_at', 'code']
-    search_fields = ['name','code']
+    search_fields = ['name','name_en','code']
     
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
     list_display = ['id','name', 'category', 'available', 'deleted_at', 'code']
     list_filter = ['available', 'category', ('deleted_at', admin.EmptyFieldListFilter)]
-    search_fields = ['name','description', 'code']
+    search_fields = ['name','name_en','description','description_en', 'code']
     readonly_fields = ['code']
     actions = ['soft_delete', 'restore']
     

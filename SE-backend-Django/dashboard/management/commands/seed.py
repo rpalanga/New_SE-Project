@@ -7,61 +7,62 @@ from django.utils import timezone
 from catalog.models import Category, Product
 from contacts.models import Contact, Client, ClientItem
 
-CATEGORIES = [("Sedie", "SE"),
-              ("Tavoli", "TA"),
-              ("Tavoli Curvi", "TC"),
-              ("Attrezzature", "AT"),
-              ("Arredi", "AR"), 
-              ("Minuterie", "MI"),
+CATEGORIES = [("Sedie", "SE", "Chairs"),
+              ("Tavoli", "TA", "Tables"),
+              ("Tavoli Curvi", "TC", "Curved Tables"),
+              ("Attrezzature", "AT", "Equipment"),
+              ("Arredi", "AR", "Furniture"),
+              ("Minuterie", "MI", "Accessories"),
               ]
 
+# name_en / description_en = traduzioni inglesi di nome e descrizione
 PRODUCTS = [
     # --- Sedie ---
-    {"name": "Sedia Croce", "description": "Sedia in legno con schienale a croce.", "available": True, "category": "Sedie"},
-    {"name": "Sedia Thonet", "description": "Sedia Thonet in legno curvato.", "available": True, "category": "Sedie"},
-    {"name": "Sedia Mhonet", "description": "Sedia Thonet.", "available": True, "category": "Sedie"}, 
-    {"name": "Sedia Thonet Nera", "description": "Sedia Thonet in legno curvato, colore nero.", "available": True, "category": "Sedie"},
-    {"name": "Sedia Ghost", "description": "Sedia trasparente in policarbonato.", "available": True, "category": "Sedie"},
-    {"name": "Sedia Folder", "description": "Sedia pieghevole.", "available": True, "category": "Sedie"},
-    {"name": "Sedia Chiavarina", "description": "Sedia Chiavarina classica.", "available": True, "category": "Sedie"},
-    {"name": "Sedia Chiavarina Oro", "description": "Sedia Chiavarina, finitura oro.", "available": True, "category": "Sedie"},
-    {"name": "Sedia Chiavarina Nera", "description": "Sedia Chiavarina, finitura nera.", "available": True, "category": "Sedie"},
-    {"name": "Sedia City", "description": "Sedia City.", "available": True, "category": "Sedie"},
-    {"name": "Sedia Goya", "description": "Sedia Goya.", "available": True, "category": "Sedie"},
-    {"name": "Sedia Provenza", "description": "Sedia Provenza.", "available": True, "category": "Sedie"},
-    {"name": "Puof Cilindro Nero", "description": "Pouf cilindrico, colore nero.", "available": True, "category": "Sedie"},
-    {"name": "Puof Cilindro Bianco", "description": "Pouf cilindrico, colore bianco.", "available": True, "category": "Sedie"},
-    {"name": "Puof Cubo", "description": "Pouf a forma di cubo.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Croce", "name_en": "Cross-back Chair", "description": "Sedia in legno con schienale a croce.", "description_en": "Wooden chair with a cross-shaped back.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Thonet", "name_en": "Thonet Chair", "description": "Sedia Thonet in legno curvato.", "description_en": "Thonet chair in bentwood.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Mhonet", "name_en": "Mhonet Chair", "description": "Sedia Thonet.", "description_en": "Thonet chair.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Thonet Nera", "name_en": "Black Thonet Chair", "description": "Sedia Thonet in legno curvato, colore nero.", "description_en": "Thonet chair in bentwood, black.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Ghost", "name_en": "Ghost Chair", "description": "Sedia trasparente in policarbonato.", "description_en": "Clear polycarbonate chair.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Folder", "name_en": "Folder Chair", "description": "Sedia pieghevole.", "description_en": "Folding chair.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Chiavarina", "name_en": "Chiavari Chair", "description": "Sedia Chiavarina classica.", "description_en": "Classic Chiavari chair.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Chiavarina Oro", "name_en": "Gold Chiavari Chair", "description": "Sedia Chiavarina, finitura oro.", "description_en": "Chiavari chair, gold finish.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Chiavarina Nera", "name_en": "Black Chiavari Chair", "description": "Sedia Chiavarina, finitura nera.", "description_en": "Chiavari chair, black finish.", "available": True, "category": "Sedie"},
+    {"name": "Sedia City", "name_en": "City Chair", "description": "Sedia City.", "description_en": "City chair.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Goya", "name_en": "Goya Chair", "description": "Sedia Goya.", "description_en": "Goya chair.", "available": True, "category": "Sedie"},
+    {"name": "Sedia Provenza", "name_en": "Provence Chair", "description": "Sedia Provenza.", "description_en": "Provence-style chair.", "available": True, "category": "Sedie"},
+    {"name": "Puof Cilindro Nero", "name_en": "Black Cylinder Pouf", "description": "Pouf cilindrico, colore nero.", "description_en": "Cylindrical pouf, black.", "available": True, "category": "Sedie"},
+    {"name": "Puof Cilindro Bianco", "name_en": "White Cylinder Pouf", "description": "Pouf cilindrico, colore bianco.", "description_en": "Cylindrical pouf, white.", "available": True, "category": "Sedie"},
+    {"name": "Puof Cubo", "name_en": "Cube Pouf", "description": "Pouf a forma di cubo.", "description_en": "Cube-shaped pouf.", "available": True, "category": "Sedie"},
 
     # --- Tavoli ---
-    {"name": "Tavolo Tecnico Rettangolare", "description": "Tavolo tecnico rettangolare per banchetti.", "available": True, "category": "Tavoli"},
-    {"name": "Tavolo Tondo", "description": "Tavolo tondo per banchetti.", "available": True, "category": "Tavoli"},
-    {"name": "Tavolo Shabby Brown", "description": "Tavolo in legno stile shabby, colore marrone.", "available": True, "category": "Tavoli"},
-    {"name": "Tavolo Shabby Brown con cavalletti", "description": "Tavolo in legno stile shabby su cavalletti.", "available": True, "category": "Tavoli"},
-    {"name": "Tavolo Alto Tondo 80 cm", "description": "Tavolo alto tondo, diametro 80 cm.", "available": True, "category": "Tavoli"},
+    {"name": "Tavolo Tecnico Rettangolare", "name_en": "Rectangular Banquet Table", "description": "Tavolo tecnico rettangolare per banchetti.", "description_en": "Rectangular folding table for banquets.", "available": True, "category": "Tavoli"},
+    {"name": "Tavolo Tondo", "name_en": "Round Table", "description": "Tavolo tondo per banchetti.", "description_en": "Round banquet table.", "available": True, "category": "Tavoli"},
+    {"name": "Tavolo Shabby Brown", "name_en": "Shabby Brown Table", "description": "Tavolo in legno stile shabby, colore marrone.", "description_en": "Shabby-style wooden table, brown.", "available": True, "category": "Tavoli"},
+    {"name": "Tavolo Shabby Brown con cavalletti", "name_en": "Shabby Brown Trestle Table", "description": "Tavolo in legno stile shabby su cavalletti.", "description_en": "Shabby-style wooden table on trestles.", "available": True, "category": "Tavoli"},
+    {"name": "Tavolo Alto Tondo 80 cm", "name_en": "Round Cocktail Table 80 cm", "description": "Tavolo alto tondo, diametro 80 cm.", "description_en": "Round high table, 80 cm diameter.", "available": True, "category": "Tavoli"},
 
     # --- Tavoli Curvi ---
-    {"name": "Tavolo Curvo Composizione S", "description": "Tavoli curvi in composizione a S.", "available": True, "category": "Tavoli Curvi"},
-    {"name": "Tavolo Curvo Circolare 12 m", "description": "Tavoli curvi in composizione circolare, diametro 12 metri.", "available": True, "category": "Tavoli Curvi"},
-    {"name": "Tavolo Curvo Circolare 8 m", "description": "Tavoli curvi in composizione circolare, diametro 8 metri.", "available": True, "category": "Tavoli Curvi"},
+    {"name": "Tavolo Curvo Composizione S", "name_en": "S-shaped Curved Table", "description": "Tavoli curvi in composizione a S.", "description_en": "Curved tables arranged in an S shape.", "available": True, "category": "Tavoli Curvi"},
+    {"name": "Tavolo Curvo Circolare 12 m", "name_en": "Circular Curved Table 12 m", "description": "Tavoli curvi in composizione circolare, diametro 12 metri.", "description_en": "Curved tables arranged in a circle, 12 metre diameter.", "available": True, "category": "Tavoli Curvi"},
+    {"name": "Tavolo Curvo Circolare 8 m", "name_en": "Circular Curved Table 8 m", "description": "Tavoli curvi in composizione circolare, diametro 8 metri.", "description_en": "Curved tables arranged in a circle, 8 metre diameter.", "available": True, "category": "Tavoli Curvi"},
 
     # --- Arredi ---
-    {"name": "Set Folder", "description": "Set di arredi Folder.", "available": True, "category": "Arredi"},
-    {"name": "Set Ferro Battuto", "description": "Set di arredi in ferro battuto.", "available": True, "category": "Arredi"},
-    {"name": "Set Vera", "description": "Set di arredi Vera.", "available": True, "category": "Arredi"},
-    {"name": "Set Country", "description": "Set di arredi stile country.", "available": True, "category": "Arredi"},
-    {"name": "Set Luigi XVI", "description": "Set di arredi stile Luigi XVI.", "available": True, "category": "Arredi"},
-    {"name": "Panca da Cerimonia", "description": "Panca per cerimonie.", "available": True, "category": "Arredi"},
-    {"name": "Bancarella Buffet", "description": "Bancarella per allestimento buffet.", "available": True, "category": "Arredi"},
-    {"name": "Stufa a Piramide", "description": "Stufa a piramide per esterni.", "available": True, "category": "Arredi"},
-    {"name": "Braciere Rame", "description": "Braciere in rame.", "available": True, "category": "Arredi"},
+    {"name": "Set Folder", "name_en": "Folder Set", "description": "Set di arredi Folder.", "description_en": "Folder furniture set.", "available": True, "category": "Arredi"},
+    {"name": "Set Ferro Battuto", "name_en": "Wrought Iron Set", "description": "Set di arredi in ferro battuto.", "description_en": "Wrought iron furniture set.", "available": True, "category": "Arredi"},
+    {"name": "Set Vera", "name_en": "Vera Set", "description": "Set di arredi Vera.", "description_en": "Vera furniture set.", "available": True, "category": "Arredi"},
+    {"name": "Set Country", "name_en": "Country Set", "description": "Set di arredi stile country.", "description_en": "Country-style furniture set.", "available": True, "category": "Arredi"},
+    {"name": "Set Luigi XVI", "name_en": "Louis XVI Set", "description": "Set di arredi stile Luigi XVI.", "description_en": "Louis XVI-style furniture set.", "available": True, "category": "Arredi"},
+    {"name": "Panca da Cerimonia", "name_en": "Ceremony Bench", "description": "Panca per cerimonie.", "description_en": "Bench for ceremonies.", "available": True, "category": "Arredi"},
+    {"name": "Bancarella Buffet", "name_en": "Buffet Cart", "description": "Bancarella per allestimento buffet.", "description_en": "Cart for buffet displays.", "available": True, "category": "Arredi"},
+    {"name": "Stufa a Piramide", "name_en": "Pyramid Patio Heater", "description": "Stufa a piramide per esterni.", "description_en": "Pyramid heater for outdoor use.", "available": True, "category": "Arredi"},
+    {"name": "Braciere Rame", "name_en": "Copper Brazier", "description": "Braciere in rame.", "description_en": "Copper brazier.", "available": True, "category": "Arredi"},
 
     # --- Minuterie ---
-    {"name": "Vassoi", "description": "Vassoi per servizio.", "available": True, "category": "Minuterie"},
-    {"name": "Coppe Champagne", "description": "Coppe da champagne.", "available": True, "category": "Minuterie"},
-    {"name": "Cilindri", "description": "Cilindri decorativi.", "available": True, "category": "Minuterie"},
-    {"name": "Pumi", "description": "Pumi decorativi.", "available": True, "category": "Minuterie"},
-    {"name": "Tableau Mariage", "description": "Tableau per la disposizione degli invitati.", "available": True, "category": "Minuterie"},
+    {"name": "Vassoi", "name_en": "Trays", "description": "Vassoi per servizio.", "description_en": "Serving trays.", "available": True, "category": "Minuterie"},
+    {"name": "Coppe Champagne", "name_en": "Champagne Coupes", "description": "Coppe da champagne.", "description_en": "Champagne coupes.", "available": True, "category": "Minuterie"},
+    {"name": "Cilindri", "name_en": "Cylinders", "description": "Cilindri decorativi.", "description_en": "Decorative cylinders.", "available": True, "category": "Minuterie"},
+    {"name": "Pumi", "name_en": "Pumi", "description": "Pumi decorativi.", "description_en": "Decorative pumi (traditional Apulian ceramic buds).", "available": True, "category": "Minuterie"},
+    {"name": "Tableau Mariage", "name_en": "Wedding Seating Chart", "description": "Tableau per la disposizione degli invitati.", "description_en": "Display board showing where guests are seated.", "available": True, "category": "Minuterie"},
 ]
 
 
@@ -153,9 +154,10 @@ class Command(BaseCommand):
             self.stdout.write('Tabelle Svuotate')
             
         categories = {}
-        for name,code in CATEGORIES:
+        for name,code, name_en in CATEGORIES:
             categories[name] = Category.objects.create(
                 name=name,
+                name_en=name_en,
                 code=code
                 )
             
@@ -163,7 +165,11 @@ class Command(BaseCommand):
         for data in PRODUCTS:
             products[data['name']] = Product.objects.create(
                 name=data['name'],
+                # accesso diretto: tutti i prodotti del seed hanno la traduzione,
+                # se ne manca una il seed si ferma con KeyError (meglio accorgersene subito)
+                name_en=data['name_en'],
                 description=data['description'],
+                description_en=data['description_en'],
                 available=data['available'],
                 category=categories[data['category']],
             )
