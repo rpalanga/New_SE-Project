@@ -1,0 +1,39 @@
+{% extends "base_guest.html" %}
+
+{% block title %}Verifica{% endblock %}
+
+{% block content %}
+  {# Stessa card del login, così i due passaggi sembrano una cosa sola #}
+  <div class="w-full max-w-sm rounded-lg border border-slate-200 bg-slate-50 p-6 shadow-sm">
+    <h1 class="mb-1 text-xl font-bold">Verifica in due passaggi</h1>
+    <p class="mb-6 text-sm text-slate-500">
+      Scrivi il codice a 6 cifre dell'app di autenticazione.
+      Se non hai il telefono, usa uno dei codici di riserva.
+    </p>
+
+    <form method="post" action="{% url 'dashboard:otp_verify' %}" novalidate class="space-y-4">
+      {% csrf_token %}
+      <div>
+        <label for="{{ form.token.id_for_label }}" class="mb-1 block text-sm font-medium">{{ form.token.label }}</label>
+        {{ form.token }}
+        {% for error in form.token.errors %}
+          <p class="mt-1 text-sm text-red-700">{{ error }}</p>
+        {% endfor %}
+      </div>
+
+      {# next = pagina dove tornare dopo il codice (già controllata dalla vista) #}
+      <input type="hidden" name="next" value="{{ next }}">
+
+      <button type="submit"
+              class="w-full rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-indigo-50 hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300">
+        Verifica
+      </button>
+    </form>
+
+    {# Via d'uscita: in Django 5 il logout si fa SOLO con POST (un link GET dà 405) #}
+    <form method="post" action="{% url 'logout' %}" class="mt-4 text-center">
+      {% csrf_token %}
+      <button type="submit" class="text-sm text-slate-500 hover:underline">Esci e torna al login</button>
+    </form>
+  </div>
+{% endblock %}

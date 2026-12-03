@@ -45,6 +45,13 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'corsheaders',
+    # 2FA: il nucleo di django-otp
+    'django_otp',
+    # dispositivo TOTP: l'app sul telefono che genera un codice a 6 cifre ogni 30 secondi
+    'django_otp.plugins.otp_totp',
+    # dispositivo "statico": i codici di riserva monouso (se perdi il telefono)
+    'django_otp.plugins.otp_static',
+
     'catalog',
     'contacts',
     'dashboard',
@@ -57,6 +64,9 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    # DEVE stare DOPO AuthenticationMiddleware: lavora su request.user
+    # e gli aggiunge il metodo is_verified() (True solo dopo il codice 2FA)
+    'django_otp.middleware.OTPMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     
@@ -160,6 +170,10 @@ ADMIN_EMAIL = env.list('ADMIN_EMAIL')
 # Autenticazione dashboard
 # Quando l'utente non è loggato
 LOGIN_URL = 'login'
+# 2FA (django-otp)
+# Nome mostrato nell'app di autenticazione accanto all'account
+OTP_TOTP_ISSUER = 'Saponari Eventi'
+
 #Dove va quando il login è riuscito
 LOGIN_REDIRECT_URL = 'dashboard:home'
 #Mentre dopo il logout

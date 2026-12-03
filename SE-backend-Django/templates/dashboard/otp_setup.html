@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Verifica in due passaggi{% endblock %}
+
+{% block content %}
+  <div class="mx-auto max-w-2xl space-y-4">
+    <h1 class="text-2xl font-bold">Verifica in due passaggi</h1>
+
+    <section class="rounded-lg border border-slate-200 bg-slate-50 p-6 shadow-sm">
+      <ol class="mb-6 list-decimal space-y-1 pl-5 text-sm text-slate-700">
+        <li>Apri l'app di autenticazione (Password di iOS, Google Authenticator, Authy…).</li>
+        <li>Scansiona il QR code qui sotto.</li>
+        <li>Scrivi il codice a 6 cifre che compare nell'app.</li>
+      </ol>
+
+      {# [&>svg]:w-full = "l'svg figlio diretto prende tutta la larghezza del riquadro" (variante arbitraria di Tailwind) #}
+      {# fondo bianco obbligatorio: su sfondo scuro alcune app non leggono il QR #}
+      <div class="mx-auto mb-4 w-52 rounded-lg bg-white p-3 [&>svg]:h-auto [&>svg]:w-full">
+        {{ qr_svg }}
+      </div>
+
+      <p class="mb-6 text-center text-xs text-slate-500">
+        Non riesci a scansionare? Inserisci a mano questa chiave:<br>
+        <code class="break-all font-mono text-sm text-slate-800">{{ secret }}</code>
+      </p>
+
+      <form method="post" action="{% url 'dashboard:otp_setup' %}" novalidate class="flex flex-col gap-4">
+        {% csrf_token %}
+        <div>
+          <label for="{{ form.token.id_for_label }}" class="mb-1 block text-sm font-medium">{{ form.token.label }}</label>
+          {{ form.token }}
+          {% for error in form.token.errors %}
+            <p class="mt-1 text-sm text-red-700">{{ error }}</p>
+          {% endfor %}
+        </div>
+        <button type="submit"
+                class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-indigo-50 hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300">
+          Attiva la verifica in due passaggi
+        </button>
+      </form>
+    </section>
+  </div>
+{% endblock %}

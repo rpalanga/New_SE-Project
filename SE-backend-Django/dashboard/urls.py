@@ -35,4 +35,8 @@ urlpatterns = [
         # Profilo: GET/POST dati personali; solo POST per la password
     path("profilo/", views.ProfileUpdateView.as_view(), name="profile"),
     path("profilo/password/", views.ProfilePasswordView.as_view(), name="profile_password"),
+    # 2FA: configurazione dell'app di autenticazione (QR + primo codice + codici di riserva)
+    path("profilo/2fa/", views.OTPSetupView.as_view(), name="otp_setup"),
+    # 2FA: secondo passaggio del login (codice dell'app o codice di riserva)
+    path("verifica/", views.OTPVerifyView.as_view(), name="otp_verify"),
 ]

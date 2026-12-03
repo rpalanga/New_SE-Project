@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Codici di riserva{% endblock %}
+
+{% block content %}
+  <div class="mx-auto max-w-2xl space-y-4">
+    <h1 class="text-2xl font-bold">Verifica in due passaggi attiva ✓</h1>
+
+    <section class="rounded-lg border border-amber-200 bg-amber-50 p-6 shadow-sm">
+      <h2 class="mb-2 text-lg font-semibold">Salva subito i codici di riserva</h2>
+      <p class="mb-4 text-sm text-amber-900">
+        Servono se perdi il telefono. Ognuno vale <strong>una sola volta</strong>.
+        Copiali nel tuo password manager: questa pagina <strong>non verrà più mostrata</strong>.
+      </p>
+
+      {# 2 colonne su mobile, 5 da sm in su: 10 codici = 2 righe ordinate #}
+      <ul class="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-5">
+        {% for code in backup_codes %}
+          <li class="rounded border border-slate-200 bg-white p-2 text-center font-mono text-sm">{{ code }}</li>
+        {% endfor %}
+      </ul>
+
+      <a href="{% url 'dashboard:home' %}"
+         class="inline-block rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-indigo-50 hover:bg-indigo-700">
+        Ho salvato i codici, vai alla dashboard
+      </a>
+    </section>
+  </div>
+{% endblock %}

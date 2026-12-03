@@ -1,3 +1,20 @@
+from .mixins import OTPRequiredMixin
+from base64 import b32encode
+
+import qrcode
+import qrcode.image.svg
+
+from django.shortcuts import render
+from django.utils.decorators import method_decorator
+from django.utils.safestring import mark_safe
+from django.views.decorators.cache import never_cache
+
+from django_otp import login as otp_login, user_has_device, verify_token
+from django_otp.plugins.otp_totp.models import TOTPDevice
+from django_otp.plugins.otp_static.models import StaticDevice, StaticToken
+from django.shortcuts import resolve_url
+from django.utils.http import url_has_allowed_host_and_scheme
+
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib import messages
 from django.shortcuts import redirect
@@ -10,7 +27,7 @@ from django.views.generic import TemplateView, ListView, CreateView, UpdateView,
 from django.views import View
 from django.http import HttpResponse
 
-from .forms import CategoryForm, ProductForm, ContactForm, ProfileForm
+from .forms import CategoryForm, ProductForm, ContactForm, ProfileForm, OTPTokenForm, OTPVerifyForm
 
 from catalog.models import Category, Product
 from contacts.models import Client, Contact
@@ -28,7 +45,7 @@ from django.contrib.auth.views import PasswordChangeView
 # ricorda che LoginRequired va prima perchè deve controllare se l'user è loggato
 
 
-class HomeView(LoginRequiredMixin, TemplateView):
+class HomeView(OTPRequiredMixin, TemplateView):
     template_name = "dashboard/home.html"
 
     def get_context_data(self, **kwargs):
@@ -49,7 +66,7 @@ class HomeView(LoginRequiredMixin, TemplateView):
         return context
 
 
-class CategoryListView(LoginRequiredMixin, ListView):
+class CategoryListView(OTPRequiredMixin, ListView):
     # senza dichiarare il template_name Django chiamerebbe catalog/category_list.html
     template_name = "dashboard/categories/list.html"
     # invece di richiamare nel for object_list lo chiameremo categories
@@ -64,7 +81,7 @@ class CategoryListView(LoginRequiredMixin, ListView):
                 "products", filter=Q(products__deleted_at__isnull=True)
             )).order_by("name")
         
-class CategoryCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
+class CategoryCreateView(OTPRequiredMixin, SuccessMessageMixin, CreateView):
     model = Category
     form_class = CategoryForm
     template_name = "dashboard/categories/form.html"
@@ -73,7 +90,7 @@ class CategoryCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
     success_message = 'Categoria "%(name)s" creata. '
     
     
-class CategoryUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
+class CategoryUpdateView(OTPRequiredMixin, SuccessMessageMixin, UpdateView):
     model = Category
     form_class = CategoryForm
     template_name = "dashboard/categories/form.html"
@@ -89,7 +106,7 @@ class CategoryUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
             old_img.delete(save=False)
         return response
     
-class CategoryDeleteView(LoginRequiredMixin, DeleteView):
+class CategoryDeleteView(OTPRequiredMixin, DeleteView):
     model = Category
     success_url = reverse_lazy("dashboard:category_list")
     http_method_names = ["post"]
@@ -113,7 +130,7 @@ class CategoryDeleteView(LoginRequiredMixin, DeleteView):
         messages.success(self.request, f'Categoria "{name}" eliminata.')
         return response
     
-class ClientMarkReadView(LoginRequiredMixin, View):
+class ClientMarkReadView(OTPRequiredMixin, View):
     # Solo Post segna come messaggio letto e cambia il DB, un GET non deve farlo
     http_method_names = ['post']
     
@@ -128,7 +145,7 @@ class ClientMarkReadView(LoginRequiredMixin, View):
         
 # ======== Sezione Prodotti ========
 
-class ProductListView(LoginRequiredMixin, ListView):
+class ProductListView(OTPRequiredMixin, ListView):
     template_name = "dashboard/products/list.html"
     context_object_name = "products"
     paginate_by = 10
@@ -165,7 +182,7 @@ class ProductListView(LoginRequiredMixin, ListView):
         context["search"] = self.search
         return context
 
-class ProductCreateView(LoginRequiredMixin,SuccessMessageMixin, CreateView):
+class ProductCreateView(OTPRequiredMixin,SuccessMessageMixin, CreateView):
     model = Product
     form_class = ProductForm
     template_name = "dashboard/products/form.html"
@@ -182,7 +199,7 @@ class ProductCreateView(LoginRequiredMixin,SuccessMessageMixin, CreateView):
              
         
             
-class ProductUpdateView(LoginRequiredMixin,SuccessMessageMixin, UpdateView):
+class ProductUpdateView(OTPRequiredMixin,SuccessMessageMixin, UpdateView):
     
     model = Product
     form_class = ProductForm
@@ -200,7 +217,7 @@ class ProductUpdateView(LoginRequiredMixin,SuccessMessageMixin, UpdateView):
         return response
         
         
-class ProductDeleteView(LoginRequiredMixin, DeleteView):
+class ProductDeleteView(OTPRequiredMixin, DeleteView):
     model = Product
     success_url = reverse_lazy("dashboard:product_list")
     http_method_names = ["post"]
@@ -213,7 +230,7 @@ class ProductDeleteView(LoginRequiredMixin, DeleteView):
         messages.success(self.request, f"Prodotto «{name}» eliminato.")
         return response
     
-class ProductDetailView(LoginRequiredMixin, DetailView):
+class ProductDetailView(OTPRequiredMixin, DetailView):
     template_name = "dashboard/products/detail.html"
     context_object_name = "product"
     # Product.objects = solo NON cancellati → un prodotto soft-deleted dà 404 (come nell'UpdateView)
@@ -237,7 +254,7 @@ def parse_date_or_none(value):
         # formato giusto ma data impossibile (es. 2026-30-30)
         return None
     
-class ClientListView(LoginRequiredMixin,ListView):
+class ClientListView(OTPRequiredMixin,ListView):
     template_name = "dashboard/clients/list.html"
     context_object_name = "clients"
     paginate_by = 10
@@ -289,7 +306,7 @@ class ClientListView(LoginRequiredMixin,ListView):
 
 
         
-class ClientDetailView(LoginRequiredMixin, DetailView):
+class ClientDetailView(OTPRequiredMixin, DetailView):
     template_name = "dashboard/clients/detail.html"
     context_object_name = "client"
     
@@ -311,27 +328,27 @@ class ClientDetailView(LoginRequiredMixin, DetailView):
 # quindi non si scontrano; qui usiamo comunque nomi con "Dashboard" per non confonderli.
 
 
-class ContactDashboardListView(LoginRequiredMixin,ListView):
+class ContactDashboardListView(OTPRequiredMixin,ListView):
     model = Contact
     template_name = "dashboard/contacts/list.html"
     context_object_name = "contacts"
     ordering = ["name"] 
     
-class ContactCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
+class ContactCreateView(OTPRequiredMixin, SuccessMessageMixin, CreateView):
     model = Contact
     form_class = ContactForm
     template_name = "dashboard/contacts/form.html"
     success_url = reverse_lazy("dashboard:contact_list")
     success_message = 'Recapito "%(name)s" creato.'
     
-class ContactUpdateView(LoginRequiredMixin,SuccessMessageMixin, UpdateView):
+class ContactUpdateView(OTPRequiredMixin,SuccessMessageMixin, UpdateView):
     model = Contact
     form_class = ContactForm
     template_name = "dashboard/contacts/form.html"
     success_url = reverse_lazy("dashboard:contact_list")
     success_message = 'Recapito "%(name)s" aggiornato.'
     
-class ContactDeleteView(LoginRequiredMixin, DeleteView):
+class ContactDeleteView(OTPRequiredMixin, DeleteView):
     model = Contact
     success_url = reverse_lazy("dashboard:contact_list")
     http_method_names  = ["post"]
@@ -346,7 +363,7 @@ class ContactDeleteView(LoginRequiredMixin, DeleteView):
 
 # ======== Profilo: dati personali + cambio password nella STESSA pagina ========
 
-class ProfileUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
+class ProfileUpdateView(OTPRequiredMixin, SuccessMessageMixin, UpdateView):
     form_class = ProfileForm
     template_name = "dashboard/profile.html"
     success_url = reverse_lazy("dashboard:profile")
@@ -366,7 +383,7 @@ class ProfileUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
         return context
 
 
-class ProfilePasswordView(LoginRequiredMixin, SuccessMessageMixin, PasswordChangeView):
+class ProfilePasswordView(OTPRequiredMixin, SuccessMessageMixin, PasswordChangeView):
     # Eredita TUTTO da Django: controllo vecchia password, validatori,
     # update_session_auth_hash (= resti connesso). Cambiamo solo template e destinazione.
     template_name = "dashboard/profile.html"
@@ -384,5 +401,126 @@ class ProfilePasswordView(LoginRequiredMixin, SuccessMessageMixin, PasswordChang
         return context
 
 
+# never_cache: QR e codici di riserva sono SEGRETI → il browser non deve salvarli in cache
+# (altrimenti col tasto "indietro" qualcuno potrebbe rivederli)
+@method_decorator(never_cache, name="dispatch")
+class OTPSetupView(LoginRequiredMixin, View):
+    template_name = "dashboard/otp_setup.html"
+    
+    def get_device(self):
+        # Il dispositivo "in prova" dell'utente (confirmed=False finché non mette un codice giusto).
+        # get_or_create: se ricarichi la pagina il segreto NON cambia → il QR già scansionato resta valido
+        device, _= TOTPDevice.objects.get_or_create(
+            user=self.request.user,
+            confirmed=False,
+            defaults={"name": "App di autenticazione"},
+        )
+        return device
+    
+    def get_context(self, device, form):
+        # config_url = "otpauth://totp/Saponari Eventi:roberto?secret=...&issuer=..."
+        # SvgPathImage → un unico <svg> come testo: niente file su disco, niente Pillow
+        img = qrcode.make(device.config_url, image_factory=qrcode.image.svg.SvgPathImage)
+        return {
+            "form": form,
+            # mark_safe: l'SVG lo generiamo NOI, quindi è sicuro inserirlo come HTML
+            "qr_svg": mark_safe(img.to_string(encoding="unicode")),
+            # stessa chiave del QR, in base32: per chi deve inserirla a mano nell'app
+            "secret": b32encode(device.bin_key).decode(),
+        }
+        
+    def create_backup_codes(self, user, count=10):
+        # Un solo set di codici per Utente, i vecchi si cancellano e se ne creano di nuovi
+        StaticDevice.objects.filter(user=user).delete()
+        device = StaticDevice.objects.create(user=user, name="Codici di riserva", confirmed=True)
+        codes = [StaticToken.random_token() for _ in range(count)]
+        for code in codes:
+             # token_set = related_name della ForeignKey di StaticToken verso StaticDevice
+             device.token_set.create(token=code)
+        return codes
+
+    def get(self, request):
+        # 2FA già attiva (esiste un dispositivo CONFERMATO) → niente nuovo QR
+        if user_has_device(request.user):
+            messages.info(request, "La verifica in due passaggi è già attiva.")
+            return redirect("dashboard:profile")
+        device = self.get_device()
+        return render(request, self.template_name, self.get_context(device, OTPTokenForm()))
+    
+    def post(self, request):
+        if user_has_device(request.user):
+            return redirect("dashboard:profile")
+        device = self.get_device()
+        form = OTPTokenForm(request.POST)
+        # "and" si ferma al primo False: verify_token parte solo se il form è valido (6 cifre)
+        if form.is_valid() and device.verify_token(form.cleaned_data["token"]):
+            device.confirmed = True
+            device.save()
+            backup_codes = self.create_backup_codes(request.user)
+            # segna QUESTA sessione come verificata: request.user.is_verified() → True
+            otp_login(request, device)
+            return render(request, "dashboard/otp_backup_codes.html", {"backup_codes": backup_codes})
+        
+        # Form valido ma codice sbagliato/scaduto (dopo ogni errore django-otp allunga l'attesa)
+        if form.is_valid():
+            form.add_error("token", "Codice errato o scaduto. Riprova con quello nuovo.")
+        return render(request, self.template_name, self.get_context(device, form))
+
+@method_decorator(never_cache, name="dispatch")
+class OTPVerifyView(LoginRequiredMixin, View):
+    # registration/ come login.html: stessa pagina "da ospite", senza sidebar
+    template_name = "registration/otp_verify.html"
+    
+    def get_next_url(self):
+        # next arriva nell'URL (GET) o dal campo nascosto del form (POST)
+        next_url = self.request.POST.get("next") or self.request.GET.get("next")
+         # Solo indirizzi del NOSTRO sito: blocca ?next=https://sito-truffa.it (open redirect)
+        if next_url and url_has_allowed_host_and_scheme(
+            next_url,
+            allowed_hosts={self.request.get_host()},
+            require_https=self.request.is_secure(),
+        ):
+            return next_url
+        # resolve_url trasforma il nome dell'url in indirizzo ("/dashboard/")
+        return resolve_url("dashboard:home")
+    
+    def render_form(self, form):
+        return render(self.request, self.template_name, {"form": form, "next": self.get_next_url()})
+    
+    def get(self, request):
+        # Già verificato in questa sesione, niente da fare
+        if request.user.is_verified():
+            return redirect(self.get_next_url())
+        #Nessun dispositivo confermato, prima va configurato 2FA
+        if not user_has_device(request.user):
+            return redirect("dashboard:otp_setup")
+        return self.render_form(OTPVerifyForm())
+    
+    def post(self, request):
+        if not user_has_device(request.user):
+            return redirect("dashboard:otp_setup")
+        form = OTPVerifyForm(request.POST)
+        
+        if form.is_valid():
+            token = form.cleaned_data["token"]
+            # Scegliamo il dispositivo giusto per il formato: cifre, app, lettere, codice di riserva
+            model = TOTPDevice if token.isdigit() else StaticDevice
+            device = model.objects.devices_for_user(request.user, confirmed=True).first()
+            # verfify_token (django_otp) = controllo in transizione + limite di tentativi.
+            # Restituisce il dispositivo se il codice è giusto, altrimenti None
+            if device is not None:
+                device = verify_token(request.user, device.persistent_id, token)
+                
+            if device is not None:
+                # Da qui request.user.is_verified() = True per tutta la sessione
+                otp_login(request, device)
+                if isinstance(device, StaticDevice):
+                    remaining = device.token_set.count()
+                    messages.warning(
+                        request,
+                        f"Hai usato un codice di riserva, te ne restano {remaining}",
+                    )
+                return redirect(self.get_next_url())
+            form.add_error("token", "Codice errato o scaduto. Riprova.")
             
-     
+        return self.render_form(form)

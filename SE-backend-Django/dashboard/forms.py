@@ -1,3 +1,4 @@
+import re
 from django import forms
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import UploadedFile
@@ -218,3 +219,46 @@ class ProfileForm(forms.ModelForm):
                 attrs={"class": INPUT_CLASSES, "autocomplete": "email"}
             ),
         }
+
+
+#=======2FA========
+# Codice a 6 cifre generato dall'app di autenticazione (TOTP)
+class OTPTokenForm(forms.Form):
+    token = forms.CharField(
+        label="Codice a 6 cifre",
+        max_length=6,
+        # ^\d{6}$ = ESATTAMENTE 6 cifre, dall'inizio alla fine (occhio al quantificatore {6}!)
+        validators=[RegexValidator(r"^\d{6}$", "Inserisci le 6 cifre mostrate dall'app.")],
+        widget=forms.TextInput(attrs={
+            "class": INPUT_CLASSES + " text-center tracking-widest",
+            # inputmode=numeric → sul telefono si apre il tastierino numerico
+            "inputmode": "numeric",
+            # one-time-code → iOS/Android propongono il codice da soli
+            "autocomplete": "one-time-code",
+            "autofocus": True,
+        })
+    )
+    
+class OTPVerifyForm(forms.Form):
+    token = forms.CharField(
+        label="Codice di verifica",
+        max_length=16,
+        widget=forms.TextInput(attrs={
+            "class": INPUT_CLASSES + " text-center tracking-widest",
+            "autocomplete": "one-time-code",
+            "autofocus": True,
+        }),
+    )
+    
+    def clean_token(self):
+        # Ripulisce PRIMA di controllare: via spazi (anche in mezzo) e tutto minuscolo,
+        # perché i codici di riserva sono minuscoli ma l'utente potrebbe scriverli in maiuscolo
+        token = self.cleaned_data["token"].replace(" ", "").lower()
+        # \d{6} = app  |  [a-z2-7]{8} = codice di riserva (alfabeto base32)
+        if not re.fullmatch(r"\d{6}|[a-z2-7]{8}", token):
+            raise ValidationError("Inserisci le 6 cifre dell'app o un codice di riserva.")
+        return token
+    
+
+        
+        

@@ -14,6 +14,7 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from django_otp.admin import OTPAdminSite
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import path,include
@@ -21,8 +22,14 @@ from django.views.generic import RedirectView
 from django.conf.urls.static import static
 from django.conf import settings
 
+ # 2FA anche per /admin/: cambiamo la CLASSE dell'admin già esistente.
+# Così restano tutti i modelli registrati con @admin.register e il nome "admin" degli URL,
+# ma has_permission() pretende in più request.user.is_verified().
+admin.site.__class__ = OTPAdminSite
+
 
 urlpatterns = [
+   
     # permanent=False → redirect 302 (temporaneo): il browser non lo memorizza
     path('', RedirectView.as_view(pattern_name='login', permanent=False)),
     # LoginView usa di default il template "registration/login.html".
