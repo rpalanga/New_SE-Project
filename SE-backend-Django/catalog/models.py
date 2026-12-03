@@ -1,3 +1,4 @@
+import re
 from django.db import models
 from django.utils import timezone
 
@@ -53,12 +54,16 @@ class Product(models.Model):
     def save(self, *args, **kwargs):
         if not self.code:
             preff = self.category.code
-            last = Product.all_objects.order_by('-code').filter(code__startswith = preff).first()
-            if last:
-                digits = last.code[len(preff):]
-                number = int(digits) + 1
-            else:
-                number = 1
+            # Solo i codici fatti ESATTAMENTE da prefisso + cifre: "SE001" sì, "SED001" no.
+            # re.escape protegge da caratteri speciali nel prefisso; ^ e $ = inizio e fine stringa.
+            pattern = rf"^{re.escape(preff)}[0-9]+$"
+            # values_list(..., flat=True) -> solo i codici, es. ["SE001", "SE999", "SE1000"]
+            # all_objects: anche gli eliminati (soft delete), così un codice non viene mai riusato
+            codes = Product.all_objects.filter(code__regex=pattern).values_list("code", flat=True)
+            # Massimo NUMERICO calcolato in Python: 1000 > 999 (in ordine alfabetico invece no)
+            numbers = [int(code[len(preff):]) for code in codes]
+            # default=0: se la categoria non ha ancora prodotti, si parte da 1
+            number = max(numbers, default=0) + 1
             self.code = f"{preff}{number:03d}"
         
         super().save(*args,**kwargs)
