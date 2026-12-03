@@ -1,3 +1,98 @@
+from django.contrib.auth import get_user_model
 from django.test import TestCase
+from django.urls import reverse
+from django.utils import timezone
+from django_otp import DEVICE_ID_SESSION_KEY
+from django_otp.plugins.otp_totp.models import TOTPDevice
 
-# Create your tests here.
+from catalog.models import Category, Product
+from contacts.models import Client
+
+class DashboardTestCase(TestCase):
+    """ Base per i test della dashboard: un utente con la 2FA configurata"""
+    
+    @classmethod
+    def setUpTestData(cls):
+        # senza password nei test entriamo con il force_login
+        cls.user = get_user_model().objects.create_user("staff")
+        # Dispositivo TOTP già configurato = la 2FA è configurata
+        cls.device = TOTPDevice.objects.create(user=cls.user, name="Test", confirmed=True)
+        
+    def login_verified(self):
+        # 1) Login senza password (esiste solo nei test)
+        self.client.force_login(self.user)
+        # 2) "Verifica" senza codice: scriviamo in sessione il dispositivo usato,
+        #    esattamente quello che fa otp_login() dopo un codice giusto
+        session = self.client.session
+        session[DEVICE_ID_SESSION_KEY] = self.device.persistent_id
+        # session è una COPIA: senza save() la modifica non arriva alle richieste successive
+        session.save()
+        
+class AccessTests(DashboardTestCase):
+    """Chi può entrare nella dashboard: nessuno, solo password, password + codice"""
+    
+    def test_anonymous_redirected_to_login(self):
+        home = reverse("dashboard:home")
+        response = self.client.get(home)
+        # f-string: /login/?next=/dashboard/
+        self.assertRedirects(response, f"{reverse('login')}?next={home}")
+
+    def test_password_only_redirected_to_verify(self):
+        # Solo password (force_login), niente codice → OTPRequiredMixin manda alla verifica
+        self.client.force_login(self.user)
+        home = reverse("dashboard:home")
+        response = self.client.get(home)
+        self.assertRedirects(response, f"{reverse('dashboard:otp_verify')}?next={home}")
+
+    def test_verified_user_sees_home(self):
+        self.login_verified()
+        response = self.client.get(reverse("dashboard:home"))
+        self.assertEqual(response.status_code, 200)
+
+
+class CategoryDeleteTests(DashboardTestCase):
+    """Una categoria con prodotti (anche eliminati) non si può eliminare."""
+
+    def setUp(self):
+        self.login_verified()
+        self.category = Category.objects.create(name="Sedie", code="SE")
+        # args=[pk] riempie <int:pk> dell'URL → /dashboard/categorie/1/elimina/
+        self.url = reverse("dashboard:category_delete", args=[self.category.pk])
+
+    def test_category_with_products_is_not_deleted(self):
+        Product.objects.create(name="Sedia", description="Prova", category=self.category)
+        # follow=True: segue il redirect e restituisce la pagina finale (la lista con il messaggio)
+        response = self.client.post(self.url, follow=True)
+        self.assertTrue(Category.objects.filter(pk=self.category.pk).exists())
+        self.assertContains(response, "Impossibile eliminare")
+
+    def test_category_with_only_soft_deleted_products_is_not_deleted(self):
+        # Prodotto creato e subito eliminato (soft delete): la vista controlla con all_objects
+        Product.objects.create(name="Sedia", description="Prova", category=self.category).delete()
+        self.client.post(self.url)
+        self.assertTrue(Category.objects.filter(pk=self.category.pk).exists())
+
+    def test_empty_category_is_deleted(self):
+        response = self.client.post(self.url)
+        self.assertRedirects(response, reverse("dashboard:category_list"))
+        self.assertFalse(Category.objects.filter(pk=self.category.pk).exists())
+
+
+class ClientDetailTests(DashboardTestCase):
+    """Aprire il dettaglio di una richiesta la segna come letta."""
+
+    def test_opening_detail_sets_read_at(self):
+        self.login_verified()
+        # "richiesta" e NON "client": self.client è già il browser finto dei test!
+        richiesta = Client.objects.create(
+            client_name="Mario Rossi",
+            client_email="mario@example.com",
+            event_date=timezone.localdate(),
+            message="Vorrei un preventivo",
+        )
+        self.assertIsNone(richiesta.read_at)
+        response = self.client.get(reverse("dashboard:client_detail", args=[richiesta.pk]))
+        self.assertEqual(response.status_code, 200)
+        # refresh_from_db: ricarica dal DB (l'oggetto in memoria non sa che la vista lo ha cambiato)
+        richiesta.refresh_from_db()
+        self.assertIsNotNone(richiesta.read_at)
