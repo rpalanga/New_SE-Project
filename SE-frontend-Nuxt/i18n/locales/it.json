@@ -1,7 +1,28 @@
 {
     "home": {
         "title": "Noleggio arredi per eventi",
-        "subtitle": "Sedie, tavoli e allestimenti per matrimoni, feste ed eventi aziendali."
+        "subtitle": "Sedie, tavoli e allestimenti per matrimoni, feste ed eventi aziendali.",
+        "cta": "Scopri la collezione",
+        "about": {
+            "title": "Chi siamo",
+            "text": "Saponari Eventi noleggia arredi e attrezzature per eventi: dalla scelta degli elementi alla consegna, fino al montaggio in sala."
+        },
+        "points": {
+            "delivery": {
+                "title": "Consegna e ritiro",
+                "text": "Portiamo e ritiriamo tutto noi, negli orari concordati."
+            },
+            "setup": {
+                "title": "Allestimento",
+                "text": "Montiamo e disponiamo gli arredi secondo il progetto dell'evento."
+            },
+            "quote": {
+                "title": "Preventivo su misura",
+                "text": "Scegli gli articoli e ricevi un preventivo senza impegno."
+            }
+        },
+        "featured": "Categorie in evidenza",
+        "seeAll": "Vedi tutte"
     },
     "nav": {
         "home": "Home",
@@ -10,6 +31,8 @@
     "footer": {
         "contacts": "Contatti"
     },
-    "common": { "loading": "Caricamento…", "error": "Impossibile caricare i dati. Riprova più tardi." }
-
+    "common": {
+        "loading": "Caricamento…",
+        "error": "Impossibile caricare i dati. Riprova più tardi."
+    }
 }

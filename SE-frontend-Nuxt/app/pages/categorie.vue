@@ -1,16 +1,7 @@
 <script setup>
-// Legge NUXT_PUBLIC_API_BASE (es. http://127.0.0.1:8000/api)
-const config = useRuntimeConfig()
-// await: in SSR il server ASPETTA i dati prima di mandare l'HTML.
-// Rinomino "data" in "categories" per leggerlo meglio nel template.
-const { data: categories, status, error } = await useFetch('/categories', {
-     // URL finale = baseURL + '/categories' (nessuna barra finale: Django non la vuole)
-    baseURL: config.public.apiBase,
-    // Chiave della cache: la stessa chiave in un'altra pagina riusa i dati
-    key: 'categories',
-    // Django risponde { success, results: [...] }: tengo solo l'array
-    transform: (res) => res.results,
-})
+// Categorie dall'API (vedi composables/useCategories.js)
+const { data: categories, status, error } = await useCategories()
+
 </script>
 <template>
     <section class="mx-auto max-w-6xl px-4 py-10">

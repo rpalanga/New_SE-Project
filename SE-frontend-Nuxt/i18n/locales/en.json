@@ -1,7 +1,28 @@
 {
     "home": {
         "title": "Event furniture rental",
-        "subtitle": "Chairs, tables and decor for weddings, parties and corporate events."
+        "subtitle": "Chairs, tables and decor for weddings, parties and corporate events.",
+        "cta": "Explore the collection",
+        "about": {
+            "title": "About us",
+            "text": "Saponari Eventi rents furniture and equipment for events: from choosing the pieces to delivery and on-site setup."
+        },
+        "points": {
+            "delivery": {
+                "title": "Delivery and pickup",
+                "text": "We deliver and collect everything at the agreed times."
+            },
+            "setup": {
+                "title": "Setup",
+                "text": "We assemble and arrange the furniture according to the event plan."
+            },
+            "quote": {
+                "title": "Tailored quote",
+                "text": "Pick the items and get a free, no-obligation quote."
+            }
+        },
+        "featured": "Featured categories",
+        "seeAll": "See all"
     },
     "nav": {
         "home": "Home",
@@ -10,5 +31,8 @@
     "footer": {
         "contacts": "Contacts"
     },
-    "common": { "loading": "Loading…", "error": "Unable to load data. Please try again later." }
+    "common": {
+        "loading": "Loading…",
+        "error": "Unable to load data. Please try again later."
+    }
 }
