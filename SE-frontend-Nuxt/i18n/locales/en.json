@@ -29,7 +29,10 @@
         "categories": "Categories"
     },
     "footer": {
-        "contacts": "Contacts"
+        "contacts": "Contacts",
+        "email": "Email",
+        "phone": "Phone",
+        "address": "Address"
     },
     "common": {
         "loading": "Loading…",

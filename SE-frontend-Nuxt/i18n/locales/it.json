@@ -29,7 +29,10 @@
         "categories": "Categorie"
     },
     "footer": {
-        "contacts": "Contatti"
+        "contacts": "Contatti",
+        "email": "Email",
+        "phone": "Telefono",
+        "address": "Indirizzo"
     },
     "common": {
         "loading": "Caricamento…",
