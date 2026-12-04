@@ -2,5 +2,12 @@
     "home": {
         "title": "Event furniture rental",
         "subtitle": "Chairs, tables and decor for weddings, parties and corporate events."
+    },
+    "nav": {
+        "home": "Home",
+        "categories": "Categories"
+    },
+    "footer": {
+        "contacts": "Contacts"
     }
 }

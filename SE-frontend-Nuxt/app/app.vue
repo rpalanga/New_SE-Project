@@ -3,8 +3,8 @@
     <!-- Annuncia il cambio pagina ai lettori di schermo (accessibilità): si tiene -->
     <NuxtRouteAnnouncer />
     <!-- Mostra la pagina della rotta corrente (come <RouterView /> in Vue) -->
-    <NuxtPage/>
-
-    
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
   </div>
 </template>

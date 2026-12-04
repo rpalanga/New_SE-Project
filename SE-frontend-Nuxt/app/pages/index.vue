@@ -1,8 +1,10 @@
 <script setup>
 const { locale } = useI18n()
+
 </script>
+
 <template>
-    <main class="mx-auto max-w-3xl p-8">
+    <section class="mx-auto max-w-3xl p-8">
         <h1 class="text-4xl text-oliva">{{ $t('home.title') }}</h1>
         <p class="mt-2">{{ $t('home.subtitle') }}</p>
         <p class="mt-6 text-sm">Lingua : {{ locale }}</p>
@@ -11,5 +13,5 @@ const { locale } = useI18n()
             <NuxtLink :to="$localePath('index', 'en')">English</NuxtLink>
         </div>
 
-    </main>
+    </section>
 </template>
