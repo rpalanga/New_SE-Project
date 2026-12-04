@@ -3,7 +3,7 @@
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
-  modules: ['@nuxtjs/i18n'],
+  modules: ['@nuxtjs/i18n', '@pinia/nuxt'],
   // Configurazione delle lingue (@nuxtjs/i18n)
   i18n: {
     // Italiano su "/", inglese su "/en/..."
@@ -23,6 +23,16 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   // Strumenti di sviluppo nel browser (icona in basso nella pagina)
   devtools: { enabled: true },
+  // Configurazione letta all'AVVIO (non alla build).
+  // Tutto ciò che sta in "public" arriva anche al browser: niente segreti qui.
+  runtimeConfig: {
+    public: {
+      // Indirizzo base dell'API Django, SENZA barra finale.
+      // Valore vuoto di default: lo sovrascrive NUXT_PUBLIC_API_BASE nel .env
+      // (regola del nome: NUXT_ + PUBLIC_ + API_BASE, cioè apiBase in maiuscolo con "_")
+      apiBase: '',
+    },
+  },
 
   // CSS globale caricato in TUTTE le pagine.
   // "~" in Nuxt 4 = cartella app/  →  app/assets/css/main.css
