@@ -9,5 +9,7 @@
     },
     "footer": {
         "contacts": "Contatti"
-    }
+    },
+    "common": { "loading": "Caricamento…", "error": "Impossibile caricare i dati. Riprova più tardi." }
+
 }

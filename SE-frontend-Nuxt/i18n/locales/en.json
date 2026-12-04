@@ -9,5 +9,6 @@
     },
     "footer": {
         "contacts": "Contacts"
-    }
+    },
+    "common": { "loading": "Loading…", "error": "Unable to load data. Please try again later." }
 }
