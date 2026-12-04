@@ -1,0 +1,34 @@
+/* Carica tutto Tailwind 4 (base, componenti, utility) */
+@import "tailwindcss";
+
+/*
+  Palette di Saponari Eventi (dal primo sito statico).
+  Ogni --color-NOME genera le classi: bg-NOME, text-NOME, border-NOME, ring-NOME...
+  es. --color-oliva  →  bg-oliva, text-oliva, hover:bg-oliva-chiaro
+*/
+@theme {
+  --color-avorio: #f7f4ee;        /* sfondo della pagina */
+  --color-inchiostro: #292823;    /* testo principale */
+  --color-oliva: #454b3f;         /* colore principale, bottoni */
+  --color-oliva-chiaro: #687756;  /* focus, hover */
+  --color-sabbia: #e6ded2;        /* tag, intestazioni */
+  --color-carta: #fffefa;         /* sfondo delle card */
+  --color-bordo: #cfc8be;         /* bordi */
+  --color-bordo-chiaro: #d5cebf;  /* bordi leggeri, separatori */
+
+  /* Font: sostituiscono quelli di default di Tailwind → classi font-serif e font-sans */
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Stili di base: valgono per tutto il sito senza scrivere classi */
+@layer base {
+  body {
+    @apply bg-avorio text-inchiostro font-sans antialiased;
+  }
+
+  /* Titoli in Georgia, come nel primo sito */
+  h1, h2, h3 {
+    @apply font-serif;
+  }
+}
