@@ -37,5 +37,18 @@
     "common": {
         "loading": "Loading…",
         "error": "Unable to load data. Please try again later."
+    },
+    "category": {
+        "label": "Category",
+        "items": "no items | 1 item | {n} items"
+    },
+    "product": {
+        "add": "Add to quote",
+        "addAria": "Add {name} to quote",
+        "close": "Close",
+        "quantity": "Quantity",
+        "decrease": "Decrease quantity",
+        "increase": "Increase quantity",
+        "note": "No commitment: we'll reply with availability and price for your event date."
     }
 }

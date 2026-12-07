@@ -1,0 +1,120 @@
+<script setup>
+// Pagina FIGLIA: compare dentro <NuxtPage /> di categorie.vue.
+// URL: /categorie/sedie (it) e /en/categories/chairs (en)
+definePageMeta({
+    i18n: { paths: { en: '/categories/[slug]' } },
+})
+
+const route = useRoute()
+const config = useRuntimeConfig()
+const { localized } = useLocalized()
+
+// La URL è una FUNZIONE (getter): se lo slug cambia, useFetch rifà la richiesta da solo.
+// Anche la key dipende dallo slug: ogni categoria ha la sua cache
+// (con una key fissa tutte le categorie mostrerebbero gli stessi dati).
+const { data: category, error } = await useFetch(() => `/categories/${route.params.slug}`, {
+    baseURL: config.public.apiBase,
+    key: () => `category-${route.params.slug}`,
+    // Django risponde { success, result: {...} }: tengo solo l'oggetto
+    transform: (res) => res.result,
+})
+
+// Slug inesistente → Django risponde 404 → useFetch mette l'errore in error.
+// createError mostra la pagina di errore di Nuxt con il codice giusto:
+// - status 404 = la risposta HTTP sarà davvero 404 (importante per Google)
+// - fatal: true = serve sul client (navigazione senza ricaricare) per mostrare la pagina di errore
+if (error.value) {
+    throw createError({
+        status: error.value.statusCode || 500,
+        statusText: 'Categoria non trovata',
+        fatal: true,
+    })
+}
+
+// Dice al selettore di lingua quale slug usare nell'ALTRA lingua.
+// Le chiavi (slug) sono i nomi dei parametri della rotta ([slug].vue → slug).
+// Senza questo, da /categorie/sedie il link EN porterebbe a /en/categories/sedie.
+const setI18nParams = useSetI18nParams()
+setI18nParams({
+    it: { slug: category.value.slug },
+    en: { slug: category.value.slug_en || category.value.slug },
+})
+
+// Titolo e descrizione della pagina per Google e per la scheda del browser
+useSeoMeta({
+    title: () => localized(category.value, 'name'),
+    description: () => localized(category.value, 'description'),
+})
+const router = useRouter()
+
+// Prodotto aperto nella modale: lo leggo dall'URL (?prodotto=SE001).
+// L'URL è "la fonte della verità": funzionano il link condiviso e il tasto Indietro.
+// code è unico nel database (unique=True), quindi va bene come identificativo.
+const selectedProduct = computed(() =>
+    category.value.products.find((p) => p.code === route.query.prodotto) ?? null,
+)
+
+// Apre: aggiunge ?prodotto=... mantenendo gli altri parametri della query.
+// push (non replace): il tasto Indietro del browser chiude la modale.
+function openProduct(product) {
+    router.push({ query: { ...route.query, prodotto: product.code } })
+}
+
+// Chiude: tolgo "prodotto" dalla query e tengo il resto (destrutturazione con ...rest)
+function closeProduct() {
+    const { prodotto, ...rest } = route.query
+    router.push({ query: rest })
+}
+</script>
+
+<template>
+    <div>
+
+        <!-- Banner della categoria: testo a sinistra, foto a destra.
+        Sul telefono una colonna sola (prima il testo, poi la foto); da md due colonne -->
+        <header class="mb-12 grid items-center gap-10 md:grid-cols-2">
+            <div>
+                <!-- Riga piccola sopra il titolo: "Categoria · 15 articoli" -->
+                <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-oliva">
+                    {{ $t('category.label') }} · {{ $t('category.items', category.products.length) }}
+                </p>
+                <!-- L'unico h1 della pagina: il nome della categoria -->
+                <h1 class="font-serif text-5xl leading-tight text-oliva">
+                    {{ localized(category, 'name') }}
+                </h1>
+                <p class="mt-5 max-w-xl text-lg leading-relaxed">
+                    {{ localized(category, 'description') }}
+                </p>
+            </div>
+
+            <!-- Foto della categoria: se c'è la mostro, altrimenti un segnaposto della stessa misura.
+                 Così l'impaginazione è già pronta quando caricherete le foto dalla dashboard -->
+            <img v-if="category.img" :src="category.img" :alt="localized(category, 'name')"
+                class="aspect-4/3 w-full rounded-2xl object-cover">
+            <!-- aria-hidden: il segnaposto è solo decorativo, lo screen reader lo salta -->
+            <div v-else aria-hidden="true"
+                class="flex aspect-4/3 w-full items-center justify-center rounded-2xl bg-sabbia text-inchiostro/50">
+                <!-- Icona "immagine" -->
+                <svg class="size-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+                    aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <circle cx="9" cy="10" r="2" />
+                    <path d="M21 16l-5-5-9 8" />
+                </svg>
+            </div>
+        </header>
+        <CategoryPills/>
+
+        <!-- Griglia dei prodotti: è un elenco, quindi ul/li (gli screen reader dicono "elenco, N elementi").
+           1 colonna sul telefono, 2 dal tablet (sm), 3 da lg, 4 da xl -->
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <li v-for="product in category.products" :key="product.id">
+                <CardProduct :product="product" @open="openProduct(product)" />
+            </li>
+        </ul>
+        <!-- Una sola modale per tutta la pagina: cambia solo il prodotto mostrato -->
+        <ProductModal :product="selectedProduct" :category-name="localized(category, 'name')" @close="closeProduct" />
+    </div>
+
+
+</template>
