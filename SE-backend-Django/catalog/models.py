@@ -1,6 +1,7 @@
 import re
 from django.db import models
 from django.utils import timezone
+from django.utils.text import slugify
 
 
 class Category(models.Model):
@@ -11,6 +12,17 @@ class Category(models.Model):
     # Niente null=True: per i testi, "vuoto" vale "" (consiglio della documentazione di Django).
     # Niente default: le righe che esistono già ricevono "" in automatico, perché blank=True senza null.
     name_en = models.CharField('nome (inglese)', max_length=255,blank=True)
+     # Slug italiano: la parte finale dell'URL (/categorie/sedie).
+    # editable=False: non compare nei form, lo genera save().
+     # unique=True: due categorie non possono avere lo stesso URL.
+    # Niente null: la migrazione 0008 l'ha riempito per tutte le righe esistenti.
+    slug = models.SlugField(max_length=255, unique=True, editable=False)
+    # Slug inglese (/en/categories/chairs). Resta NULL se name_en è vuoto.
+    # null=True anche alla fine: più NULL convivono in un campo unique, più "" no.
+    slug_en = models.SlugField('slug (inglese)', max_length=255, unique=True, null=True, blank=True, editable=False)
+    # Descrizioni per il banner della pagina categoria (facoltative, "" se vuote).
+    description = models.TextField('descrizione', blank=True)
+    description_en = models.TextField('descrizione (inglese)', blank=True)
     img = models.ImageField(upload_to='categories/',max_length=255, null=True, blank=True)
     code = models.CharField(max_length=10, unique= True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -22,6 +34,34 @@ class Category(models.Model):
         
     def __str__(self):
         return self.name
+    
+    def _unique_slug(self, value, field):
+        """Restituisce slugify(value) reso unico sul campo `field` ("slug" o "slug_en")."""
+        # slugify("Più Pouf & Sgabelli") -> "piu-pouf-sgabelli"
+        # `or self.code.lower()`: se il nome è fatto solo di simboli, slugify dà "" -> ripiego sul codice
+        base = slugify(value) or self.code.lower()
+        slug = base
+        number = 2
+        # **{field: slug} = filter(slug=slug) oppure filter(slug_en=slug):
+        # il nome del campo arriva da una variabile, quindi si passa un dizionario "spacchettato".
+        # exclude(pk=self.pk): non confrontarti con te stesso (serve quando la categoria esiste già).
+        while Category.objects.filter(**{field: slug}).exclude(pk=self.pk).exists():
+            # "sedie" esiste già -> prova "sedie-2", poi "sedie-3", ...
+            slug = f"{base}-{number}"
+            number += 1
+        return slug
+    
+    def save(self, *args, **kwargs):
+        # Solo se manca: lo slug è l'URL pubblico, una volta creato NON cambia
+        # (anche se poi correggi il nome, i link condivisi restano validi).
+        if not self.slug:
+            self.slug = self._unique_slug(self.name, "slug")
+        # Lo slug inglese nasce solo quando c'è name_en; altrimenti resta None (NULL).
+        # Se aggiungi name_en più tardi dalla dashboard, nasce al salvataggio successivo.
+        if not self.slug_en and self.name_en:
+            self.slug_en = self._unique_slug(self.name_en, "slug_en")
+
+        super().save(*args, **kwargs)
     
 class ProductManager(models.Manager):
     def get_queryset(self):

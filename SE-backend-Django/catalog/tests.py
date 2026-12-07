@@ -108,3 +108,81 @@ class CategoryApiTest(APITestCase):
         data = response.json()
         self.assertTrue(data["success"])
         self.assertEqual(data["results"][0]["name_en"], "Chairs")
+
+
+class CategorySlugTest(TestCase):
+    """Slug automatici di Category: IT da name, EN da name_en."""
+
+    def test_slug_is_generated_from_name(self):
+        category = Category.objects.create(name="Sedie Pieghevoli", code="SP")
+        # slugify: minuscolo, spazi -> "-"
+        self.assertEqual(category.slug, "sedie-pieghevoli")
+
+    def test_slug_removes_accents_and_symbols(self):
+        category = Category.objects.create(name="Più Pouf & Sgabelli", code="PP")
+        # "ù" -> "u", "&" eliminato, trattini doppi ridotti a uno
+        self.assertEqual(category.slug, "piu-pouf-sgabelli")
+
+    def test_duplicate_name_gets_suffix(self):
+        first = Category.objects.create(name="Sedie", code="SE")
+        second = Category.objects.create(name="Sedie", code="SE2")
+        # Stesso nome -> lo slug non può ripetersi (unique): suffisso numerico
+        self.assertEqual(first.slug, "sedie")
+        self.assertEqual(second.slug, "sedie-2")
+
+    def test_slug_en_is_generated_from_name_en(self):
+        category = Category.objects.create(name="Sedie", name_en="Chairs", code="SE")
+        self.assertEqual(category.slug_en, "chairs")
+
+    def test_slug_en_is_none_without_name_en(self):
+        # Due categorie senza traduzione: se fosse "" il vincolo unique esploderebbe
+        first = Category.objects.create(name="Sedie", code="SE")
+        second = Category.objects.create(name="Tavoli", code="TA")
+        self.assertIsNone(first.slug_en)
+        self.assertIsNone(second.slug_en)
+
+    def test_slug_does_not_change_when_name_changes(self):
+        category = Category.objects.create(name="Sedie", code="SE")
+        category.name = "Sedie da evento"
+        category.save()
+        # Lo slug è l'URL pubblico: una volta creato non cambia (i link restano validi)
+        self.assertEqual(category.slug, "sedie")
+
+
+class CategoryApiSlugTest(APITestCase):
+    """API: slug e descrizioni nella lista, dettaglio cercato per slug."""
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.category = Category.objects.create(
+            name="Sedie",
+            name_en="Chairs",
+            code="SE",
+            description="Sedie per ogni evento.",
+            description_en="Chairs for every event.",
+        )
+
+    def test_list_contains_slug_and_descriptions(self):
+        response = self.client.get("/api/categories")
+        item = response.json()["results"][0]
+        # Controllo i campi nuovi uno per uno
+        self.assertEqual(item["slug"], "sedie")
+        self.assertEqual(item["slug_en"], "chairs")
+        self.assertEqual(item["description"], "Sedie per ogni evento.")
+        self.assertEqual(item["description_en"], "Chairs for every event.")
+
+    def test_detail_by_slug(self):
+        response = self.client.get("/api/categories/sedie")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["result"]["name"], "Sedie")
+
+    def test_detail_by_slug_en(self):
+        # /en/categorie/chairs in Nuxt chiederà proprio questo
+        response = self.client.get("/api/categories/chairs")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["result"]["name"], "Sedie")
+
+    def test_detail_unknown_slug_returns_404(self):
+        response = self.client.get("/api/categories/non-esiste")
+        self.assertEqual(response.status_code, 404)
+        self.assertFalse(response.json()["success"])

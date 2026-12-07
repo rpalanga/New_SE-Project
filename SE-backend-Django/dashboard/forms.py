@@ -70,11 +70,20 @@ class CategoryForm(EnglishFieldsMixin, forms.ModelForm):
 
     class Meta:
         model = Category
-        fields = ["name", "code", "img", "name_en"]
-        labels = {"name": "Nome", "img": "Immagine", "name_en": "Nome (inglese)"}
+        fields = ["name", "code", "img", "description", "name_en", "description_en"]
+        labels = {
+            "name": "Nome",
+            "img": "Immagine",
+            "description": "Descrizione",
+            "name_en": "Nome (inglese)",
+            "description_en": "Descrizione (inglese)",
+        }
         widgets = {
             "name": forms.TextInput(attrs={"class": INPUT_CLASSES}),
             "name_en": forms.TextInput(attrs={"class": INPUT_CLASSES}),
+            # Textarea: testo su più righe (TextField). rows=4: altezza iniziale del box.
+            "description": forms.Textarea(attrs={"class": INPUT_CLASSES, "rows": 4}),
+            "description_en": forms.Textarea(attrs={"class": INPUT_CLASSES, "rows": 4}),
             "img": forms.ClearableFileInput(
                 attrs={
                     "class": FILE_CLASSES,
@@ -221,44 +230,49 @@ class ProfileForm(forms.ModelForm):
         }
 
 
-#=======2FA========
+# =======2FA========
 # Codice a 6 cifre generato dall'app di autenticazione (TOTP)
 class OTPTokenForm(forms.Form):
     token = forms.CharField(
         label="Codice a 6 cifre",
         max_length=6,
         # ^\d{6}$ = ESATTAMENTE 6 cifre, dall'inizio alla fine (occhio al quantificatore {6}!)
-        validators=[RegexValidator(r"^\d{6}$", "Inserisci le 6 cifre mostrate dall'app.")],
-        widget=forms.TextInput(attrs={
-            "class": INPUT_CLASSES + " text-center tracking-widest",
-            # inputmode=numeric → sul telefono si apre il tastierino numerico
-            "inputmode": "numeric",
-            # one-time-code → iOS/Android propongono il codice da soli
-            "autocomplete": "one-time-code",
-            "autofocus": True,
-        })
+        validators=[
+            RegexValidator(r"^\d{6}$", "Inserisci le 6 cifre mostrate dall'app.")
+        ],
+        widget=forms.TextInput(
+            attrs={
+                "class": INPUT_CLASSES + " text-center tracking-widest",
+                # inputmode=numeric → sul telefono si apre il tastierino numerico
+                "inputmode": "numeric",
+                # one-time-code → iOS/Android propongono il codice da soli
+                "autocomplete": "one-time-code",
+                "autofocus": True,
+            }
+        ),
     )
-    
+
+
 class OTPVerifyForm(forms.Form):
     token = forms.CharField(
         label="Codice di verifica",
         max_length=16,
-        widget=forms.TextInput(attrs={
-            "class": INPUT_CLASSES + " text-center tracking-widest",
-            "autocomplete": "one-time-code",
-            "autofocus": True,
-        }),
+        widget=forms.TextInput(
+            attrs={
+                "class": INPUT_CLASSES + " text-center tracking-widest",
+                "autocomplete": "one-time-code",
+                "autofocus": True,
+            }
+        ),
     )
-    
+
     def clean_token(self):
         # Ripulisce PRIMA di controllare: via spazi (anche in mezzo) e tutto minuscolo,
         # perché i codici di riserva sono minuscoli ma l'utente potrebbe scriverli in maiuscolo
         token = self.cleaned_data["token"].replace(" ", "").lower()
         # \d{6} = app  |  [a-z2-7]{8} = codice di riserva (alfabeto base32)
         if not re.fullmatch(r"\d{6}|[a-z2-7]{8}", token):
-            raise ValidationError("Inserisci le 6 cifre dell'app o un codice di riserva.")
+            raise ValidationError(
+                "Inserisci le 6 cifre dell'app o un codice di riserva."
+            )
         return token
-    
-
-        
-        

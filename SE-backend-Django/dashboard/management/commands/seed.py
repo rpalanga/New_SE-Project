@@ -7,13 +7,60 @@ from django.utils import timezone
 from catalog.models import Category, Product
 from contacts.models import Contact, Client, ClientItem
 
-CATEGORIES = [("Sedie", "SE", "Chairs"),
-              ("Tavoli", "TA", "Tables"),
-              ("Tavoli Curvi", "TC", "Curved Tables"),
-              ("Attrezzature", "AT", "Equipment"),
-              ("Arredi", "AR", "Furniture"),
-              ("Minuterie", "MI", "Accessories"),
-              ]
+CATEGORIES = [
+    {
+        "name": "Sedie",
+        "code": "SE",
+        "name_en": "Chairs",
+        "description": "Sedie e pouf per ricevimenti, cerimonie e cene di gala: "
+                       "dalla Chiavarina classica alla Ghost trasparente.",
+        "description_en": "Chairs and poufs for receptions, ceremonies and gala dinners: "
+                          "from the classic Chiavari to the clear Ghost chair.",
+    },
+    {
+        "name": "Tavoli",
+        "code": "TA",
+        "name_en": "Tables",
+        "description": "Tavoli rettangolari, tondi e alti per banchetti e aperitivi, "
+                       "anche in legno stile shabby.",
+        "description_en": "Rectangular, round and high tables for banquets and cocktails, "
+                          "including shabby-style wooden tables.",
+    },
+    {
+        "name": "Tavoli Curvi",
+        "code": "TC",
+        "name_en": "Curved Tables",
+        "description": "Tavoli curvi componibili per allestimenti scenografici: "
+                       "cerchi completi e composizioni a S.",
+        "description_en": "Modular curved tables for striking layouts: "
+                          "full circles and S-shaped compositions.",
+    },
+    {
+        "name": "Attrezzature",
+        "code": "AT",
+        "name_en": "Equipment",
+        "description": "Attrezzature tecniche per l'allestimento e la gestione dell'evento.",
+        "description_en": "Technical equipment for setting up and running your event.",
+    },
+    {
+        "name": "Arredi",
+        "code": "AR",
+        "name_en": "Furniture",
+        "description": "Set di arredi, panche, buffet e complementi per creare "
+                       "l'atmosfera giusta, dallo stile country al Luigi XVI.",
+        "description_en": "Furniture sets, benches, buffet stalls and accents to create "
+                          "the right atmosphere, from country style to Louis XVI.",
+    },
+    {
+        "name": "Minuterie",
+        "code": "MI",
+        "name_en": "Accessories",
+        "description": "Piccoli accessori che completano la tavola: "
+                       "vassoi, coppe da champagne, cilindri e tableau mariage.",
+        "description_en": "Small accessories to complete the table: "
+                          "trays, champagne coupes, cylinders and seating charts.",
+    },
+]
 
 # name_en / description_en = traduzioni inglesi di nome e descrizione
 PRODUCTS = [
@@ -154,12 +201,8 @@ class Command(BaseCommand):
             self.stdout.write('Tabelle Svuotate')
             
         categories = {}
-        for name,code, name_en in CATEGORIES:
-            categories[name] = Category.objects.create(
-                name=name,
-                name_en=name_en,
-                code=code
-                )
+        for data in CATEGORIES:
+            categories[data["name"]] = Category.objects.create(**data)
             
         products = {}    
         for data in PRODUCTS:
