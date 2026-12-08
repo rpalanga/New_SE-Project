@@ -17,5 +17,7 @@ useHead(useLocaleHead())
       <slot />
     </main>
     <AppFooter />
+    <!-- Bottone flottante del preventivo: nel layout = presente su tutte le pagine -->
+    <QuoteFab />
   </div>
 </template>

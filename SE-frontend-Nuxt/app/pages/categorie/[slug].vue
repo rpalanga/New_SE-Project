@@ -8,6 +8,10 @@ definePageMeta({
 const route = useRoute()
 const config = useRuntimeConfig()
 const { localized } = useLocalized()
+// Store del preventivo (auto-importato da app/stores/quote.js).
+// NON destrutturare lo state (const { items } = quote perde la reattività):
+// qui uso solo l'azione add, chiamata come quote.add(...)
+const quote = useQuoteStore()
 
 // La URL è una FUNZIONE (getter): se lo slug cambia, useFetch rifà la richiesta da solo.
 // Anche la key dipende dallo slug: ogni categoria ha la sua cache
@@ -103,17 +107,19 @@ function closeProduct() {
                 </svg>
             </div>
         </header>
-        <CategoryPills/>
+        <CategoryPills />
 
         <!-- Griglia dei prodotti: è un elenco, quindi ul/li (gli screen reader dicono "elenco, N elementi").
            1 colonna sul telefono, 2 dal tablet (sm), 3 da lg, 4 da xl -->
         <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             <li v-for="product in category.products" :key="product.id">
-                <CardProduct :product="product" @open="openProduct(product)" />
+                <!-- @add del + : quantità di default 1 -->
+                <CardProduct :product="product" @open="openProduct(product)" @add="quote.add(product)" />
             </li>
         </ul>
-        <!-- Una sola modale per tutta la pagina: cambia solo il prodotto mostrato -->
-        <ProductModal :product="selectedProduct" :category-name="localized(category, 'name')" @close="closeProduct" />
+        <!-- @add della modale: riceve (prodotto, quantità) da emit('add', ...) -->
+        <ProductModal :product="selectedProduct" :category-name="localized(category, 'name')" @close="closeProduct"
+            @add="(product, quantity) => quote.add(product, quantity)" />
     </div>
 
 

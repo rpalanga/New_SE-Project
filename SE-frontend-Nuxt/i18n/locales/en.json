@@ -26,7 +26,8 @@
     },
     "nav": {
         "home": "Home",
-        "categories": "Categories"
+        "categories": "Categories",
+        "contact": "Contact"
     },
     "footer": {
         "contacts": "Contacts",
@@ -49,6 +50,28 @@
         "quantity": "Quantity",
         "decrease": "Decrease quantity",
         "increase": "Increase quantity",
-        "note": "No commitment: we'll reply with availability and price for your event date."
+        "note": "No commitment: we'll reply with availability and price for your event date.",
+        "added": "Added"
+    },
+        "quote": {
+        "title": "Your quote",
+        "intro": "Check the products and quantities: we'll reply with availability and prices for your event date.",
+        "empty": "Your quote is empty. Add products with the + button on the category pages.",
+        "browse": "Browse categories",
+        "quantityOf": "Quantity of {name}",
+        "remove": "Remove",
+        "removeAria": "Remove {name} from the quote",
+        "clear": "Clear the quote",
+        "clearConfirm": "Remove all products?",
+        "clearYes": "Yes, clear",
+        "clearNo": "Cancel",
+        "nextStep": "Finished choosing?",
+        "send": "Send us your request",
+        "fabLabel": "Quote: no products | Quote: 1 product | Quote: {n} products",
+        "seeAll": "View and edit"
+    },
+        "contact": {
+        "title": "Contact",
+        "soon": "The request form is coming soon."
     }
 }

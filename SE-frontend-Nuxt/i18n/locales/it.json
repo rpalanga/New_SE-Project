@@ -26,7 +26,8 @@
     },
     "nav": {
         "home": "Home",
-        "categories": "Categorie"
+        "categories": "Categorie",
+        "contact": "Contatti"
     },
     "footer": {
         "contacts": "Contatti",
@@ -49,6 +50,28 @@
         "quantity": "Quantità",
         "decrease": "Diminuisci la quantità",
         "increase": "Aumenta la quantità",
-        "note": "Nessun impegno: ti rispondiamo con disponibilità e prezzo per la data del tuo evento."
+        "note": "Nessun impegno: ti rispondiamo con disponibilità e prezzo per la data del tuo evento.",
+        "added": "Aggiunto"
+    },
+        "quote": {
+        "title": "Il tuo preventivo",
+        "intro": "Controlla i prodotti e le quantità: ti risponderemo con disponibilità e prezzi per la data del tuo evento.",
+        "empty": "Il preventivo è vuoto. Aggiungi i prodotti con il pulsante + nelle pagine delle categorie.",
+        "browse": "Sfoglia le categorie",
+        "quantityOf": "Quantità di {name}",
+        "remove": "Rimuovi",
+        "removeAria": "Rimuovi {name} dal preventivo",
+        "clear": "Svuota il preventivo",
+        "clearConfirm": "Vuoi togliere tutti i prodotti?",
+        "clearYes": "Sì, svuota",
+        "clearNo": "Annulla",
+        "nextStep": "Hai finito di scegliere?",
+        "send": "Inoltraci la tua richiesta",
+        "fabLabel": "Preventivo: nessun prodotto | Preventivo: 1 prodotto | Preventivo: {n} prodotti",
+        "seeAll": "Vedi e modifica"
+    },
+        "contact": {
+        "title": "Contatti",
+        "soon": "Il modulo di richiesta arriverà a breve."
     }
 }

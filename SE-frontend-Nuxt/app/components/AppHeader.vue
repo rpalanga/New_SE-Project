@@ -24,6 +24,11 @@ const { locale, locales } = useI18n()
                         {{ $t('nav.categories') }}
                     </NuxtLink>
                 </li>
+                <li>
+                    <NuxtLink :to="localePath('contatti')" class="hover:text-oliva-chiaro">
+                        {{ $t('nav.contact') }}
+                    </NuxtLink>
+                </li>
             </ul>
 
             <!-- Selettore di lingua: un link per ogni lingua configurata -->
