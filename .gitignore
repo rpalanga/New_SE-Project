@@ -6,3 +6,4 @@ db.sqlite3
 media/
 .DS_Store
 node_modules/
+SE-backend-Django/seed_images/
