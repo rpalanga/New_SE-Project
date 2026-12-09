@@ -53,7 +53,7 @@
         "note": "Nessun impegno: ti rispondiamo con disponibilità e prezzo per la data del tuo evento.",
         "added": "Aggiunto"
     },
-        "quote": {
+    "quote": {
         "title": "Il tuo preventivo",
         "intro": "Controlla i prodotti e le quantità: ti risponderemo con disponibilità e prezzi per la data del tuo evento.",
         "empty": "Il preventivo è vuoto. Aggiungi i prodotti con il pulsante + nelle pagine delle categorie.",
@@ -70,8 +70,38 @@
         "fabLabel": "Preventivo: nessun prodotto | Preventivo: 1 prodotto | Preventivo: {n} prodotti",
         "seeAll": "Vedi e modifica"
     },
-        "contact": {
+    "contact": {
         "title": "Contatti",
-        "soon": "Il modulo di richiesta arriverà a breve."
+        "intro": "Raccontaci il tuo evento: ti risponderemo con disponibilità e prezzi per la data che ci indichi.",
+        "summary": "Il tuo preventivo",
+        "edit": "Modifica",
+        "emptyQuote": "Non hai ancora scelto prodotti: puoi scriverci lo stesso, oppure",
+        "form": {
+            "title": "Invia la tua richiesta",
+            "name": "Nome",
+            "surname": "Cognome",
+            "email": "Email",
+            "cell": "Telefono",
+            "optional": "facoltativo",
+            "date": "Data dell'evento",
+            "message": "Messaggio",
+            "website": "Lascia vuoto questo campo",
+            "submit": "Invia la richiesta",
+            "sending": "Invio in corso…"
+        },
+        "errors": {
+            "required": "Campo obbligatorio.",
+            "email": "Inserisci un indirizzo email valido.",
+            "dateFuture": "La data dell'evento non può essere nel passato.",
+            "cell": "Usa solo numeri, spazi, trattini e un + iniziale.",
+            "items": "Alcuni prodotti del preventivo non sono più disponibili: controlla il preventivo e riprova.",
+            "tooMany": "Hai inviato troppe richieste. Riprova tra un minuto.",
+            "network": "Non è stato possibile inviare la richiesta. Controlla la connessione e riprova.",
+            "generic": "Non è stato possibile inviare la richiesta. Riprova."
+        },
+        "success": {
+            "title": "Richiesta inviata!",
+            "text": "Grazie, abbiamo ricevuto la tua richiesta. Ti risponderemo al più presto all'indirizzo email che ci hai indicato."
+        }
     }
 }
