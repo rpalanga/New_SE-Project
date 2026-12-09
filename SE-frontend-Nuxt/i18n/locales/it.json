@@ -22,12 +22,89 @@
             }
         },
         "featured": "Categorie in evidenza",
-        "seeAll": "Vedi tutte"
+        "seeAll": "Vedi tutte",
+        "carousel": {
+            "label": "Alcuni nostri allestimenti",
+            "prev": "Foto precedente",
+            "next": "Foto successiva",
+            "slide": "Foto {n} di {total}",
+            "pause": "Metti in pausa lo scorrimento delle foto",
+            "play": "Riprendi lo scorrimento delle foto",
+            "items": {
+                "trulli": "Tavolata imperiale con sedie a croce nel cortile di una masseria con trulli, sotto catene di luci",
+                "cortile": "Tavoli rotondi apparecchiati con sedie a croce nel cortile in pietra di una masseria",
+                "tenda": "Tavolata con sedie a croce, candele e ghirlande verdi sotto una tenda in giardino",
+                "vasca": "Tavolata con sedie a croce e candele attorno a una vasca in pietra, davanti a un oleandro fiorito",
+                "mise": "Mise en place con piatto in ceramica, tovagliolo in lino, calice verde e candele",
+                "tavolo": "Tavolo rotondo con tovaglia in lino, calici in vetro e centrotavola di fiori secchi"
+            }
+        }
+    },
+    "about": {
+        "title": "Chi siamo",
+        "intro": "Saponari Eventi noleggia arredi e attrezzature per eventi in Puglia: dalla scelta degli elementi alla consegna, fino all'allestimento.",
+        "mission": {
+            "title": "La nostra missione",
+            "text": "Aiutare chi organizza un evento a creare un ambiente accogliente e curato, con arredi scelti con attenzione e un servizio puntuale dall'inizio alla fine.",
+            "values": {
+                "care": {
+                    "title": "Cura",
+                    "text": "Ogni pezzo viene controllato e pulito prima di ogni evento."
+                },
+                "punctuality": {
+                    "title": "Puntualità",
+                    "text": "Consegna, montaggio e ritiro negli orari concordati."
+                },
+                "custom": {
+                    "title": "Su misura",
+                    "text": "Composizioni pensate per lo spazio e lo stile del tuo evento."
+                }
+            }
+        },
+        "team": {
+            "title": "Il team",
+            "members": {
+                "titolare": {
+                    "role": "Titolare"
+                },
+                "logistica": {
+                    "role": "Logistica e allestimenti"
+                }
+            }
+        },
+        "works": {
+            "title": "Alcuni lavori",
+            "intro": "Qualche allestimento realizzato con i nostri arredi.",
+            "items": {
+                "serpentine": {
+                    "alt": "Due tavolate a S apparecchiate, viste dall'alto",
+                    "caption": "Tavolate a S per un ricevimento"
+                },
+                "piazza": {
+                    "alt": "Tavolata circolare in una piazza in pietra con luci sospese, vista dall'alto",
+                    "caption": "Tavolata circolare da 12 metri"
+                },
+                "giardino": {
+                    "alt": "Tavolata a spirale in un giardino di sera, illuminata da catene di luci",
+                    "caption": "Cena in giardino con tavolata a spirale"
+                }
+            }
+        }
+    },
+    "error": {
+        "notFoundTitle": "Pagina non trovata",
+        "notFoundText": "La pagina che cerchi non esiste o è stata spostata.",
+        "genericTitle": "Qualcosa è andato storto",
+        "genericText": "Si è verificato un errore imprevisto. Riprova tra qualche istante.",
+        "backHome": "Torna alla Home"
     },
     "nav": {
         "home": "Home",
         "categories": "Categorie",
-        "contact": "Contatti"
+        "contact": "Contatti",
+        "about": "Chi siamo",
+        "openMenu": "Apri il Menu",
+        "closeMenu": "Chiudi il Menu"
     },
     "footer": {
         "contacts": "Contatti",
@@ -41,7 +118,8 @@
     },
     "category": {
         "label": "Categoria",
-        "items": "nessun articolo | 1 articolo | {n} articoli"
+        "items": "nessun articolo | 1 articolo | {n} articoli",
+        "requestQuote": "Richiedi un preventivo"
     },
     "product": {
         "add": "Aggiungi al preventivo",

@@ -13,6 +13,7 @@ definePageMeta({
 const route = useRoute()
 const config = useRuntimeConfig()
 const { localized } = useLocalized()
+const localePath = useLocalePath()
 // Store del preventivo (auto-importato da app/stores/quote.js).
 // NON destrutturare lo state (const { items } = quote perde la reattività):
 // qui uso solo l'azione add, chiamata come quote.add(...)
@@ -34,7 +35,7 @@ const { data: category, error } = await useFetch(() => `/categories/${route.para
 // - fatal: true = serve sul client (navigazione senza ricaricare) per mostrare la pagina di errore
 if (error.value) {
     throw createError({
-        status: error.value.statusCode || 500,
+        status: error.value.status || 500,
         statusText: 'Categoria non trovata',
         fatal: true,
     })
@@ -94,6 +95,12 @@ function closeProduct() {
                 <p class="mt-5 max-w-xl text-lg leading-relaxed">
                     {{ localized(category, 'description') }}
                 </p>
+                <!-- Invito al passo successivo: il form di richiesta (con il riepilogo del preventivo) -->
+                <NuxtLink :to="localePath('contatti')"
+                    class="mt-8 inline-block rounded bg-oliva px-6 py-3 text-avorio hover:bg-oliva-chiaro">
+                    {{ $t('category.requestQuote') }}
+                </NuxtLink>
+
             </div>
 
             <!-- Foto della categoria: se c'è la mostro, altrimenti un segnaposto della stessa misura.

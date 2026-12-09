@@ -22,12 +22,89 @@
             }
         },
         "featured": "Featured categories",
-        "seeAll": "See all"
+        "seeAll": "See all",
+        "carousel": {
+            "label": "Some of our setups",
+            "prev": "Previous photo",
+            "next": "Next photo",
+            "slide": "Photo {n} of {total}",
+            "pause": "Pause the slideshow",
+            "play": "Play the slideshow",
+            "items": {
+                "trulli": "Long banquet table with cross-back chairs in the courtyard of a trullo masseria, under string lights",
+                "cortile": "Round tables laid with cross-back chairs in the stone courtyard of a masseria",
+                "tenda": "Banquet table with cross-back chairs, candles and greenery garlands under a garden marquee",
+                "vasca": "Banquet table with cross-back chairs and candles around a stone trough, in front of a flowering oleander",
+                "mise": "Place setting with a ceramic plate, linen napkin, green goblet and candles",
+                "tavolo": "Round table with a linen tablecloth, glassware and a dried-flower centrepiece"
+            }
+        }
+    },
+    "about": {
+        "title": "About us",
+        "intro": "Saponari Eventi rents furniture and equipment for events in Apulia: from choosing the pieces to delivery and setup.",
+        "mission": {
+            "title": "Our mission",
+            "text": "Helping event planners create a welcoming, well-styled setting, with carefully chosen furniture and reliable service from start to finish.",
+            "values": {
+                "care": {
+                    "title": "Care",
+                    "text": "Every piece is checked and cleaned before each event."
+                },
+                "punctuality": {
+                    "title": "Punctuality",
+                    "text": "Delivery, setup and collection at the agreed times."
+                },
+                "custom": {
+                    "title": "Bespoke",
+                    "text": "Layouts designed around your venue and the style of your event."
+                }
+            }
+        },
+        "team": {
+            "title": "The team",
+            "members": {
+                "titolare": {
+                    "role": "Owner"
+                },
+                "logistica": {
+                    "role": "Logistics and setup"
+                }
+            }
+        },
+        "works": {
+            "title": "Some of our work",
+            "intro": "A few setups created with our furniture.",
+            "items": {
+                "serpentine": {
+                    "alt": "Two serpentine banquet tables, laid and seen from above",
+                    "caption": "Serpentine tables for a reception"
+                },
+                "piazza": {
+                    "alt": "Circular banquet table in a stone square with hanging lights, seen from above",
+                    "caption": "12-metre circular banquet table"
+                },
+                "giardino": {
+                    "alt": "Spiral banquet table in a garden at night, lit by string lights",
+                    "caption": "Garden dinner with a spiral table"
+                }
+            }
+        }
+    },
+    "error": {
+        "notFoundTitle": "Page not found",
+        "notFoundText": "The page you are looking for does not exist or has been moved.",
+        "genericTitle": "Something went wrong",
+        "genericText": "An unexpected error occurred. Please try again in a moment.",
+        "backHome": "Back to Home"
     },
     "nav": {
         "home": "Home",
         "categories": "Categories",
-        "contact": "Contact"
+        "contact": "Contact",
+        "about": "About",
+        "openMenu": "Open Menu",
+        "closeMenu": "Close Menu"
     },
     "footer": {
         "contacts": "Contacts",
@@ -41,7 +118,8 @@
     },
     "category": {
         "label": "Category",
-        "items": "no items | 1 item | {n} items"
+        "items": "no items | 1 item | {n} items",
+        "requestQuote": "Request a quote"
     },
     "product": {
         "add": "Add to quote",

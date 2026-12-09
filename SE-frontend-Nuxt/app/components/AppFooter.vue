@@ -42,6 +42,6 @@ const { data: contacts, status, error } = await useContacts()
         </ul>
       </div>
     </div>
-    <p class="pb-6 text-center text-sm">© {{ year }} Saponari Eventi</p>
+    <p class="pb-24 text-center text-sm md:pb-6">© {{ year }} Saponari Eventi</p>
   </footer>
 </template>

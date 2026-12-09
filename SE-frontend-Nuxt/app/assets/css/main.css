@@ -10,11 +10,11 @@
   --color-avorio: #f7f4ee;        /* sfondo della pagina */
   --color-inchiostro: #292823;    /* testo principale */
   --color-oliva: #454b3f;         /* colore principale, bottoni */
-  --color-oliva-chiaro: #687756;  /* focus, hover */
   --color-sabbia: #e6ded2;        /* tag, intestazioni */
   --color-carta: #fffefa;         /* sfondo delle card */
   --color-bordo: #cfc8be;         /* bordi */
   --color-bordo-chiaro: #d5cebf;  /* bordi leggeri, separatori */
+  --color-oliva-chiaro: #5a6849;  /* focus, hover (scurito: contrasto 5,45:1 su avorio, prima 4,39) */
 
   /* Font: sostituiscono quelli di default di Tailwind → classi font-serif e font-sans */
   --font-serif: Georgia, "Times New Roman", serif;
