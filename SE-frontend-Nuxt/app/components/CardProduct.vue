@@ -44,7 +44,7 @@ onBeforeUnmount(() => clearTimeout(timer))
            tabindex="-1" + aria-hidden: la tastiera e gli screen reader la saltano,
            perché il pulsante sul nome (sotto) fa già la stessa cosa (niente doppioni) -->
             <button type="button" class="block w-full" tabindex="-1" aria-hidden="true" @click="emit('open')">
-                <img v-if="props.product.img" :src="props.product.img" alt="" class="aspect-square w-full object-cover"
+                <img v-if="props.product.img" :src="props.product.img" alt="" class="aspect-square w-full object-contain p-6"
                     loading="lazy">
                 <div v-else class="aspect-square w-full bg-sabbia hover:bg-bordo-chiaro" />
             </button>

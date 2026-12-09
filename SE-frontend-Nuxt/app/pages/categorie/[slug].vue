@@ -3,6 +3,11 @@
 // URL: /categorie/sedie (it) e /en/categories/chairs (en)
 definePageMeta({
     i18n: { paths: { en: '/categories/[slug]' } },
+    // Niente scroll in cima quando si passa da una categoria all'altra (pillole):
+    // la rotta è la stessa (stesso name, es. 'categorie-slug___it'), cambia solo lo slug.
+    // Arrivando da un'altra pagina (Home, Preventivo...) il name è diverso → true → Nuxt scorre in cima come sempre.
+    // Nuxt guarda solo il valore false: true lascia il comportamento normale.
+    scrollToTop: (to, from) => to.name !== from.name,
 })
 
 const route = useRoute()

@@ -84,7 +84,7 @@ function onDialogClick(event) {
 
             <!-- Colonna immagine (sopra sul telefono, a sinistra da md) -->
             <img v-if="props.product.img" :src="props.product.img" :alt="localized(props.product, 'name')"
-                class="aspect-square w-full object-cover md:h-full">
+                class="aspect-square w-full object-contain p-6 md:h-full">
             <div v-else class="aspect-square w-full bg-sabbia md:aspect-auto md:min-h-96" />
 
             <!-- Colonna testi -->
