@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
-{% block title %}Richiesta di {{ client.client_name }}{% endblock %}
+{% block title %}Richiesta di {{ client.client_name }} {{ client.client_surname }}{% endblock %}
 
 {% block content %}
   {# Link per tornare all'elenco #}
   <a href="{% url 'dashboard:client_list' %}" class="mb-4 inline-block text-sm font-medium text-indigo-600 hover:underline">← Tutte le richieste</a>
 
-  <h1 class="mb-4 text-2xl font-bold">{{ client.client_name }}</h1>
+  <h1 class="mb-4 text-2xl font-bold">{{ client.client_name }} {{ client.client_surname }}</h1>
 
   {# Griglia: su lg dati a sinistra (1/3) e messaggio + prodotti a destra (2/3) #}
   {# grid-cols-1 = su mobile UNA colonna larga quanto lo schermo (senza, si allarga quanto la tabella e la pagina esce di lato) #}

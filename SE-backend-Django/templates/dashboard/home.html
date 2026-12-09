@@ -50,7 +50,7 @@
                   {# sr-only = testo solo per gli screen reader #}
                   {% if not client.read_at %}<span data-unread-label class="sr-only">Non letta</span>{% endif %}
                   {# Non letta = nome in grassetto e più scuro; letta = normale e più chiaro #}
-                  <span data-client-name class="truncate {% if client.read_at %}font-medium text-slate-600{% else %}font-semibold text-slate-900{% endif %}">{{ client.client_name }}</span>
+                  <span data-client-name class="truncate {% if client.read_at %}font-medium text-slate-600{% else %}font-semibold text-slate-900{% endif %}">{{ client.client_name }} {{ client.client_surname }}</span>
                 </span>
                 {# date:"d/m/Y" = formato italiano gg/mm/aaaa; shrink-0 = la data non va mai a capo #}
                 <span class="shrink-0 text-sm text-slate-500">Evento: {{ client.event_date|date:"d/m/Y" }}</span>
@@ -86,7 +86,7 @@
             {# --- Intestazione: nome + data a sinistra, ✕ a destra --- #}
             <div class="flex items-start justify-between border-b border-slate-200 p-4">
               <div>
-                <h3 class="text-lg font-semibold">{{ client.client_name }}</h3>
+                <h3 class="text-lg font-semibold">{{ client.client_name }} {{ client.client_surname }}</h3>
                 {# date:"d/m/Y H:i" = anche l'ora di arrivo della richiesta #}
                 <p class="text-sm text-slate-500">
                   Evento: {{ client.event_date|date:"d/m/Y" }} · Ricevuta il {{ client.created_at|date:"d/m/Y H:i" }}

@@ -30,7 +30,9 @@ class ClientCreateApiTests(APITestCase):
     def valid_payload(self, **overrides):
         # Dati VALIDI di base; **overrides sostituisce solo i campi passati (es. website="...")
         data = {
-            "client_name": "Mario Rossi",
+            # Nome e cognome ora sono due campi separati
+            "client_name": "Mario",
+            "client_surname": "Rossi",
             "client_email": "mario@example.com",
             "client_cell": "+39 333 1234567",
             # Data sempre nel futuro, qualunque giorno si lancino i test
@@ -45,6 +47,8 @@ class ClientCreateApiTests(APITestCase):
         # format="json": items è una lista di oggetti, serve JSON (non un form classico)
         response = self.client.post(self.url, self.valid_payload(), format="json")
         self.assertEqual(response.status_code, 201)
+        # Il cognome viene salvato davvero nel DB
+        self.assertEqual(Client.objects.get().client_surname, "Rossi")
         # Nel DB: 1 richiesta e il suo prodotto con la quantità giusta
         self.assertEqual(Client.objects.count(), 1)
         item = ClientItem.objects.get()
@@ -54,6 +58,14 @@ class ClientCreateApiTests(APITestCase):
         self.assertEqual(len(mail.outbox), 1)
         self.assertIn("Mario Rossi", mail.outbox[0].subject)
         self.assertEqual(mail.outbox[0].to, settings.ADMIN_EMAIL)
+        
+    def test_missing_surname_rejected(self):
+        data = self.valid_payload()
+        del data["client_surname"]            # payload senza il cognome
+        response = self.client.post(self.url, data, format="json")
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("client_surname", response.json()["errors"])
+        self.assertEqual(Client.objects.count(), 0)
 
     def test_honeypot_rejected(self):
         # Campo trappola compilato = bot → 400, niente salvato, niente email

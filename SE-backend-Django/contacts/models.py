@@ -19,6 +19,7 @@ class Contact(models.Model):
 
 class Client(models.Model):
     client_name = models.CharField(max_length= 255)
+    client_surname = models.CharField(max_length=255)
     client_email = models.EmailField(max_length=255)
     event_date = models.DateField()
     client_cell = models.CharField(max_length=20, blank=True)
@@ -33,7 +34,7 @@ class Client(models.Model):
         verbose_name_plural = 'clienti'
         
     def __str__(self):
-        return f"{self.client_name} {self.client_email}"
+        return f"{self.client_name} {self.client_surname} {self.client_email}"
     
     
 class ClientItem(models.Model):

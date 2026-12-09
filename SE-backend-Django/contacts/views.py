@@ -34,9 +34,10 @@ class ClientCreateView(APIView):
                 elenco_items = "Non è stato indicato nessun prodotto "
                 
             email = EmailMessage(
-                subject= f"Nuova Richiesta: {client.client_name}",
+                subject= f"Nuova Richiesta: {client.client_name} {client.client_surname}",
                 body = (
                     f"Nome: {client.client_name}\n"
+                    f"Cognome: {client.client_surname}\n"
                     f"Email: {client.client_email}\n"
                     f"Numero di Telefono: {client.client_cell or 'non indicato'}\n"
                     f"Data Evento: {client.event_date:%d/%m/%Y}\n"

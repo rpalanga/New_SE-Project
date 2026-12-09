@@ -277,7 +277,7 @@ class ClientListView(OTPRequiredMixin,ListView):
         
         if self.search:
             queryset = queryset.filter(
-                Q(client_name__icontains=self.search) | Q(client_email__icontains=self.search))
+                Q(client_name__icontains=self.search) | Q(client_email__icontains=self.search) | Q(client_surname__icontains=self.search))
         # Filtro date sull'EVENTO (non sulla data di arrivo della richiesta)
         # gte = maggiore o uguale ("dal"), lte = minore o uguale ("al"): gli estremi sono inclusi
         date_from = parse_date_or_none(self.date_from)

@@ -34,6 +34,7 @@ class ClientSerializer(serializers.ModelSerializer):
         fields = [
             "id",
             "client_name",
+            "client_surname",
             "client_email",
             "client_cell",
             "event_date",

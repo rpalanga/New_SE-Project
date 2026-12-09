@@ -85,7 +85,8 @@ class ClientDetailTests(DashboardTestCase):
         self.login_verified()
         # "richiesta" e NON "client": self.client è già il browser finto dei test!
         richiesta = Client.objects.create(
-            client_name="Mario Rossi",
+            client_name="Mario",
+            client_surname="Rossi",
             client_email="mario@example.com",
             event_date=timezone.localdate(),
             message="Vorrei un preventivo",

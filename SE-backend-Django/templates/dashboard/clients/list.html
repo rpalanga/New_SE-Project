@@ -31,7 +31,7 @@
     <div>
       <label for="q" class="mb-1 block text-sm font-medium text-slate-700">Cerca</label>
       {# value = il testo cercato resta nel campo dopo il filtro #}
-      <input type="search" id="q" name="q" value="{{ search }}" placeholder="Nome o email"
+      <input type="search" id="q" name="q" value="{{ search }}" placeholder="Nome, Cognome o email"
              class="block w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:ring-indigo-500">
     </div>
 
@@ -85,7 +85,7 @@
               <span class="flex items-center gap-2">
                 <span class="size-2 shrink-0 rounded-full bg-indigo-600 {% if client.read_at %}invisible{% endif %}"></span>
                 {% if not client.read_at %}<span class="sr-only">Non letta</span>{% endif %}
-                <span class="{% if client.read_at %}font-medium text-slate-600{% else %}font-semibold text-slate-900{% endif %}">{{ client.client_name }}</span>
+                <span class="{% if client.read_at %}font-medium text-slate-600{% else %}font-semibold text-slate-900{% endif %}">{{ client.client_name }} {{ client.client_surname }}</span>
               </span>
             </td>
             <td class="hidden px-4 py-3 lg:table-cell">{{ client.client_email }}</td>
