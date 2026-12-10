@@ -8,6 +8,9 @@
   {# Tienilo su UNA riga: se il formattatore lo spezza, il titolo prende spazi e a capo #}
   <title>{% block title %}Dashboard{% endblock %} · Saponari Eventi</title>
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {# Favicon: senza questi link il browser chiede /favicon.ico alla radice, che Django non serve (404) #}
+  <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="48x48">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
 </head>
 {# Variante B: pagina CHIARA (slate-100, testo slate-800); lo scuro è solo nella sidebar #}
 <body class="bg-slate-100 text-slate-800 antialiased">

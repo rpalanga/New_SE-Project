@@ -7,6 +7,9 @@
   {# Stesso schema di base.html: titolo variabile + suffisso fisso, su UNA riga #}
   <title>{% block title %}Accedi{% endblock %} · Saponari Eventi</title>
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    {# Favicon: senza questi link il browser chiede /favicon.ico alla radice, che Django non serve (404) #}
+  <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="48x48">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
 </head>
 {# Variante B: stesso sfondo chiaro della dashboard #}
 <body class="bg-slate-100 text-slate-800 antialiased">
