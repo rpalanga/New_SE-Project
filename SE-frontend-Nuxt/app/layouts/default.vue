@@ -5,6 +5,9 @@
 // - i meta og:locale
 // useHead() li inserisce nell'<head>. Messo nel layout vale per TUTTE le pagine.
 useHead(useLocaleHead())
+// Aggiunge il nome dell'azienda a ogni titolo: "Sedie Saponari Eventi."
+// se una pagina non ha titolo resta solo il nome.
+useHead({ titleTemplate: (title) => (title ? `${title} | Saponari Eventi` : 'Saponari Eventi') })
 </script>
 
 <template>

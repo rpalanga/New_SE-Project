@@ -16,6 +16,7 @@ const { t } = useI18n()
 useSeoMeta({
     title: () => t('quote.title'),
     description: () => t('quote.intro'),
+    robots: 'noindex',
 })
 
 // "Svuota" in due passi, con la conferma nella pagina (niente confirm() del browser):

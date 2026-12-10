@@ -40,6 +40,15 @@ if (error.value) {
         fatal: true,
     })
 }
+// Slug dell'Altra lingua nell'URL, redirect a 301 a quello giusto
+const rightSlug = localized(category.value, 'slug')
+if (route.params.slug !== rightSlug) {
+    await navigateTo(
+        localePath({ name: 'categorie-slug', params: {slug: 
+            rightSlug}, query: route.query}), 
+            {redirectCode:301, replace: true},
+    )
+}
 
 // Dice al selettore di lingua quale slug usare nell'ALTRA lingua.
 // Le chiavi (slug) sono i nomi dei parametri della rotta ([slug].vue → slug).

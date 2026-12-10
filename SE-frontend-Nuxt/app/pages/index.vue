@@ -7,6 +7,12 @@ const { data: categories, status, error } = await useCategories()
 // computed: si ricalcola da solo quando arrivano i dati.
 // "?." perché data può essere undefined finché non arriva la risposta.
 const featured = computed(() => categories.value?.slice(0, 3) ?? [])
+const { t } = useI18n()
+// Titolo e descrizione della Home si aggiornano quando cambia la lingua
+useSeoMeta({
+    title: () => t('home.title'),
+    description: () => t('home.subtitle'),
+})
 </script>
 
 <template>

@@ -9,6 +9,9 @@ export default defineNuxtConfig({
     // Italiano su "/", inglese su "/en/..."
     strategy: 'prefix_except_default',
     defaultLocale: 'it',
+    // Dominio del sito: rende ASSOLUTI canonical, hreflang e og:url (Google li vuole completi).
+    // Sovrascrivibile all'avvio, senza rifare la build: NUXT_PUBLIC_I18N_BASE_URL=https://...
+    baseUrl: 'https://saponarieventi.it',
     locales: [
       // code = prefisso nell'URL, language = codice per hreflang/SEO,
       // name = testo del selettore, file = traduzioni in i18n/locales/
@@ -18,6 +21,17 @@ export default defineNuxtConfig({
     // Niente redirect automatico in base alla lingua del browser:
     // chi apre "/" vede sempre l'italiano e cambia lingua con il selettore
     detectBrowserLanguage: false,
+  },
+    app: {
+    head: {
+      // Favicon: scheda del browser, risultati di Google (≥ 48 px), icona su iPhone.
+      // I file stanno in public/, quindi si servono dalla radice: /favicon.ico
+      link: [
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'icon', type: 'image/png', href: '/favicon-96x96.png', sizes: '96x96' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      ],
+    },
   },
   // Fissa il comportamento di Nuxt a questa data: lasciarlo com'è
   compatibilityDate: '2025-07-15',
