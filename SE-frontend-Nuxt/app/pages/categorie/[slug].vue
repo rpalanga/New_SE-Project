@@ -29,14 +29,14 @@ const { data: category, error } = await useFetch(() => `/categories/${route.para
     transform: (res) => res.result,
 })
 
-// Slug inesistente → Django risponde 404 → useFetch mette l'errore in error.
-// createError mostra la pagina di errore di Nuxt con il codice giusto:
-// - status 404 = la risposta HTTP sarà davvero 404 (importante per Google)
-// - fatal: true = serve sul client (navigazione senza ricaricare) per mostrare la pagina di errore
+// 404 = Django ha risposto "non esiste" → categoria davvero inesistente.
+// Nessuno status = Django non ha risposto (spento, rete) → 503 "servizio non disponibile":
+// per Google è un problema temporaneo, non una pagina rotta (500) o sparita (404).
 if (error.value) {
+    const notFound = error.value.status === 404
     throw createError({
-        status: error.value.status || 500,
-        statusText: 'Categoria non trovata',
+        status: notFound ? 404 : (error.value.status || 503),
+        statusText: notFound ? 'Categoria non trovata' : 'Impossibile caricare la categoria',
         fatal: true,
     })
 }
