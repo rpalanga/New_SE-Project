@@ -1,0 +1,16 @@
+# Segreti: nessun file .env entra nell'immagine (i valori veri arrivano da compose)
+.env*
+# Roba del Mac: nel container si reinstalla da zero
+.venv/
+node_modules/
+# Dati, non codice: le foto stanno in un volume, il seed si monta solo quando serve
+media/
+seed_images/
+# Lo rigenera collectstatic dentro la build
+staticfiles/
+__pycache__/
+*.pyc
+db.sqlite3
+.DS_Store
+Dockerfile
+.dockerignore
