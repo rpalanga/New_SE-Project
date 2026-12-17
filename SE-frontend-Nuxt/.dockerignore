@@ -1,0 +1,16 @@
+# Niente .env: durante la build Nuxt lo leggerebbe e ci "cuocerebbe" dentro
+# l'indirizzo di sviluppo (http://127.0.0.1:8000/api). I valori veri arrivano da compose.
+.env*
+# Si reinstallano e si rigenerano dentro la build
+node_modules/
+.nuxt/
+.output/
+.data/
+.nitro/
+.cache/
+dist/
+logs/
+*.log
+.DS_Store
+Dockerfile
+.dockerignore
