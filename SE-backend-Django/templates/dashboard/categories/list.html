@@ -2,6 +2,9 @@
 
 {% block title %}Categorie{% endblock  %}
 
+{# Pagina alta quanto lo schermo, contenuto in colonna: scorre solo la tabella #}
+{% block main_class %}flex h-dvh flex-col{% endblock %}
+
 {% block content %}
   {# Intestazione: titolo a sinistra, bottone a destra (su mobile vanno uno sotto l'altro) #}
   <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -11,7 +14,7 @@
   </div>
 
   {# come nella dashboard superati tot elementi scrolling interno #}
-  <section class="max-h-[47.5rem] overflow-auto rounded-lg border border-slate-200 bg-slate-50 shadow-sm">
+  <section class="min-h-0 overflow-auto overscroll-contain rounded-lg border border-slate-200 bg-slate-50 shadow-sm">
     {# w-full = tabella larga quanto la card; text-left = intestazioni allineate a sinistra come le celle #}
     <table class="w-full text-left text-sm">
       {# Intestazione: sticky per non farlo scrollare #}

@@ -26,7 +26,7 @@
 
       {# divide-y = linea sottile TRA una riga e l'altra (non sopra la prima)          #}
       {# lg:max-h-[...] + lg:overflow-y-auto = scroll solo dentro la lista da lg in su #}
-      <ul class="divide-y divide-slate-200 lg:max-h-[calc(100vh-14rem)] lg:overflow-y-auto lg:pr-2">
+      <ul class="relative divide-y divide-slate-200 lg:max-h-[calc(100vh-15rem)] lg:overflow-y-auto lg:pr-2">
         {% for client in latest_clients %}
           <li>
             {# La riga intera è un BOTTONE che apre la modale di questa richiesta:    #}
