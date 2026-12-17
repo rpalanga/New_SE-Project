@@ -4,7 +4,7 @@
   "private": true,
   "description": "Build CSS/JS della dashboard (Tailwind + Flowbite)",
   "scripts": {
-    "copy:js": "mkdir -p static/js && cp node_modules/flowbite/dist/flowbite.min.js static/js/",
+    "copy:js": "mkdir -p static/js && cp node_modules/flowbite/dist/flowbite.min.js* static/js/",
     "build:css": "tailwindcss -i ./assets/input.css -o ./static/css/app.css --minify",
     "watch:css": "tailwindcss -i ./assets/input.css -o ./static/css/app.css --watch",
     "build": "npm run copy:js && npm run build:css",

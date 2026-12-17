@@ -30,9 +30,19 @@ SECRET_KEY = env('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env('DEBUG')
+#Nomi con cui Django accetta le richieste (header Host)
+ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['localhost', '127.0.0.1'])
+#Origini da cui accettare i POST dei form, CON lo schema http://..
+CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS', default=[])
 
-ALLOWED_HOSTS = []
+#Caddy riceve in HTTPS e parla in HTTP con Django
+#questo header dice a Django che la richiesta originale era sicura
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
+#Cookie solo su HTTPS: in produzione si, in sviluppo no
+SECURE_COOKIES = env.bool('SECURE_COOKIES', default=not DEBUG)
+SESSION_COOKIE_SECURE = SECURE_COOKIES
+CSRF_COOKIE_SECURE = SECURE_COOKIES
 
 # Application definition
 
@@ -59,6 +69,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -76,7 +87,10 @@ CORS_ALLOWED_ORIGINS = env.list('CORS_ALLOWED_ORIGINS')
 REST_FRAMEWORK = {
     'DEFAULT_THROTTLE_RATES':{
         'clients': '5/min'
-    }
+    },
+    #quanti proxy ci sono davanti a Django: 0 in sviluppo, 1 in Caddy
+    #Senza, dietro Caddy tutti i visitatori condividono lo stesso limiti di 5 minuti
+    'NUM_PROXIES': env.int('NUM_PROXIES', default=0),
 }
 
 ROOT_URLCONF = 'config.urls'
@@ -155,6 +169,18 @@ STATIC_URL = 'static/'
 # Cartelle static "di progetto", oltre a quelle dentro le app.
 # Django le usa con runserver (DEBUG) e con collectstatic (che ci servirà con Docker).
 STATICFILES_DIRS = [BASE_DIR / 'static']
+#Dove collectstatic raccoglie tutti gli statici
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# Storages si sostituisce per intero: "default"( le foto caricate) va riscritto
+STORAGES = {
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {
+        # Produzione: file compressi e con l'hash nel nome
+        'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage' if DEBUG
+                   else 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
@@ -165,6 +191,17 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 EMAIL_BACKEND = env('EMAIL_BACKEND', default="django.core.mail.backends.console.EmailBackend")
 DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default="noreply@prova.it") 
 ADMIN_EMAIL = env.list('ADMIN_EMAIL')
+# Server SMTP. In sviluppo non servono: il backend "console" stampa l'email nel terminale
+EMAIL_HOST = env('EMAIL_HOST', default='localhost')
+EMAIL_PORT = env.int('EMAIL_PORT', default=25)
+# Aruba usa la 465 = SSL diretto. Non attivare anche EMAIL_USE_TLS
+EMAIL_USE_SSL = env.bool('EMAIL_USE_SSL', default=False)
+EMAIL_HOST_USER = env('EMAIL_HOST_USER', default='')
+EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD', default='')
+# Se il server non risponde, si arrende dopo 10 secondi e non blocca il form
+EMAIL_TIMEOUT = env.int('EMAIL_TIMEOUT', default=10)
+# Mittente delle email di errore di Django
+SERVER_EMAIL = env('SERVER_EMAIL', default=DEFAULT_FROM_EMAIL)
 
 
 # Autenticazione dashboard
