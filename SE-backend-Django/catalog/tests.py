@@ -186,3 +186,30 @@ class CategoryApiSlugTest(APITestCase):
         response = self.client.get("/api/categories/non-esiste")
         self.assertEqual(response.status_code, 404)
         self.assertFalse(response.json()["success"])
+
+class ImageUrlTest(APITestCase):
+    """Le foto arrivano con l'indirizzo RELATIVO (/storage/...), senza dominio.
+
+    In Docker il server Nuxt chiede i dati a http://web:8000: con l'URL assoluto
+    le foto uscirebbero http://web:8000/storage/..., che il browser non sa aprire.
+    """
+
+    @classmethod
+    def setUpTestData(cls):
+        # img = solo il NOME del file: per costruire l'URL il file vero non serve
+        category = Category.objects.create(name="Sedie", code="SE", img="categories/sedie.jpg")
+        Product.objects.create(name="Sedia", description="Prova", category=category, img="products/sedia.png")
+
+    def test_category_list_img_is_relative(self):
+        data = self.client.get("/api/categories").json()
+        self.assertEqual(data["results"][0]["img"], "/storage/categories/sedie.jpg")
+
+    def test_category_detail_img_is_relative(self):
+        # Anche le foto dei prodotti dentro il dettaglio (serializer annidato)
+        result = self.client.get("/api/categories/sedie").json()["result"]
+        self.assertEqual(result["img"], "/storage/categories/sedie.jpg")
+        self.assertEqual(result["products"][0]["img"], "/storage/products/sedia.png")
+
+    def test_product_list_img_is_relative(self):
+        data = self.client.get("/api/products").json()
+        self.assertEqual(data["results"][0]["img"], "/storage/products/sedia.png")

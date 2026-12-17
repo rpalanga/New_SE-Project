@@ -1,10 +1,11 @@
 from datetime import timedelta
 
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.core import mail
 from django.core.cache import cache
 from django.utils import timezone
-from rest_framework.test import APITestCase
+from rest_framework.test import APITestCase, APIClient
 
 from catalog.models import Category, Product
 from .models import Client, ClientItem
@@ -88,3 +89,13 @@ class ClientCreateApiTests(APITestCase):
         # ...la sesta no: 429 Too Many Requests
         response = self.client.post(self.url, self.valid_payload(), format="json")
         self.assertEqual(response.status_code, 429)
+        
+    def test_logged_in_user_can_send_without_csrf_token(self):
+        # Sito e dashboard sullo stesso dominio: chi è loggato nella dashboard
+        # manda al form anche il cookie di sessione. Il form pubblico non ha il
+        # token CSRF, ma la richiesta deve passare lo stesso.
+        # enforce_csrf_checks=True: di solito il client di test salta il controllo CSRF
+        client = APIClient(enforce_csrf_checks=True)
+        client.force_login(get_user_model().objects.create_user("admin", password="prova-1234"))
+        response = client.post(self.url, self.valid_payload(), format="json")
+        self.assertEqual(response.status_code, 201)

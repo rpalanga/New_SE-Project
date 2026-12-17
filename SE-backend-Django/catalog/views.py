@@ -12,7 +12,7 @@ class CategoryListView(APIView):
         categories = Category.objects.all()
 
         serializer = CategorySerializer(
-            categories, many=True, context={"request": request}
+            categories, many=True
         )
         return Response({"success": True, "results": serializer.data})
 
@@ -35,7 +35,7 @@ class CategoryDetailView(APIView):
                 {"success": False, "error": "Categoria non trovata!!"},
                 status=status.HTTP_404_NOT_FOUND,
             )
-        serializer = CategoryDetailSerializer(category, context={"request": request})
+        serializer = CategoryDetailSerializer(category)
         return Response({"success": True, "result": serializer.data})
 
 
@@ -45,5 +45,5 @@ class ProductListView(APIView):
 
         products = Product.objects.select_related("category")
 
-        serializer = ProductSerializer(products, many=True, context={"request": request})
+        serializer = ProductSerializer(products, many=True)
         return Response({"success": True, "results": serializer.data})

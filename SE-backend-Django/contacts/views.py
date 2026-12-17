@@ -17,6 +17,7 @@ class ContactListView(APIView):
         return Response({'success': True, 'results':serializer.data})
 
 class ClientCreateView(APIView):
+    authentication_classes = []
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = 'clients'
     def post(self, request):
