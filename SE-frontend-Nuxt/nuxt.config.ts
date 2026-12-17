@@ -37,17 +37,30 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   // Strumenti di sviluppo nel browser (icona in basso nella pagina)
   devtools: { enabled: true },
-  // Configurazione letta all'AVVIO (non alla build).
   // Tutto ciò che sta in "public" arriva anche al browser: niente segreti qui.
+  // Configurazione letta all'AVVIO (non alla build): si cambia con le variabili NUXT_...
   runtimeConfig: {
+    // PRIVATA: la vede solo il server Nuxt, non arriva mai al browser.
+    // Da qui il server prende i dati mentre prepara la pagina (SSR), parlando
+    // direttamente con Django. Sviluppo: http://127.0.0.1:8000/api, Docker: http://web:8000/api
+    // Variabile: NUXT_API_BASE_SERVER (apiBaseServer in maiuscolo con "_")
+    apiBaseServer: '',
     public: {
-      // Indirizzo base dell'API Django, SENZA barra finale.
-      // Valore vuoto di default: lo sovrascrive NUXT_PUBLIC_API_BASE nel .env
-      // (regola del nome: NUXT_ + PUBLIC_ + API_BASE, cioè apiBase in maiuscolo con "_")
-      apiBase: '',
+      // Per il BROWSER: '/api' sullo stesso dominio del sito, senza barra finale.
+      // In produzione lo smista Caddy, in sviluppo il devProxy qui sotto.
+      apiBase: '/api',
     },
   },
 
+  // Solo con "npm run dev": manda /api e /storage a Django, come fa Caddy in produzione.
+  // Il proxy toglie il prefisso dalla richiesta e lo attacca al target: per questo il target lo ripete.
+  // changeOrigin: Django riceve Host 127.0.0.1:8000, che sta in ALLOWED_HOSTS.
+  nitro: {
+    devProxy: {
+      '/api': { target: 'http://127.0.0.1:8000/api', changeOrigin: true },
+      '/storage': { target: 'http://127.0.0.1:8000/storage', changeOrigin: true },
+    },
+  },
   // CSS globale caricato in TUTTE le pagine.
   // "~" in Nuxt 4 = cartella app/  →  app/assets/css/main.css
   css: ['~/assets/css/main.css'],

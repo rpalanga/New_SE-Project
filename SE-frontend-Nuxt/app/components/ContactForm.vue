@@ -1,7 +1,6 @@
 <script setup>
 // FORM DI RICHIESTA: invia POST /api/clients con i dati del cliente + i prodotti del preventivo.
 // Un solo form per tutte le richieste: con il carrello vuoto items = [] (Django lo accetta).
-const config = useRuntimeConfig()
 const { t } = useI18n()
 // Store del preventivo: lo leggo all'invio e lo svuoto se va tutto bene
 const quote = useQuoteStore()
@@ -107,7 +106,7 @@ async function submit() {
     // $fetch e NON useFetch: è un'AZIONE dell'utente (clic su Invia), non dati della pagina.
     // Con body = oggetto, $fetch lo trasforma da solo in JSON e mette l'header giusto.
     await $fetch('/clients', {
-      baseURL: config.public.apiBase, // es. http://127.0.0.1:8000/api (niente barra finale)
+      baseURL: useApiBase(),
       method: 'POST',
       body: {
         ...form,

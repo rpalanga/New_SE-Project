@@ -5,12 +5,11 @@
 //
 // Uso:  const { data: categories, status, error } = await useCategories()
 export function useCategories() {
-  const config = useRuntimeConfig()
-  // Restituisco direttamente il risultato di useFetch: chi lo chiama può fare await
   return useFetch('/categories', {
-    // URL finale = baseURL + '/categories' (nessuna barra finale: Django non la vuole)
-    baseURL: config.public.apiBase,
-    // Chiave della cache condivisa tra le pagine
+    // Server → Django diretto, browser → /api (vedi useApiBase.js)
+    baseURL: useApiBase(),
+    // Chiave della cache condivisa tra le pagine. Serve anche perché server e browser
+    // usano un baseURL diverso: con la key fissa il browser riusa i dati del server.
     key: 'categories',
     // Django risponde { success, results: [...] }: tengo solo l'array
     transform: (res) => res.results,

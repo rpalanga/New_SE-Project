@@ -11,7 +11,6 @@ definePageMeta({
 })
 
 const route = useRoute()
-const config = useRuntimeConfig()
 const { localized } = useLocalized()
 const localePath = useLocalePath()
 // Store del preventivo (auto-importato da app/stores/quote.js).
@@ -23,7 +22,7 @@ const quote = useQuoteStore()
 // Anche la key dipende dallo slug: ogni categoria ha la sua cache
 // (con una key fissa tutte le categorie mostrerebbero gli stessi dati).
 const { data: category, error } = await useFetch(() => `/categories/${route.params.slug}`, {
-    baseURL: config.public.apiBase,
+    baseURL: useApiBase(),
     key: () => `category-${route.params.slug}`,
     // Django risponde { success, result: {...} }: tengo solo l'oggetto
     transform: (res) => res.result,
