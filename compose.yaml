@@ -1,0 +1,84 @@
+# Nome fisso del progetto: container e volumi si chiamano saponari-eventi_...
+# in locale e sulla VPS, qualunque sia il nome della cartella.
+name: saponari-eventi
+
+services:
+  # ---------- Database ----------
+  db:
+    image: postgres:17
+    # Valori presi dal .env alla radice (${...} = Compose li sostituisce)
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    # I dati restano nel volume anche se il container viene ricreato
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # "Pronto?" ogni 5 secondi. $$ = Compose non lo tocca: la variabile
+    # la legge la shell DENTRO il container
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    # Nessuna "ports": il database si raggiunge solo dalla rete interna di Docker
+
+  # ---------- Django ----------
+  web:
+    build: ./SE-backend-Django
+    # Tutte le variabili del .env (le email facoltative solo se ci sono)...
+    env_file: .env
+    # ...ma queste vincono su quelle del .env
+    environment:
+      DEBUG: "False"
+      # "db" = nome del servizio qui sopra: Docker lo risolve nella rete interna
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      # Un proxy davanti (Caddy): il throttle conta l'IP vero del visitatore
+      NUM_PROXIES: 1
+    # Foto caricate dalla dashboard: in scrittura
+    volumes:
+      - media:/app/media
+    # Parte solo quando Postgres risponde, non appena il container esiste
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ---------- Nuxt ----------
+  nuxt:
+    build: ./SE-frontend-Nuxt
+    # Solo quello che serve a Nuxt: la SECRET_KEY di Django qui non arriva
+    environment:
+      NUXT_API_BASE_SERVER: http://web:8000/api
+      NUXT_PUBLIC_I18N_BASE_URL: ${SITE_URL}
+    depends_on:
+      - web
+    restart: unless-stopped
+
+  # ---------- Caddy: l'unico raggiungibile da fuori ----------
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_URL: ${SITE_URL}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Stesse foto di Django, ma in sola lettura
+      - media:/srv/storage:ro
+      # Certificati HTTPS (sulla VPS): non vanno persi
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+      - nuxt
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  media:
+  caddy_data:
+  caddy_config:

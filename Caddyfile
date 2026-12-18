@@ -1,0 +1,21 @@
+# Indirizzo del sito dal .env. In locale http://localhost: con "http://" davanti
+# Caddy non attiva l'HTTPS. Sulla VPS https://saponarieventi.it: certificato automatico.
+{$SITE_URL} {
+	# Foto caricate: le serve Caddy dal volume, Django non viene disturbato.
+	# /storage/categories/x.jpg → file /srv/storage/categories/x.jpg
+	handle /storage/* {
+		root * /srv
+		file_server
+	}
+
+	# Tutto ciò che è di Django
+	@django path /api/* /static/* /dashboard* /admin* /login* /logout*
+	handle @django {
+		reverse_proxy web:8000
+	}
+
+	# Il resto è il sito Nuxt
+	handle {
+		reverse_proxy nuxt:3000
+	}
+}
