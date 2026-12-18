@@ -215,3 +215,25 @@ OTP_TOTP_ISSUER = 'Saponari Eventi'
 LOGIN_REDIRECT_URL = 'dashboard:home'
 #Mentre dopo il logout
 LOGOUT_REDIRECT_URL = 'login'
+# Log: con DEBUG=False Django non stampa gli errori da nessuna parte
+# (il suo gestore "console" funziona solo con DEBUG=True, e ADMINS è vuoto).
+# Questo gestore scrive gli errori su stderr → li leggi con "docker compose logs web".
+# https://docs.djangoproject.com/en/5.2/howto/logging/
+LOGGING = {
+    'version': 1,
+    # False = la configurazione di Django resta (runserver in sviluppo)
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            # stderr: Docker lo raccoglie nei log del container
+            'class': 'logging.StreamHandler',
+            # Solo ERROR e CRITICAL (i 404 li mostra già gunicorn).
+            # Il livello va sul GESTORE: i messaggi che salgono dai logger
+            # figli non guardano il livello dei logger padri
+            'level': 'ERROR',
+        },
+    },
+    # root = il padre di tutti i logger: qui arrivano i 500 di django.request
+    # e il logger.exception di contacts/views.py
+    'root': {'handlers': ['console']},
+}
