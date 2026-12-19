@@ -1,28 +1,37 @@
 {
     "home": {
-        "title": "Event furniture rental",
-        "subtitle": "Chairs, tables and decor for weddings, parties and corporate events.",
+        "seo": {
+            "title": "Event furniture hire across Italy",
+            "description": "Chairs, tables, curved tables, lighting and tableware to hire for weddings and events across Italy. Delivery, setup and on-site support."
+        },
+        "hero": {
+            "title": "You bring the plan, we bring the solution",
+            "tagline": "Event furniture hire",
+            "subtitle": "Every venue has a limit. We find the pieces to work around it."
+        },
         "cta": "Explore the collection",
-        "about": {
-            "title": "About us",
-            "text": "Saponari Eventi rents furniture and equipment for events: from choosing the pieces to delivery and on-site setup."
+        "intro": {
+            "label": "Event styling hire",
+            "title": "Bespoke furniture for weddings and events",
+            "text": "We help wedding and event planners create bespoke settings. Chair and table hire, tableware and linens. We choose everything with you and set it up on site.",
+            "more": "More about us"
         },
         "points": {
-            "delivery": {
-                "title": "Delivery and pickup",
-                "text": "We deliver and collect everything at the agreed times."
+            "analysis": {
+                "title": "Analysis and personalisation",
+                "text": "We start from your idea, look at it together and bring it to life just as you pictured it."
             },
-            "setup": {
-                "title": "Setup",
-                "text": "We assemble and arrange the furniture according to the event plan."
+            "details": {
+                "title": "Every detail coordinated",
+                "text": "Chairs, linens and tableware matched to each other and to the event palette."
             },
-            "quote": {
-                "title": "Tailored quote",
-                "text": "Pick the items and get a free, no-obligation quote."
+            "timing": {
+                "title": "Timing kept",
+                "text": "Delivery, setup and collection at the agreed times, with on-site support."
             }
         },
         "featured": "Featured categories",
-        "seeAll": "See all",
+        "seeAll": "View all",
         "carousel": {
             "label": "Some of our setups",
             "prev": "Previous photo",

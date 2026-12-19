@@ -1,17 +1,33 @@
 <script setup>
 const localePath = useLocalePath()
+const { t } = useI18n()
 // Stessa chiamata (e stessa cache) della pagina Categorie
 const { data: categories, status, error } = await useCategories()
 
-// Categorie in evidenza: le prime 3.
-// computed: si ricalcola da solo quando arrivano i dati.
-// "?." perché data può essere undefined finché non arriva la risposta.
-const featured = computed(() => categories.value?.slice(0, 3) ?? [])
-const { t } = useI18n()
-// Titolo e descrizione della Home si aggiornano quando cambia la lingua
+// Categorie in evidenza scelte per CODICE, non per posizione:
+// il codice non cambia se un giorno cambiano gli slug o l'ordine nel database.
+const FEATURED_CODES = ['TC', 'SE', 'ES']
+
+// map sui CODICI (non filter sulle categorie): l'ordine è quello della lista qui sopra
+// (Tavoli curvi, Sedie, Esterni) e non quello dell'API (Sedie, Tavoli, Tavoli curvi…).
+// filter(Boolean) toglie gli undefined: se un codice sparisce dal database, sparisce la card, senza errori.
+const featured = computed(() =>
+    FEATURED_CODES
+        .map((code) => categories.value?.find((category) => category.code === code))
+        .filter(Boolean),
+)
+
+// computed: i testi si ricalcolano quando cambia la lingua
+const points = computed(() =>
+    ['analysis', 'details', 'timing'].map((id) => ({
+        title: t(`home.points.${id}.title`),
+        text: t(`home.points.${id}.text`),
+    })),
+)
+// Title e description per Google, diversi dai testi visibili
 useSeoMeta({
-    title: () => t('home.title'),
-    description: () => t('home.subtitle'),
+    title: () => t('home.seo.title'),
+    description: () => t('home.seo.description'),
 })
 </script>
 
@@ -28,9 +44,15 @@ useSeoMeta({
                 class="pointer-events-none absolute inset-0 flex items-end bg-linear-to-t from-inchiostro/80 via-inchiostro/30 to-transparent">
                 <!-- Stessa larghezza massima del resto della pagina: il testo resta allineato al logo -->
                 <div class="mx-auto w-full max-w-6xl px-4 pb-16 text-avorio">
-                    <!-- Resta l'unico h1 della pagina -->
-                    <h1 class="max-w-2xl text-4xl md:text-6xl">{{ $t('home.title') }}</h1>
-                    <p class="mt-4 max-w-xl text-lg">{{ $t('home.subtitle') }}</p>
+                      <!-- Resta l'unico h1 della pagina: slogan grande + riga piccola con la parola chiave -->
+                    <h1 class="max-w-2xl">
+                        <span class="block text-balance text-4xl md:text-6xl">{{ $t('home.hero.title') }}</span>{{ ' ' }}
+                        <!-- font-sans: l'h1 prende il serif dal CSS di base, questa riga torna al sans -->
+                        <span class="mt-4 block font-sans text-xs font-semibold uppercase tracking-widest md:text-sm">
+                            {{ $t('home.hero.tagline') }}
+                        </span>
+                    </h1>
+                    <p class="mt-4 max-w-xl text-lg">{{ $t('home.hero.subtitle') }}</p>
                     <!-- pointer-events-auto: SOLO il bottone torna cliccabile (lo strato è "trasparente" ai clic) -->
                     <NuxtLink :to="localePath('categorie')"
                         class="pointer-events-auto mt-8 inline-block rounded bg-avorio px-6 py-3 text-oliva hover:bg-sabbia">
@@ -43,15 +65,14 @@ useSeoMeta({
         <!-- PRESENTAZIONE: chi siamo in breve + tre punti di forza -->
         <section class="bg-carta py-16">
             <div class="mx-auto max-w-6xl px-4">
-                <h2 class="text-3xl text-oliva">{{ $t('home.about.title') }}</h2>
-                <p class="mt-4 max-w-3xl">{{ $t('home.about.text') }}</p>
-                <ul class="mt-8 grid gap-6 md:grid-cols-3">
-                    <!-- Le chiavi dei tre punti sono in it.json / en.json -->
-                    <li v-for="point in ['delivery', 'setup', 'quote']" :key="point">
-                        <h3 class="text-xl">{{ $t(`home.points.${point}.title`) }}</h3>
-                        <p class="mt-2 text-sm">{{ $t(`home.points.${point}.text`) }}</p>
-                    </li>
-                </ul>
+                <NumberedPoints :label="$t('home.intro.label')" :title="$t('home.intro.title')"
+                    :text="$t('home.intro.text')" :points="points">
+                    <!-- Finisce nello <slot /> del componente -->
+                    <NuxtLink :to="localePath('chi-siamo')"
+                        class="mt-12 inline-flex items-center gap-1 border-b border-inchiostro pb-0.5 text-sm hover:text-oliva">
+                        {{ $t('home.intro.more') }} <span aria-hidden="true">→</span>
+                    </NuxtLink>
+                </NumberedPoints>
             </div>
         </section>
 

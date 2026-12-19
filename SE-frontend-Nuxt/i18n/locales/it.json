@@ -1,24 +1,33 @@
 {
     "home": {
-        "title": "Noleggio arredi per eventi",
-        "subtitle": "Sedie, tavoli e allestimenti per matrimoni, feste ed eventi aziendali.",
+        "seo": {
+            "title": "Noleggio arredi per eventi in tutta Italia",
+            "description": "Noleggio di sedie e tavoli, tavolate curve, luci e mise en place per matrimoni ed eventi in tutta Italia. Consegna, montaggio e assistenza sul posto."
+        },
+        "hero": {
+            "title": "Tu porti il progetto, noi la soluzione",
+            "tagline": "Noleggio arredi per eventi",
+            "subtitle": "Ogni spazio ha un limite. Noi troviamo gli arredi per superarlo."
+        },
         "cta": "Scopri la collezione",
-        "about": {
-            "title": "Chi siamo",
-            "text": "Saponari Eventi noleggia arredi e attrezzature per eventi: dalla scelta degli elementi alla consegna, fino al montaggio in sala."
+        "intro": {
+            "label": "Noleggio allestimenti per eventi",
+            "title": "Arredi su misura per matrimoni ed eventi",
+            "text": "Affianchiamo wedding planner ed event planner per creare allestimenti su misura. Noleggio sedie e tavoli, mise en place e tovagliato. Scegliamo tutto con te e lo montiamo sul posto.",
+            "more": "Scopri chi siamo"
         },
         "points": {
-            "delivery": {
-                "title": "Consegna e ritiro",
-                "text": "Portiamo e ritiriamo tutto noi, negli orari concordati."
+            "analysis": {
+                "title": "Analisi e personalizzazione",
+                "text": "Partiamo dalla tua idea, la analizziamo con te e la realizziamo come tu l'hai immaginata."
             },
-            "setup": {
-                "title": "Allestimento",
-                "text": "Montiamo e disponiamo gli arredi secondo il progetto dell'evento."
+            "details": {
+                "title": "Ogni dettaglio coordinato",
+                "text": "Sedie, tovagliato e mise en place abbinati tra loro e alla palette dell'evento."
             },
-            "quote": {
-                "title": "Preventivo su misura",
-                "text": "Scegli gli articoli e ricevi un preventivo senza impegno."
+            "timing": {
+                "title": "Tempi rispettati",
+                "text": "Consegna, montaggio e ritiro negli orari concordati, con assistenza sul posto."
             }
         },
         "featured": "Categorie in evidenza",
