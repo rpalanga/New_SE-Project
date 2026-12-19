@@ -119,7 +119,9 @@
         "contacts": "Contacts",
         "email": "Email",
         "phone": "Phone",
-        "address": "Address"
+        "address": "Address",
+        "tagline": "Furniture hire and styling solutions for events across Italy.",
+        "vat": "VAT no."
     },
     "common": {
         "loading": "Loading…",
@@ -129,6 +131,28 @@
         "label": "Category",
         "items": "no items | 1 item | {n} items",
         "requestQuote": "Request a quote"
+    },
+    "howWeWork": {
+        "title": "How we work",
+        "text": "Every table layout designed to your venue's measurements.",
+        "steps": {
+            "area": {
+                "title": "The event area",
+                "text": "You tell us the venue and the area where you picture the tables."
+            },
+            "measurements": {
+                "title": "Precise measurements",
+                "text": "We take the measurements from the floor plan or with a site visit."
+            },
+            "project": {
+                "title": "AutoCAD design",
+                "text": "We draw the layout centred on the real measurements and offer you several compositions to choose from."
+            },
+            "setup": {
+                "title": "Quick, precise setup",
+                "text": "We arrive on site fully prepared and set up quickly, exactly as designed."
+            }
+        }
     },
     "product": {
         "add": "Add to quote",

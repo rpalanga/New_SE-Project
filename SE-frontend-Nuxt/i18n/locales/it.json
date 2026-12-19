@@ -119,7 +119,9 @@
         "contacts": "Contatti",
         "email": "Email",
         "phone": "Telefono",
-        "address": "Indirizzo"
+        "address": "Indirizzo",
+        "tagline": "Soluzioni di allestimento a noleggio per eventi in tutta Italia.",
+        "vat": "P.IVA"
     },
     "common": {
         "loading": "Caricamento…",
@@ -129,6 +131,28 @@
         "label": "Categoria",
         "items": "nessun articolo | 1 articolo | {n} articoli",
         "requestQuote": "Richiedi un preventivo"
+    },
+    "howWeWork": {
+        "title": "Come lavoriamo",
+        "text": "Ogni tavolata progettata sulle misure della tua location.",
+        "steps": {
+            "area": {
+                "title": "La zona dell'evento",
+                "text": "Ci indichi la location e l'area in cui immagini la tavolata."
+            },
+            "measurements": {
+                "title": "Misure precise",
+                "text": "Rileviamo le misure dalla planimetria o con un sopralluogo sul posto."
+            },
+            "project": {
+                "title": "Progetto in AutoCAD",
+                "text": "Disegniamo la tavolata centrata sulle misure reali e ti proponiamo diverse composizioni tra cui scegliere."
+            },
+            "setup": {
+                "title": "Montaggio rapido e preciso",
+                "text": "Arriviamo sul posto sapendo già tutto: montiamo in poco tempo, esattamente come da progetto."
+            }
+        }
     },
     "product": {
         "add": "Aggiungi al preventivo",

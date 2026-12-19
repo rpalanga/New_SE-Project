@@ -4,12 +4,30 @@ const year = new Date().getFullYear()
 // Recapiti dall'API (vedi composables/useContacts.js).
 // Con "await" il server aspetta i dati e manda l'HTML già completo (SSR)
 const { data: contacts, status, error } = await useContacts()
+
+const localePath = useLocalePath()
+
+// Dati dell'azienda: non si traducono, quindi stanno qui e non nei JSON
+const company = {
+  vat: '03182100739',
+  street: 'Via Chiatona S.N.',
+  city: '74016 Massafra (TA)',
+}
+
 </script>
 
 <template>
   <footer class="mt-16 bg-oliva text-avorio">
     <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-2">
-      <p class="font-serif text-2xl">Saponari Eventi</p>
+      <div>
+        <p class="font-serif text-2xl">Saponari Eventi</p>
+        <p class="mt-3 max-w-xs text-sm leading-relaxed">{{ $t('footer.tagline') }}</p>
+        <p class="mt-4 text-sm">{{ $t('footer.vat') }} {{ company.vat }}</p>
+        <address class="mt-1 text-sm not-italic">
+          {{ company.street }}<br>
+          {{ company.city }}
+        </address>
+      </div>
 
       <div>
         <h2 class="mb-4 font-serif text-xl">{{ $t('footer.contacts') }}</h2>
@@ -33,9 +51,6 @@ const { data: contacts, status, error } = await useContacts()
               <p v-if="contact.cell">
                 {{ $t('footer.phone') }}:
                 <a :href="`tel:${contact.cell}`" class="underline">{{ contact.cell }}</a>
-              </p>
-              <p v-if="contact.address">
-                {{ $t('footer.address') }}: {{ contact.address }}
               </p>
             </address>
           </li>

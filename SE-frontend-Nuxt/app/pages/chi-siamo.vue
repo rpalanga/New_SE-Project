@@ -76,7 +76,13 @@ useSeoMeta({
                 <OurWorks />
             </div>
         </section>
-        
+
+
+        <!-- 5. COME LAVORIAMO: stesso componente della Home. pt-16: stacca dalla fascia "carta" sopra -->
+
+        <HowWeWork />
+
+
 
         <!-- Chiusura: invito verso il catalogo, non i recapiti -->
         <section class="mx-auto max-w-4xl px-4 py-16 text-center">

@@ -44,9 +44,10 @@ useSeoMeta({
                 class="pointer-events-none absolute inset-0 flex items-end bg-linear-to-t from-inchiostro/80 via-inchiostro/30 to-transparent">
                 <!-- Stessa larghezza massima del resto della pagina: il testo resta allineato al logo -->
                 <div class="mx-auto w-full max-w-6xl px-4 pb-16 text-avorio">
-                      <!-- Resta l'unico h1 della pagina: slogan grande + riga piccola con la parola chiave -->
+                    <!-- Resta l'unico h1 della pagina: slogan grande + riga piccola con la parola chiave -->
                     <h1 class="max-w-2xl">
-                        <span class="block text-balance text-4xl md:text-6xl">{{ $t('home.hero.title') }}</span>{{ ' ' }}
+                        <span class="block text-balance text-4xl md:text-6xl">{{ $t('home.hero.title') }}</span>{{ ' '
+                        }}
                         <!-- font-sans: l'h1 prende il serif dal CSS di base, questa riga torna al sans -->
                         <span class="mt-4 block font-sans text-xs font-semibold uppercase tracking-widest md:text-sm">
                             {{ $t('home.hero.tagline') }}
@@ -81,6 +82,12 @@ useSeoMeta({
         <section class="mx-auto max-w-6xl px-4 py-16">
             <OurWorks />
         </section>
+
+
+        <!-- COME LAVORIAMO: il progetto in AutoCAD. Niente padding: lo danno le sezioni sopra e sotto -->
+
+        <HowWeWork />
+
 
         <!-- CATEGORIE IN EVIDENZA: riusa CardCategory -->
         <section class="mx-auto max-w-6xl px-4 py-16">
