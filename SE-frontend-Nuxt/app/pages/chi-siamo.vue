@@ -70,23 +70,13 @@ useSeoMeta({
             </ul>
         </section>
 
-        <!-- 4. ALCUNI LAVORI: <figure> + <figcaption> = foto con didascalia (semantica giusta) -->
+        <!-- 4. I NOSTRI LAVORI: stesso componente della Home, qui su fascia "carta" -->
         <section class="bg-carta py-16">
             <div class="mx-auto max-w-6xl px-4">
-                <h2 class="font-serif text-3xl text-oliva">{{ $t('about.works.title') }}</h2>
-                <p class="mt-4 max-w-3xl">{{ $t('about.works.intro') }}</p>
-                <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    <li v-for="w in works" :key="w.id">
-                        <figure>
-                            <!-- alt = cosa si vede (la didascalia dice dove/quando): sono due cose diverse -->
-                            <img :src="w.img" :alt="$t(`about.works.items.${w.id}.alt`)" width="450" height="346"
-                                loading="lazy" class="aspect-4/3 w-full rounded-2xl object-cover">
-                            <figcaption class="mt-2 text-sm">{{ $t(`about.works.items.${w.id}.caption`) }}</figcaption>
-                        </figure>
-                    </li>
-                </ul>
+                <OurWorks />
             </div>
         </section>
+        
 
         <!-- Chiusura: invito verso il catalogo, non i recapiti -->
         <section class="mx-auto max-w-4xl px-4 py-16 text-center">

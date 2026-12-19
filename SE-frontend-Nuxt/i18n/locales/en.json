@@ -80,23 +80,23 @@
                     "role": "Logistics and setup"
                 }
             }
-        },
-        "works": {
-            "title": "Some of our work",
-            "intro": "A few setups created with our furniture.",
-            "items": {
-                "serpentine": {
-                    "alt": "Two serpentine banquet tables, laid and seen from above",
-                    "caption": "Serpentine tables for a reception"
-                },
-                "piazza": {
-                    "alt": "Circular banquet table in a stone square with hanging lights, seen from above",
-                    "caption": "12-metre circular banquet table"
-                },
-                "giardino": {
-                    "alt": "Spiral banquet table in a garden at night, lit by string lights",
-                    "caption": "Garden dinner with a spiral table"
-                }
+        }
+    },
+    "works": {
+        "title": "Our work",
+        "intro": "Three projects, three different spaces, a tailored solution for each.",
+        "items": {
+            "serpentine": {
+                "alt": "Two serpentine banquet tables, laid and seen from above",
+                "caption": "Curved tables"
+            },
+            "piazza": {
+                "alt": "Circular banquet table in a stone square with hanging lights, seen from above",
+                "caption": "12-metre circular table made of curved tables"
+            },
+            "giardino": {
+                "alt": "Spiral banquet table in a garden at night, lit by string lights",
+                "caption": "8-metre circular table in a garden, with lighting for outdoor events"
             }
         }
     },

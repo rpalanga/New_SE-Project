@@ -80,23 +80,23 @@
                     "role": "Logistica e allestimenti"
                 }
             }
-        },
-        "works": {
-            "title": "Alcuni lavori",
-            "intro": "Qualche allestimento realizzato con i nostri arredi.",
-            "items": {
-                "serpentine": {
-                    "alt": "Due tavolate a S apparecchiate, viste dall'alto",
-                    "caption": "Tavolate a S per un ricevimento"
-                },
-                "piazza": {
-                    "alt": "Tavolata circolare in una piazza in pietra con luci sospese, vista dall'alto",
-                    "caption": "Tavolata circolare da 12 metri"
-                },
-                "giardino": {
-                    "alt": "Tavolata a spirale in un giardino di sera, illuminata da catene di luci",
-                    "caption": "Cena in giardino con tavolata a spirale"
-                }
+        }
+    },
+    "works": {
+        "title": "I nostri lavori",
+        "intro": "Tre progetti, tre spazi diversi, una soluzione su misura per ognuno.",
+        "items": {
+            "serpentine": {
+                "alt": "Due tavolate a S apparecchiate, viste dall'alto",
+                "caption": "Tavoli curvi"
+            },
+            "piazza": {
+                "alt": "Tavolata circolare in una piazza in pietra con luci sospese, vista dall'alto",
+                "caption": "Tavolata circolare da 12 metri con tavoli curvi"
+            },
+            "giardino": {
+                "alt": "Tavolata a spirale in un giardino di sera, illuminata da catene di luci",
+                "caption": "Tavolata circolare da 8 metri in giardino, con luci per eventi all'aperto"
             }
         }
     },

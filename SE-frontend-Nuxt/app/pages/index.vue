@@ -76,6 +76,12 @@ useSeoMeta({
             </div>
         </section>
 
+
+        <!-- I NOSTRI LAVORI: stesso componente di Chi siamo -->
+        <section class="mx-auto max-w-6xl px-4 py-16">
+            <OurWorks />
+        </section>
+
         <!-- CATEGORIE IN EVIDENZA: riusa CardCategory -->
         <section class="mx-auto max-w-6xl px-4 py-16">
             <div class="mb-8 flex items-end justify-between">
