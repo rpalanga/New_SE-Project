@@ -101,23 +101,10 @@ function onDialogClick(event) {
                 </p>
 
                 <div class="mt-2 flex flex-col gap-5 border-t border-bordo-chiaro pt-6">
-                    <!-- Quantità: role="group" + aria-labelledby = i due pulsanti appartengono a "Quantità" -->
                     <div class="flex items-center justify-between gap-4">
-                        <span id="product-modal-qty" class="font-semibold">{{ $t('product.quantity') }}</span>
-                        <div role="group" aria-labelledby="product-modal-qty"
-                            class="flex items-center rounded-full border border-bordo">
-                            <!-- disabled a 1: non si scende sotto un pezzo -->
-                            <button type="button" class="size-11 text-xl text-oliva disabled:opacity-40"
-                                :aria-label="$t('product.decrease')" :disabled="quantity === 1" @click="quantity--">
-                                −
-                            </button>
-                            <!-- aria-live: lo screen reader legge il nuovo numero quando cambia -->
-                            <span aria-live="polite" class="min-w-10 text-center font-semibold">{{ quantity }}</span>
-                            <button type="button" class="size-11 text-xl text-oliva"
-                                :aria-label="$t('product.increase')" @click="quantity++">
-                                +
-                            </button>
-                        </div>
+                        <!-- aria-hidden: il nome lo dà già label -->
+                        <span aria-hidden="true" class="font-semibold">{{ $t('product.quantity') }}</span>
+                        <QuantityInput v-model="quantity" :label="$t('product.quantity')" />
                     </div>
 
                     <!-- Aggiunge al preventivo con la quantità scelta, poi chiude (addToQuote) -->

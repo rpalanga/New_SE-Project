@@ -107,31 +107,13 @@ watch(() => route.fullPath, closePanel)
 
             <p class="min-w-0 flex-1 truncate text-sm">{{ localized(item.product, 'name') }}</p>
 
-            <!-- −/+ più piccoli che nella pagina (36px): qui si usa solo il mouse -->
-            <div
-              role="group"
-              :aria-label="$t('quote.quantityOf', { name: localized(item.product, 'name') })"
-              class="flex items-center rounded-full border border-bordo"
-            >
-              <button
-                type="button"
-                class="size-9 text-oliva disabled:opacity-40"
-                :aria-label="$t('product.decrease')"
-                :disabled="item.quantity === 1"
-                @click="quote.setQuantity(item.product.id, item.quantity - 1)"
-              >
-                −
-              </button>
-              <span class="min-w-8 text-center text-sm font-semibold">{{ item.quantity }}</span>
-              <button
-                type="button"
-                class="size-9 text-oliva"
-                :aria-label="$t('product.increase')"
-                @click="quote.setQuantity(item.product.id, item.quantity + 1)"
-              >
-                +
-              </button>
-            </div>
+                        <!-- small: misura ridotta, qui si usa solo il mouse -->
+            <QuantityInput
+              small
+              :model-value="item.quantity"
+              :label="$t('quote.quantityOf', { name: localized(item.product, 'name') })"
+              @update:model-value="quote.setQuantity(item.product.id, $event)"
+            />
 
             <!-- Rimuovi: solo icona cestino, il testo completo è nell'aria-label -->
             <button

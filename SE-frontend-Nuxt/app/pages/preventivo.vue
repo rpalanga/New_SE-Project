@@ -66,26 +66,10 @@ function clearQuote() {
                             {{ localized(item.product, 'name') }}
                         </p>
 
-                        <!-- Quantità −/+ come nella modale, ma ora modifica lo STORE.
-                 aria-label sul gruppo con il nome: con più righe lo screen reader
-                 dice "Quantità di Sedia X", non solo "Quantità" -->
-                        <div role="group"
-                            :aria-label="$t('quote.quantityOf', { name: localized(item.product, 'name') })"
-                            class="flex items-center rounded-full border border-bordo">
-                            <!-- disabled a 1: per scendere a zero c'è "Rimuovi" -->
-                            <button type="button" class="size-11 text-xl text-oliva disabled:opacity-40"
-                                :aria-label="$t('product.decrease')" :disabled="item.quantity === 1"
-                                @click="quote.setQuantity(item.product.id, item.quantity - 1)">
-                                −
-                            </button>
-                            <span aria-live="polite" class="min-w-10 text-center font-semibold">{{ item.quantity
-                                }}</span>
-                            <button type="button" class="size-11 text-xl text-oliva"
-                                :aria-label="$t('product.increase')"
-                                @click="quote.setQuantity(item.product.id, item.quantity + 1)">
-                                +
-                            </button>
-                        </div>
+                        <!-- Niente v-model: il valore sta nello store e si cambia solo con setQuantity -->
+                        <QuantityInput :model-value="item.quantity"
+                            :label="$t('quote.quantityOf', { name: localized(item.product, 'name') })"
+                            @update:model-value="quote.setQuantity(item.product.id, $event)" />
 
                         <!-- Rimuovi: testo visibile corto, aria-label completo con il nome -->
                         <button type="button" class="min-h-11 px-2 text-sm underline hover:text-oliva"
