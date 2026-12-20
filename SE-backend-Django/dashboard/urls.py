@@ -39,4 +39,9 @@ urlpatterns = [
     path("profilo/2fa/", views.OTPSetupView.as_view(), name="otp_setup"),
     # 2FA: secondo passaggio del login (codice dell'app o codice di riserva)
     path("verifica/", views.OTPVerifyView.as_view(), name="otp_verify"),
+    
+        # Utenti: solo superuser
+    path("utenti/", views.UserListView.as_view(), name="user_list"),
+    path("utenti/nuovo/", views.UserCreateView.as_view(), name="user_create"),
+    path("utenti/<int:pk>/elimina/", views.UserDeleteView.as_view(), name="user_delete"),
 ]

@@ -6,6 +6,8 @@ from django.core.validators import FileExtensionValidator, RegexValidator
 from catalog.models import Category, Product
 from contacts.models import Contact
 from django.contrib.auth import get_user_model
+from django.conf import settings
+from django.contrib.auth.forms import UserCreationForm
 
 # Classi Tailwind dei campi: costanti FUORI dalla classe, scritte una volta e riusate
 # (anche dal ProductForm nel giorno 8). input.css legge ../*/forms.py, quindi le classi vengono compilate.
@@ -228,6 +230,35 @@ class ProfileForm(forms.ModelForm):
                 attrs={"class": INPUT_CLASSES, "autocomplete": "email"}
             ),
         }
+
+
+class DashboardUserForm(UserCreationForm):
+    """Crea un profilo normale: niente /admin, niente pagina Utenti."""
+
+    # Eredita del Meta di Django: tiene la gestione speciale del campo username
+    class Meta(UserCreationForm.Meta):
+        model = get_user_model()
+        fields = ["username", "first_name", "last_name", "email"]
+        labels = {
+            "username": "Nome utente (per l'accesso)",
+            "first_name": "Nome",
+            "last_name": "Cognome",
+            "email": "Email",
+        }
+    
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Stesse classi Tailwind su tutti i campi, comprese le due password
+        for field in self.fields.values():
+            field.widget.attrs["class"] = INPUT_CLASSES
+            
+    def clean(self):
+        # Prima controlli di Django (le due password coincidono?)
+        cleaned_data = super().clean()
+        count = get_user_model().objects.filter(is_superuser=False).count()
+        if count >= settings.MAX_DASHBOARD_USERS:
+            raise ValidationError(f"Hai già creato il massimo di {settings.MAX_DASHBOARD_USERS} profili")
+        return cleaned_data
 
 
 # =======2FA========

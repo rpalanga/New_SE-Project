@@ -24,6 +24,11 @@
       {#<li><a href="#" class="block rounded-lg px-3 py-2 hover:bg-slate-700 hover:text-slate-100">Rubrica</a></li>#}
       <li><a href="{% url 'dashboard:contact_list' %}" class="block rounded-lg px-3 py-2 hover:bg-slate-700 hover:text-slate-100  
         {% if 'contact' in current %}bg-slate-700 text-indigo-100{% endif %}">Recapiti</a></li>
+      {# Solo il superuser vede la voce: il blocco vero è SuperuserRequiredMixin #}
+      {% if user.is_superuser %}
+        <li><a href="{% url 'dashboard:user_list' %}" class="block rounded-lg px-3 py-2 hover:bg-slate-700 hover:text-slate-100
+          {% if 'user' in current %}bg-slate-700 text-indigo-100{% endif %}">Utenti</a></li>
+      {% endif %}
     </ul>
     {% endwith %}
   </div>

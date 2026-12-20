@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Utenti{% endblock %}
+
+{% block content %}
+  <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h1 class="text-2xl font-bold">Utenti</h1>
+      <p class="text-sm text-slate-500">Profili creati: {{ accounts|length }} su {{ max_users }}</p>
+    </div>
+    {# Con 3 profili il bottone sparisce #}
+    {% if can_add %}
+      <a href="{% url 'dashboard:user_create' %}" class="rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-medium text-indigo-50 hover:bg-indigo-700">+ Nuovo utente</a>
+    {% endif %}
+  </div>
+
+  <ul class="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-slate-50 shadow-sm">
+    {% for account in accounts %}
+      <li class="flex items-center justify-between gap-4 px-4 py-3 text-sm">
+        <span class="wrap-anywhere">{{ account.username }} · {{ account.get_full_name|default:"senza nome" }}</span>
+        <button type="button"
+                data-modal-target="delete-modal-{{ account.pk }}"
+                data-modal-toggle="delete-modal-{{ account.pk }}"
+                class="font-medium text-red-600 hover:underline">Elimina</button>
+      </li>
+    {% empty %}
+      <li class="px-4 py-6 text-center text-sm text-slate-500">Nessun profilo oltre al tuo.</li>
+    {% endfor %}
+  </ul>
+
+  {# Modali di conferma, una per profilo #}
+  {% for account in accounts %}
+    <div id="delete-modal-{{ account.pk }}" tabindex="-1" aria-hidden="true"
+         class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-4">
+      <div class="w-full max-w-md rounded-lg border border-slate-200 bg-slate-50 p-6 text-center shadow-sm">
+        <h3 class="mb-5 text-lg font-semibold">Eliminare il profilo «{{ account.username }}»?</h3>
+        <form method="post" action="{% url 'dashboard:user_delete' account.pk %}" class="flex justify-center gap-3">
+          {% csrf_token %}
+          <button type="button" data-modal-hide="delete-modal-{{ account.pk }}"
+                  class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">Annulla</button>
+          <button type="submit"
+                  class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-red-50 hover:bg-red-700">Elimina</button>
+        </form>
+      </div>
+    </div>
+  {% endfor %}
+{% endblock %}

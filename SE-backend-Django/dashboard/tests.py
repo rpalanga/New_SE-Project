@@ -97,3 +97,72 @@ class ClientDetailTests(DashboardTestCase):
         # refresh_from_db: ricarica dal DB (l'oggetto in memoria non sa che la vista lo ha cambiato)
         richiesta.refresh_from_db()
         self.assertIsNotNone(richiesta.read_at)
+        
+
+class UserManagementTests(DashboardTestCase):
+    """Solo il superuser gestisce i profili, e ne crea al massimo 3."""
+
+    def setUp(self):
+        self.login_verified()
+        self.url = reverse("dashboard:user_create")
+
+    def make_superuser(self):
+        self.user.is_superuser = True
+        self.user.save()
+
+    def post_user(self, username):
+        # Password finta, esiste solo nel database dei test
+        return self.client.post(self.url, {
+            "username": username,
+            "password1": "Tavolo-Verde-92",
+            "password2": "Tavolo-Verde-92",
+        })
+
+    def test_normal_user_gets_403(self):
+        self.assertEqual(self.client.get(reverse("dashboard:user_list")).status_code, 403)
+        self.assertEqual(self.client.get(self.url).status_code, 403)
+
+    def test_anonymous_goes_to_login(self):
+        self.client.logout()
+        self.assertEqual(self.client.get(self.url).status_code, 302)
+
+    def test_fourth_profile_is_refused(self):
+        self.make_superuser()
+        for n in range(3):
+            self.assertRedirects(self.post_user(f"utente{n}"), reverse("dashboard:user_list"))
+        # Richiesta diretta, senza bottone: la ferma il form
+        response = self.post_user("utente3")
+        self.assertContains(response, "massimo di 3 profili")
+        self.assertEqual(get_user_model().objects.filter(is_superuser=False).count(), 3)
+
+    def test_new_profile_has_no_admin_rights(self):
+        self.make_superuser()
+        self.post_user("cliente")
+        account = get_user_model().objects.get(username="cliente")
+        self.assertFalse(account.is_staff or account.is_superuser)
+        # check_password rifà l'hash e lo confronta
+        self.assertTrue(account.check_password("Tavolo-Verde-92"))
+
+    def test_superuser_cannot_be_deleted(self):
+        self.make_superuser()
+        response = self.client.post(reverse("dashboard:user_delete", args=[self.user.pk]))
+        self.assertEqual(response.status_code, 404)
+
+    def test_profile_is_deleted(self):
+        self.make_superuser()
+        account = get_user_model().objects.create_user("cliente")
+        self.client.post(reverse("dashboard:user_delete", args=[account.pk]))
+        self.assertFalse(get_user_model().objects.filter(pk=account.pk).exists())
+
+    def test_profile_can_be_recreated(self):
+        self.make_superuser()
+        for n in range(3):
+            self.post_user(f"utente{n}")
+        old = get_user_model().objects.get(username="utente0")
+        TOTPDevice.objects.create(user=old, name="Vecchio telefono", confirmed=True)
+        self.client.post(reverse("dashboard:user_delete", args=[old.pk]))
+        # Stesso nome, ma è un utente nuovo e senza 2FA
+        self.assertRedirects(self.post_user("utente0"), reverse("dashboard:user_list"))
+        new = get_user_model().objects.get(username="utente0")
+        self.assertNotEqual(new.pk, old.pk)
+        self.assertFalse(TOTPDevice.objects.filter(name="Vecchio telefono").exists())

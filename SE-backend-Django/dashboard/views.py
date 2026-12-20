@@ -1,4 +1,4 @@
-from .mixins import OTPRequiredMixin
+from .mixins import OTPRequiredMixin, SuperuserRequiredMixin
 from base64 import b32encode
 
 import qrcode
@@ -27,7 +27,7 @@ from django.views.generic import TemplateView, ListView, CreateView, UpdateView,
 from django.views import View
 from django.http import HttpResponse
 
-from .forms import CategoryForm, ProductForm, ContactForm, ProfileForm, OTPTokenForm, OTPVerifyForm
+from .forms import CategoryForm, ProductForm, ContactForm, ProfileForm, OTPTokenForm, OTPVerifyForm, DashboardUserForm
 
 from catalog.models import Category, Product
 from contacts.models import Client, Contact
@@ -38,6 +38,9 @@ from django.utils.dateparse import parse_date
 
 from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth.views import PasswordChangeView
+
+from django.conf import settings
+from django.contrib.auth import get_user_model
 
 
 
@@ -358,6 +361,41 @@ class ContactDeleteView(OTPRequiredMixin, DeleteView):
         response = super().form_valid(form)
         messages.success(self.request, f'Recapito "{name}" eliminato')
         return response
+    
+# ======== Utenti: solo il superuser ========
+
+
+class UserListView(SuperuserRequiredMixin, ListView):
+    queryset = get_user_model().objects.filter(is_superuser=False).order_by("username")
+    template_name = "dashboard/users/list.html"
+    context_object_name = "accounts"
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["max_users"] = settings.MAX_DASHBOARD_USERS
+        # Serve solo a mostrare o nascondere il bottonoe: limite vero è nel form 
+        context["can_add"] = len(context["accounts"]) < settings.MAX_DASHBOARD_USERS
+        return context
+    
+class UserCreateView(SuperuserRequiredMixin, SuccessMessageMixin, CreateView):
+    form_class = DashboardUserForm
+    template_name = "dashboard/users/form.html"
+    success_url = reverse_lazy("dashboard:user_list")
+    success_message = 'Profilo "%(username)s" creato.'
+    
+class UserDeleteView(SuperuserRequiredMixin, DeleteView):
+    queryset = get_user_model().objects.filter(is_superuser=False)
+    success_url = reverse_lazy("dashboard:user_list")
+    http_method_names = ["post"]
+    
+    def form_valid(self, form):
+        # Salva il nome Prima di eliminare
+        username = self.object.username
+        response = super().form_valid(form)
+        messages.success(self.request, f'Profilo "{username}" eliminato.')
+        return response    
+        
+    
 
 
 

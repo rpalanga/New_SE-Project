@@ -237,3 +237,6 @@ LOGGING = {
     # e il logger.exception di contacts/views.py
     'root': {'handlers': ['console']},
 }
+
+# Profili della dashboard che il superuser può creare, oltre al suo
+MAX_DASHBOARD_USERS = 3

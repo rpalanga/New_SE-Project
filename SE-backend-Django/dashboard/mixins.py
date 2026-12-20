@@ -1,6 +1,7 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import redirect_to_login
 from django.shortcuts import redirect
+from django.core.exceptions import PermissionDenied
 
 from django_otp import user_has_device
 
@@ -25,4 +26,15 @@ class OTPRequiredMixin(LoginRequiredMixin):
             # Nessun dispositivo → la 2FA va configurata prima di usare la dashboard
             return redirect("dashboard:otp_setup")
         # 3) Verificato → super() = LoginRequiredMixin.dispatch → poi get/post della vista
+        return super().dispatch(request, *args, **kwargs)
+    
+    
+class SuperuserRequiredMixin(OTPRequiredMixin):
+    """ Come OTPRequiredMixin, ma in più pretende il superuser."""
+    
+    def dispatch(self, request, *args, **kwargs):
+        # Ha superato password e codice, ma non è superuser
+        if request.user.is_verified() and not request.user.is_superuser:
+            raise PermissionDenied
+        #tutti gli altri casi li gestisce già OTPRequiredMixin
         return super().dispatch(request, *args, **kwargs)
