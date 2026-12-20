@@ -31,6 +31,7 @@ class Category(models.Model):
     class Meta:
         verbose_name = 'categoria'
         verbose_name_plural = 'categorie'
+        ordering = ['id']
         
     def __str__(self):
         return self.name
@@ -87,6 +88,7 @@ class Product(models.Model):
     class Meta:
         verbose_name = 'prodotto'
         verbose_name_plural = 'prodotti'
+        ordering = ['code']
         
     def __str__(self):
         return self.name

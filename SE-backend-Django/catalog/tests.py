@@ -213,3 +213,29 @@ class ImageUrlTest(APITestCase):
     def test_product_list_img_is_relative(self):
         data = self.client.get("/api/products").json()
         self.assertEqual(data["results"][0]["img"], "/storage/products/sedia.png")
+        
+        
+class CatalogOrderingTest(APITestCase):
+    """Categorie in ordine di creazione, prodotti in ordine di codice."""
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.chairs = Category.objects.create(name="Sedie", code="SE")
+        Category.objects.create(name="Tavoli", code="TA")
+        Category.objects.create(name="Luci", code="LU")
+        # Creati apposta al contrario: prima 002, poi 001
+        Product.objects.create(name="Sedia B", description="Prova", category=cls.chairs, code="SE002")
+        Product.objects.create(name="Sedia A", description="Prova", category=cls.chairs, code="SE001")
+
+    def test_categories_keep_their_order_after_edit(self):
+        # Come quando il cliente corregge un testo dalla dashboard
+        self.chairs.description = "Testo nuovo"
+        self.chairs.save()
+        response = self.client.get("/api/categories")
+        codes = [category["code"] for category in response.data["results"]]
+        self.assertEqual(codes, ["SE", "TA", "LU"])
+
+    def test_products_are_sorted_by_code(self):
+        response = self.client.get("/api/categories/sedie")
+        codes = [product["code"] for product in response.data["result"]["products"]]
+        self.assertEqual(codes, ["SE001", "SE002"])
