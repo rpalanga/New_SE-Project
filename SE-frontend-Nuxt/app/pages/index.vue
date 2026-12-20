@@ -24,6 +24,14 @@ const points = computed(() =>
         text: t(`home.points.${id}.text`),
     })),
 )
+// Foto del carosello in alto (campi spiegati in HeroCarousel)
+const slides = [
+    { id: 'cortileArancio', alt: 'home.carousel.items.cortileArancio', img: '/images/home/hero/cortile-arancio.jpg' },
+    { id: 'spirale', alt: 'home.carousel.items.spirale', img: '/images/home/hero/spirale-notte.jpg', mobile: '/images/home/hero/spirale-telefono.jpg' },
+    { id: 'cerchio', alt: 'home.carousel.items.cerchio', img: '/images/home/hero/cerchio-computer.jpg', mobile: '/images/home/hero/cerchio-telefono.jpg' },
+    { id: 'serpentina', alt: 'home.carousel.items.serpentina', img: '/images/home/hero/serpentina-giardino.jpg', mobile: '/images/home/hero/serpentina-telefono.jpg' },
+    { id: 'onda', alt: 'home.carousel.items.onda', img: '/images/home/hero/tavoli-onda.jpg', mobile: '/images/home/hero/onda-telefono.jpg', position: 'object-right md:object-top' },
+]
 // Title e description per Google, diversi dai testi visibili
 useSeoMeta({
     title: () => t('home.seo.title'),
@@ -35,7 +43,7 @@ useSeoMeta({
     <div>
         <!-- HERO: carosello a tutta larghezza con il testo sopra, in basso a sinistra -->
         <section class="relative">
-            <HeroCarousel />
+            <HeroCarousel :slides="slides" />
 
             <!-- Strato sopra le foto: sfumatura scura dal basso (bg-linear-to-t, Tailwind 4)
          perché il testo chiaro si legga su qualsiasi foto.

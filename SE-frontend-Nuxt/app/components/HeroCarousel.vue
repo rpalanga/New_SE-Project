@@ -3,16 +3,12 @@
 // + frecce e pallini con un po' di JS. Nessuna libreria.
 const { t } = useI18n()
 
-// id = chiave del testo alternativo in home.carousel.items.<id>
-const slides = [
-    { id: 'trulli', img: '/images/home/hero/img1.jpg' },
-    { id: 'cortile', img: '/images/home/hero/img2.jpg' },
-    { id: 'tenda', img: '/images/home/hero/img3.jpg' },
-    { id: 'vasca', img: '/images/home/hero/img4.jpg' },
-    { id: 'mise', img: '/images/home/hero/img5.jpg' },
-    { id: 'tavolo', img: '/images/home/hero/img6.jpg' },
-
-]
+// Le foto le decide la pagina. Per ognuna:
+// id = nome unico, alt = chiave JSON del testo alternativo, img = foto da computer
+// mobile = foto da telefono (facoltativa), position = parte da tenere nel ritaglio (facoltativa)
+const { slides } = defineProps({
+    slides: { type: Array, required: true },
+})
 
 // ref sul <ul> che scorre: serve per leggere/impostare lo scroll
 const track = ref(null)
@@ -42,11 +38,16 @@ function onScroll() {
          sempre su una foto intera. [scrollbar-width:none] nasconde la barra -->
         <ul ref="track" class="flex h-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]"
             @scroll.passive="onScroll">
-            <li v-for="(s, i) in slides" :key="s.id" class="w-full h-full shrink-0 snap-start"
+            <!-- relative + overflow-hidden: lo sfondo sfocato resta dentro la sua slide -->
+            <li v-for="(s, i) in slides" :key="s.id" class="h-full w-full shrink-0 snap-start"
                 aria-roledescription="slide" :aria-label="t('home.carousel.slide', { n: i + 1, total: slides.length })">
-                <!-- La prima foto si carica subito (è in alto nella Home), le altre solo quando servono -->
-                <img :src="s.img" :alt="t(`home.carousel.items.${s.id}`)" width="1080" height="1350"
-                    :loading="i === 0 ? 'eager' : 'lazy'" class="h-full w-full object-cover">
+                <!-- picture: da 768px in su il browser prende <source>, sotto usa <img>. Ne scarica una sola -->
+                <picture class="block h-full">
+                    <source media="(min-width: 768px)" :srcset="s.img">
+                    <!-- object-cover: riempie senza deformare, taglia solo i bordi -->
+                    <img :src="s.mobile ?? s.img" :alt="t(s.alt)" :loading="i === 0 ? 'eager' : 'lazy'"
+                        class="h-full w-full object-cover" :class="s.position">
+                </picture>
             </li>
         </ul>
 
@@ -69,7 +70,7 @@ function onScroll() {
 
         <!-- Pallini: dicono dove sei e portano a una foto precisa.
      Il <button> è 24×24 (facile da toccare, WCAG 2.5.8), il pallino visibile resta 10 px -->
-        <div class="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1">
+        <div class="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1">
             <button v-for="(s, i) in slides" :key="s.id" type="button" @click="goTo(i)"
                 :aria-label="t('home.carousel.slide', { n: i + 1, total: slides.length })"
                 :aria-current="i === current ? 'true' : undefined" class="flex size-6 items-center justify-center">

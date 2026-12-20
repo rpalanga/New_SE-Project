@@ -9,17 +9,18 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 
 // TEAM: i nomi non si traducono → stanno qui; il ruolo sta nei JSON
-// (about.team.members.<id>.role). PROVVISORIO: nomi e foto li manda il cliente.
+// (about.team.members.<id>.role)
 const team = [
-    { id: 'titolare', name: 'Nome Cognome', img: '/images/chi-siamo/team/titolare.jpg' },
-    { id: 'logistica', name: 'Nome Cognome', img: '/images/chi-siamo/team/logistica.jpg' },
+    { id: 'piter', name: 'Piter', img: '/images/chi-siamo/team/piter.jpg' },
+    { id: 'davide', name: 'Davide', img: '/images/chi-siamo/team/davide.jpg' },
 ]
 
-// LAVORI: foto in public/, didascalia tradotta in about.works.items.<id>
-const works = [
-    { id: 'serpentine', img: '/images/chi-siamo/lavori/composizione-a-s.jpg' },
-    { id: 'piazza', img: '/images/chi-siamo/lavori/composizione-circolare-12-m.jpg' },
-    { id: 'giardino', img: '/images/chi-siamo/lavori/composizione-circolare-8-m.jpg' },
+// Foto del carosello in alto (campi spiegati in HeroCarousel)
+const slides = [
+    { id: 'serpentina', alt: 'home.carousel.items.serpentina', img: '/images/home/hero/serpentina-giardino.jpg', mobile: '/images/home/hero/serpentina-telefono.jpg' },
+    { id: 'tavolata', alt: 'about.carousel.tavolata', img: '/images/chi-siamo/lavori/tavolata-giardino.jpg', position: 'object-[60%_85%]' },
+    { id: 'alberi', alt: 'about.carousel.alberi', img: '/images/chi-siamo/lavori/cena-alberi.jpg', position: 'object-[50%_55%]' },
+    { id: 'cortileVerde', alt: 'about.carousel.cortileVerde', img: '/images/chi-siamo/lavori/cortile-verde.jpg', position: 'object-[50%_40%]' },
 ]
 
 // I tre valori della missione: solo chiavi, i testi sono nei JSON
@@ -33,10 +34,19 @@ useSeoMeta({
 
 <template>
     <div>
-        <!-- 1. INTRO: l'unico h1 della pagina -->
-        <section class="mx-auto max-w-4xl px-4 py-16">
-            <h1 class="font-serif text-5xl text-oliva">{{ $t('about.title') }}</h1>
-            <p class="mt-4 max-w-2xl text-lg leading-relaxed">{{ $t('about.intro') }}</p>
+        <!-- 1. INTRO: come l'hero della Home, carosello a tutta larghezza con il testo sopra -->
+        <section class="relative">
+            <HeroCarousel :slides="slides" />
+            <!-- Sfumatura: scura in alto (testo) e in basso (pallini), più chiara al centro.
+         pointer-events-none: i clic arrivano a frecce e pallini sotto -->
+            <div
+                class="pointer-events-none absolute inset-0 bg-linear-to-b from-inchiostro/90 via-inchiostro/30 via-60% to-inchiostro/70">
+                <div class="mx-auto max-w-6xl px-4 pt-10 text-avorio md:pt-16">
+                    <!-- L'unico h1 della pagina -->
+                    <h1 class="text-6xl md:text-8xl">{{ $t('about.title') }}</h1>
+                    <p class="mt-6 max-w-2xl text-xl md:text-2xl">{{ $t('about.intro') }}</p>
+                </div>
+            </div>
         </section>
 
         <!-- 2. MISSIONE: fascia "carta" come la presentazione della Home -->

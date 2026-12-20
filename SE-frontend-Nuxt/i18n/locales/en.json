@@ -40,12 +40,11 @@
             "pause": "Pause the slideshow",
             "play": "Play the slideshow",
             "items": {
-                "trulli": "Long banquet table with cross-back chairs in the courtyard of a trullo masseria, under string lights",
-                "cortile": "Round tables laid with cross-back chairs in the stone courtyard of a masseria",
-                "tenda": "Banquet table with cross-back chairs, candles and greenery garlands under a garden marquee",
-                "vasca": "Banquet table with cross-back chairs and candles around a stone trough, in front of a flowering oleander",
-                "mise": "Place setting with a ceramic plate, linen napkin, green goblet and candles",
-                "tavolo": "Round table with a linen tablecloth, glassware and a dried-flower centrepiece"
+                "cortileArancio": "Curved banquet table with orange linens, red flowers and cross-back chairs in the stone courtyard of a masseria",
+                "spirale": "Spiral banquet table with guests and string lights, seen from above in the evening",
+                "cerchio": "Circular banquet table around a stone-paved centre, under string lights, seen from above",
+                "serpentina": "Long winding banquet table in a garden lit with string lights, seen from above",
+                "onda": "Two wave-shaped banquet tables with white linens and peach flowers, seen from above"
             }
         }
     },
@@ -73,18 +72,23 @@
         "team": {
             "title": "The team",
             "members": {
-                "titolare": {
-                    "role": "Owner"
+                "piter": {
+                    "role": "Co-owner"
                 },
-                "logistica": {
-                    "role": "Logistics and setup"
+                "davide": {
+                    "role": "Co-owner"
                 }
             }
+        },
+        "carousel": {
+            "tavolata": "Banquet table in a garden with white linens, colourful flowers, citrus fruit and candles, under string lights",
+            "alberi": "Long banquet table laid under the trees in the evening, with hanging bulbs and flowers along the centre",
+            "cortileVerde": "Tables with olive green linens, candles and bentwood chairs in a stone courtyard"
         }
     },
     "works": {
         "title": "Our work",
-        "intro": "Three projects, three different spaces, a tailored solution for each.",
+        "intro": "Different spaces, a tailored solution for each.",
         "items": {
             "serpentine": {
                 "alt": "Two serpentine banquet tables, laid and seen from above",
@@ -97,6 +101,14 @@
             "giardino": {
                 "alt": "Spiral banquet table in a garden at night, lit by string lights",
                 "caption": "8-metre circular table in a garden, with lighting for outdoor events"
+            },
+            "cortile": {
+                "alt": "Curved banquet table with orange linens, red flowers and cross-back chairs in a stone courtyard",
+                "caption": "Curved banquet table in a stone courtyard"
+            },
+            "serpentina": {
+                "alt": "Long winding banquet table in a lit garden, seen from above",
+                "caption": "Winding banquet table in a garden"
             }
         }
     },
