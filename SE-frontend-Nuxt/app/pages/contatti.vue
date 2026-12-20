@@ -16,8 +16,8 @@ const { data: contacts } = await useContacts()
 // true dopo l'invio riuscito (evento 'sent' del form): nascondo il riepilogo
 const sent = ref(false)
 useSeoMeta({
-    title: () => t('contact.title'),
-    description: () => t('contact.intro'),
+    title: () => t('contact.seo.title'),
+    description: () => t('contact.seo.description'),
 })
 </script>
 

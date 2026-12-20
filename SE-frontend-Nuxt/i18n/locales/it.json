@@ -50,22 +50,27 @@
     },
     "about": {
         "title": "Chi siamo",
-        "intro": "Saponari Eventi noleggia arredi e attrezzature per eventi in Puglia: dalla scelta degli elementi alla consegna, fino all'allestimento.",
+        "subtitle": "Saponari Eventi, arredi e allestimenti per eventi",
+        "seo": {
+            "title": "Chi siamo – noleggio allestimenti per eventi",
+            "description": "Saponari Eventi affianca wedding planner ed event planner nel noleggio di arredi e allestimenti su misura, con consegna e montaggio in tutta Italia."
+        },
+        "intro": "Affianchiamo wedding planner, event planner e privati per creare allestimenti su misura per matrimoni, eventi aziendali e feste private. Ci occupiamo di noleggio arredi per eventi: noleggio sedie e tavoli, tovagliato personalizzabile nel tessuto e nei colori. Scegliamo tutto con te, lo consegniamo e lo montiamo sul posto, dalla Puglia a tutta Italia.",
         "mission": {
             "title": "La nostra missione",
-            "text": "Aiutare chi organizza un evento a creare un ambiente accogliente e curato, con arredi scelti con attenzione e un servizio puntuale dall'inizio alla fine.",
-            "values": {
-                "care": {
-                    "title": "Cura",
-                    "text": "Ogni pezzo viene controllato e pulito prima di ogni evento."
+            "text": "Risolvere i problemi di wedding planner ed event planner prima che diventino problemi dell'evento. Per questo ti affianchiamo con un'assistenza continua, dalla prima idea al ritiro degli arredi.",
+            "points": {
+                "support": {
+                    "title": "Assistenza continua",
+                    "text": "Un solo referente che ti segue prima, durante e dopo l'evento, anche sul posto."
                 },
-                "punctuality": {
-                    "title": "Puntualità",
-                    "text": "Consegna, montaggio e ritiro negli orari concordati."
+                "solutions": {
+                    "title": "Soluzioni, non ostacoli",
+                    "text": "Spazi difficili, cambi dell'ultimo minuto, richieste fuori catalogo: troviamo la soluzione insieme a te."
                 },
-                "custom": {
-                    "title": "Su misura",
-                    "text": "Composizioni pensate per lo spazio e lo stile del tuo evento."
+                "surprises": {
+                    "title": "Nessuna sorpresa",
+                    "text": "Ogni pezzo viene controllato e pulito prima di ogni evento, e arriva negli orari concordati."
                 }
             }
         },
@@ -173,7 +178,7 @@
         "quantity": "Quantità",
         "decrease": "Diminuisci la quantità",
         "increase": "Aumenta la quantità",
-        "note": "Nessun impegno: ti rispondiamo con disponibilità e prezzo per la data del tuo evento.",
+        "note": "Nessun impegno: ti rispondiamo con disponibilità e prezzi per la data del tuo evento.",
         "added": "Aggiunto"
     },
     "quote": {
@@ -195,7 +200,11 @@
     },
     "contact": {
         "title": "Contatti",
-        "intro": "Raccontaci il tuo evento: ti risponderemo con disponibilità e prezzi per la data che ci indichi.",
+        "seo": {
+            "title": "Contatti e preventivi",
+            "description": "Raccontaci il tuo evento e ricevi un preventivo senza impegno per il noleggio di arredi e allestimenti in tutta Italia."
+        },
+        "intro": "Raccontaci il tuo evento: data, location, numero di ospiti e idee. Ti rispondiamo con disponibilità e prezzi, e con le nostre proposte.",
         "summary": "Il tuo preventivo",
         "edit": "Modifica",
         "emptyQuote": "Non hai ancora scelto prodotti: puoi scriverci lo stesso, oppure",
@@ -224,7 +233,7 @@
         },
         "success": {
             "title": "Richiesta inviata!",
-            "text": "Grazie, abbiamo ricevuto la tua richiesta. Ti risponderemo al più presto all'indirizzo email che ci hai indicato."
+            "text": "Grazie, abbiamo ricevuto la tua richiesta. Ti rispondiamo al più presto con disponibilità e prezzi."
         }
     }
 }

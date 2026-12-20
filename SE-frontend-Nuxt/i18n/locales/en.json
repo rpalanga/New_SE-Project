@@ -50,22 +50,27 @@
     },
     "about": {
         "title": "About us",
-        "intro": "Saponari Eventi rents furniture and equipment for events in Apulia: from choosing the pieces to delivery and setup.",
+        "subtitle": "Saponari Eventi, event furniture and styling hire",
+        "seo": {
+            "title": "About us – event styling hire",
+            "description": "Saponari Eventi supports wedding and event planners with bespoke furniture and styling hire, with delivery and setup across Italy."
+        },
+        "intro": "We work with wedding planners, event planners and private clients to create bespoke settings for weddings, corporate events and private parties. We provide event furniture hire: chair and table hire, and linens customisable in fabric and colour. We choose everything with you, deliver it and set it up on site, from Puglia to the whole of Italy.",
         "mission": {
             "title": "Our mission",
-            "text": "Helping event planners create a welcoming, well-styled setting, with carefully chosen furniture and reliable service from start to finish.",
-            "values": {
-                "care": {
-                    "title": "Care",
-                    "text": "Every piece is checked and cleaned before each event."
+            "text": "Solving the problems of wedding and event planners before they become the event's problems. That is why we support you all the way, from the first idea to collecting the furniture.",
+            "points": {
+                "support": {
+                    "title": "Ongoing support",
+                    "text": "One point of contact who looks after you before, during and after the event, on site too."
                 },
-                "punctuality": {
-                    "title": "Punctuality",
-                    "text": "Delivery, setup and collection at the agreed times."
+                "solutions": {
+                    "title": "Solutions, not obstacles",
+                    "text": "Tricky venues, last-minute changes, off-catalogue requests: we find the solution with you."
                 },
-                "custom": {
-                    "title": "Bespoke",
-                    "text": "Layouts designed around your venue and the style of your event."
+                "surprises": {
+                    "title": "No surprises",
+                    "text": "Every piece is checked and cleaned before each event, and arrives at the agreed time."
                 }
             }
         },
@@ -123,7 +128,7 @@
         "home": "Home",
         "categories": "Categories",
         "contact": "Contact",
-        "about": "About",
+        "about": "About us",
         "openMenu": "Open Menu",
         "closeMenu": "Close Menu"
     },
@@ -173,7 +178,7 @@
         "quantity": "Quantity",
         "decrease": "Decrease quantity",
         "increase": "Increase quantity",
-        "note": "No commitment: we'll reply with availability and price for your event date.",
+        "note": "No obligation: we'll reply with availability and prices for your event date.",
         "added": "Added"
     },
     "quote": {
@@ -195,14 +200,18 @@
     },
     "contact": {
         "title": "Contact",
-        "intro": "Tell us about your event: we'll reply with availability and prices for your date.",
+        "seo": {
+            "title": "Contact and quotes",
+            "description": "Tell us about your event and get a no-obligation quote for furniture and styling hire across Italy."
+        },
+        "intro": "Tell us about your event: date, venue, number of guests and ideas. We'll reply with availability, prices and our suggestions.",
         "summary": "Your quote",
         "edit": "Edit",
         "emptyQuote": "You haven't chosen any products yet: you can still write to us, or",
         "form": {
             "title": "Send your request",
             "name": "First name",
-            "surname": "Surname",
+            "surname": "Last name",
             "email": "Email",
             "cell": "Phone",
             "optional": "optional",
@@ -213,7 +222,7 @@
             "sending": "Sending…"
         },
         "errors": {
-            "required": "This field is required.",
+            "required": "Required field.",
             "email": "Please enter a valid email address.",
             "dateFuture": "The event date cannot be in the past.",
             "cell": "Use only numbers, spaces, hyphens and a leading +.",
@@ -224,7 +233,7 @@
         },
         "success": {
             "title": "Request sent!",
-            "text": "Thank you, we've received your request. We'll reply as soon as possible to the email address you gave us."
+            "text": "Thank you, we've received your request. We'll get back to you soon with availability and prices."
         }
     }
 }

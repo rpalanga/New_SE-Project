@@ -11,8 +11,8 @@ const localePath = useLocalePath()
 // TEAM: i nomi non si traducono → stanno qui; il ruolo sta nei JSON
 // (about.team.members.<id>.role)
 const team = [
-    { id: 'piter', name: 'Piter', img: '/images/chi-siamo/team/piter.jpg' },
-    { id: 'davide', name: 'Davide', img: '/images/chi-siamo/team/davide.jpg' },
+    { id: 'piter', name: 'Piter Saponari', img: '/images/chi-siamo/team/piter.jpg' },
+    { id: 'davide', name: 'Davide Saponari', img: '/images/chi-siamo/team/davide.jpg' },
 ]
 
 // Foto del carosello in alto (campi spiegati in HeroCarousel)
@@ -23,12 +23,18 @@ const slides = [
     { id: 'cortileVerde', alt: 'about.carousel.cortileVerde', img: '/images/chi-siamo/lavori/cortile-verde.jpg', position: 'object-[50%_40%]' },
 ]
 
-// I tre valori della missione: solo chiavi, i testi sono nei JSON
-const values = ['care', 'punctuality', 'custom']
+// I tre punti della missione, già tradotti per <NumberedPoints>.
+// computed: i testi si ricalcolano quando cambia la lingua (come nella Home)
+const points = computed(() =>
+    ['support', 'solutions', 'surprises'].map((id) => ({
+        title: t(`about.mission.points.${id}.title`),
+        text: t(`about.mission.points.${id}.text`),
+    })),
+)
 
 useSeoMeta({
-    title: () => t('about.title'),
-    description: () => t('about.intro'),
+    title: () => t('about.seo.title'),
+    description: () => t('about.seo.description'),
 })
 </script>
 
@@ -42,24 +48,24 @@ useSeoMeta({
             <div
                 class="pointer-events-none absolute inset-0 bg-linear-to-b from-inchiostro/90 via-inchiostro/30 via-60% to-inchiostro/70">
                 <div class="mx-auto max-w-6xl px-4 pt-10 text-avorio md:pt-16">
-                    <!-- L'unico h1 della pagina -->
-                    <h1 class="text-6xl md:text-8xl">{{ $t('about.title') }}</h1>
-                    <p class="mt-6 max-w-2xl text-xl md:text-2xl">{{ $t('about.intro') }}</p>
+                                        <!-- L'unico h1 della pagina: titolo grande + riga con le parole chiave -->
+                    <h1>
+                        <span class="block text-6xl md:text-8xl">{{ $t('about.title') }}</span>{{ ' ' }}
+                        <span class="mt-6 block max-w-2xl font-sans text-xl md:text-2xl">{{ $t('about.subtitle') }}</span>
+                    </h1>
                 </div>
             </div>
         </section>
 
-        <!-- 2. MISSIONE: fascia "carta" come la presentazione della Home -->
+        <!-- 2. PRESENTAZIONE: sotto le foto, perché il testo è lungo e sopra le coprirebbe -->
+        <section class="mx-auto max-w-6xl px-4 py-16">
+            <p class="max-w-3xl text-lg leading-relaxed md:text-xl md:leading-relaxed">{{ $t('about.intro') }}</p>
+        </section>
+
+        <!-- 3. MISSIONE: stesso componente della Home (titolo + punti numerati) -->
         <section class="bg-carta py-16">
             <div class="mx-auto max-w-6xl px-4">
-                <h2 class="font-serif text-3xl text-oliva">{{ $t('about.mission.title') }}</h2>
-                <p class="mt-4 max-w-3xl leading-relaxed">{{ $t('about.mission.text') }}</p>
-                <ul class="mt-8 grid gap-6 md:grid-cols-3">
-                    <li v-for="v in values" :key="v">
-                        <h3 class="font-serif text-xl">{{ $t(`about.mission.values.${v}.title`) }}</h3>
-                        <p class="mt-2 text-sm">{{ $t(`about.mission.values.${v}.text`) }}</p>
-                    </li>
-                </ul>
+                <NumberedPoints :title="$t('about.mission.title')" :text="$t('about.mission.text')" :points="points" />
             </div>
         </section>
 
