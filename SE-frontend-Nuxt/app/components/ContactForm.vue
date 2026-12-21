@@ -154,7 +154,7 @@ async function submit() {
 
 // Classi comuni degli input (una sola volta, invece di ripeterle sei volte)
 const inputClass =
-  'mt-1 block w-full rounded-lg border bg-carta px-4 py-3 focus:outline-2 focus:outline-offset-1 focus:outline-oliva-chiaro'
+  'mt-1 block w-full min-w-0 rounded-lg border bg-carta px-4 py-3 focus:outline-2 focus:outline-offset-1 focus:outline-oliva-chiaro'
 </script>
 
 <template>
@@ -179,7 +179,7 @@ const inputClass =
       </p>
 
       <!-- Griglia: una colonna sul telefono, due da sm (nome | cognome, email | telefono) -->
-      <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
         <!-- NOME -->
         <div>
           <!-- for = id dell'input: cliccando l'etichetta si entra nel campo -->
