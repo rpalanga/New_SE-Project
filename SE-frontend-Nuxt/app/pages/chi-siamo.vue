@@ -40,26 +40,35 @@ useSeoMeta({
 
 <template>
     <div>
-        <!-- 1. INTRO: come l'hero della Home, carosello a tutta larghezza con il testo sopra -->
+        <!-- 1. INTRO: carosello a tutta larghezza con il titolo sopra.
+             relative: da lg è il riferimento per la presentazione "absolute" qui sotto -->
         <section class="relative">
-            <HeroCarousel :slides="slides" />
-            <!-- Sfumatura: scura in alto (testo) e in basso (pallini), più chiara al centro.
-         pointer-events-none: i clic arrivano a frecce e pallini sotto -->
-            <div
-                class="pointer-events-none absolute inset-0 bg-linear-to-b from-inchiostro/90 via-inchiostro/30 via-60% to-inchiostro/70">
-                <div class="mx-auto max-w-6xl px-4 pt-10 text-avorio md:pt-16">
-                                        <!-- L'unico h1 della pagina: titolo grande + riga con le parole chiave -->
-                    <h1>
-                        <span class="block text-6xl md:text-8xl">{{ $t('about.title') }}</span>{{ ' ' }}
-                        <span class="mt-6 block max-w-2xl font-sans text-xl md:text-2xl">{{ $t('about.subtitle') }}</span>
-                    </h1>
+            <!-- Carosello + sfumatura in un blocco a parte: la sfumatura copre solo le foto,
+                 non la presentazione, che sul telefono sta sotto -->
+            <div class="relative">
+                <HeroCarousel :slides="slides" />
+                <!-- Sfumatura: scura in alto (titolo) e in basso (pallini; da lg anche la presentazione).
+                     pointer-events-none: i clic arrivano a frecce e pallini sotto -->
+                <div
+                    class="pointer-events-none absolute inset-0 bg-linear-to-b from-inchiostro/90 via-inchiostro/30 via-60% to-inchiostro/70 lg:via-40% lg:to-inchiostro/90 lg:to-85%">
+                    <div class="mx-auto max-w-6xl px-4 pt-10 text-avorio md:pt-16">
+                        <!-- L'unico h1 della pagina: titolo grande + riga con le parole chiave -->
+                        <h1>
+                            <span class="block text-6xl md:text-8xl">{{ $t('about.title') }}</span>{{ ' ' }}
+                            <span class="mt-6 block max-w-2xl font-sans text-xl md:text-2xl">{{ $t('about.subtitle')
+                                }}</span>
+                        </h1>
+                    </div>
                 </div>
             </div>
-        </section>
 
-        <!-- 2. PRESENTAZIONE: sotto le foto, perché il testo è lungo e sopra le coprirebbe -->
-        <section class="mx-auto max-w-6xl px-4 py-16">
-            <p class="max-w-3xl text-lg leading-relaxed md:text-xl md:leading-relaxed">{{ $t('about.intro') }}</p>
+            <!-- 2. PRESENTAZIONE: su telefono e tablet sotto le foto; da lg sopra, in basso.
+                 lg:pointer-events-none: i clic passano alle foto e alle frecce -->
+            <div
+                class="mx-auto max-w-6xl px-4 py-16 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0 lg:pb-20 lg:pt-0">
+                <p class="max-w-3xl text-lg leading-relaxed md:text-xl md:leading-relaxed lg:text-avorio">{{
+                    $t('about.intro') }}</p>
+            </div>
         </section>
 
         <!-- 3. MISSIONE: stesso componente della Home (titolo + punti numerati) -->
