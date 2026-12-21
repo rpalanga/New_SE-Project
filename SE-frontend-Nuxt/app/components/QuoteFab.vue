@@ -39,7 +39,7 @@ watch(() => route.fullPath, closePanel)
            aria-label al plurale: "Preventivo: 2 prodotti" -->
       <NuxtLink
         :to="localePath('preventivo')"
-        class="fixed bottom-6 right-6 z-40 flex size-14 items-center justify-center rounded-full bg-oliva text-avorio hover:bg-inchiostro md:hidden"
+        class=" ring-2 ring-avorio shadow-lg fixed bottom-6 right-6 z-40 flex size-14 items-center justify-center rounded-full bg-oliva text-avorio hover:bg-inchiostro md:hidden"
         :aria-label="$t('quote.fabLabel', quote.count)"
       >
         <!-- Icona "lista" (decorativa: il testo è nell'aria-label) -->
@@ -59,7 +59,7 @@ watch(() => route.fullPath, closePanel)
       <button
         type="button"
         popovertarget="quote-panel"
-        class="fixed bottom-6 right-6 z-40 hidden size-14 items-center justify-center rounded-full bg-oliva text-avorio hover:bg-inchiostro md:flex"
+        class=" ring-2 ring-avorio shadow-lg fixed bottom-6 right-6 z-40 hidden size-14 items-center justify-center rounded-full bg-oliva text-avorio hover:bg-inchiostro md:flex"
         :aria-label="$t('quote.fabLabel', quote.count)"
       >
         <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
