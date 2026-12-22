@@ -138,7 +138,8 @@
         "phone": "Telefono",
         "address": "Indirizzo",
         "tagline": "Soluzioni di allestimento a noleggio per eventi in tutta Italia.",
-        "vat": "P.IVA"
+        "vat": "P.IVA",
+        "privacy": "Privacy"
     },
     "common": {
         "loading": "Caricamento…",
@@ -219,7 +220,9 @@
             "message": "Messaggio",
             "website": "Lascia vuoto questo campo",
             "submit": "Invia la richiesta",
-            "sending": "Invio in corso…"
+            "sending": "Invio in corso…",
+            "privacy": "Usiamo i tuoi dati per rispondere alla richiesta, come spiegato nell'{link}.",
+            "privacyLink": "informativa privacy"
         },
         "errors": {
             "required": "Campo obbligatorio.",
@@ -234,6 +237,13 @@
         "success": {
             "title": "Richiesta inviata!",
             "text": "Grazie, abbiamo ricevuto la tua richiesta. Ti rispondiamo al più presto con disponibilità e prezzi."
+        }
+    },
+    "privacy": {
+        "title": "Informativa privacy",
+        "seo": {
+            "title": "Informativa privacy",
+            "description": "Come Saponari Eventi tratta i dati personali raccolti con le richieste di preventivo."
         }
     }
 }

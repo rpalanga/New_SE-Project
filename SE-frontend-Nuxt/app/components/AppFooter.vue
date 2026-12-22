@@ -57,6 +57,10 @@ const company = {
         </ul>
       </div>
     </div>
-    <p class="pb-24 text-center text-sm md:pb-6">© {{ year }} Saponari Eventi</p>
+    <p class="pb-24 text-center text-sm md:pb-6">
+      © {{ year }} Saponari Eventi ·
+      <!-- inline-block + py-2: area più comoda da toccare sul telefono -->
+      <NuxtLink :to="localePath('privacy')" class="inline-block py-2 underline">{{ $t('footer.privacy') }}</NuxtLink>
+    </p>
   </footer>
 </template>

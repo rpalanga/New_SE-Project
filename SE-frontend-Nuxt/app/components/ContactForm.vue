@@ -7,6 +7,8 @@ const quote = useQuoteStore()
 // La pagina viene avvisata dell'invio riuscito (per nascondere il riepilogo)
 const emit = defineEmits(['sent'])
 
+const localePath = useLocalePath()
+
 // Campi con gli STESSI nomi di Django: così gli errori 400 (errors.client_email, ...)
 // si collegano al campo giusto senza tabelle di conversione.
 // È una funzione perché serve due volte: all'inizio e per svuotare il form dopo l'invio.
@@ -170,7 +172,8 @@ const inputClass =
 
     <!-- novalidate: niente fumetti del browser, mostro io i messaggi (tradotti e sotto il campo).
          @submit.prevent: niente ricarica della pagina, chiamo submit() -->
-    <form v-if="!sent" novalidate class="relative rounded-2xl border border-bordo bg-carta p-6 md:p-8" @submit.prevent="submit">
+    <form v-if="!sent" novalidate class="relative rounded-2xl border border-bordo bg-carta p-6 md:p-8"
+      @submit.prevent="submit">
       <h2 class="font-serif text-3xl text-oliva">{{ $t('contact.form.title') }}</h2>
 
       <!-- Errore generale: role="alert" lo fa leggere subito allo screen reader -->
@@ -184,9 +187,8 @@ const inputClass =
         <div>
           <!-- for = id dell'input: cliccando l'etichetta si entra nel campo -->
           <label for="client_name" class="font-semibold">{{ $t('contact.form.name') }}</label>
-          <input id="client_name" v-model="form.client_name" type="text" name="client_name"
-            autocomplete="given-name" required
-            :aria-invalid="errors.client_name ? 'true' : undefined"
+          <input id="client_name" v-model="form.client_name" type="text" name="client_name" autocomplete="given-name"
+            required :aria-invalid="errors.client_name ? 'true' : undefined"
             :aria-describedby="errors.client_name ? 'client_name-error' : undefined"
             :class="[inputClass, errors.client_name ? 'border-red-700' : 'border-bordo']">
           <!-- id collegato con aria-describedby: lo screen reader legge l'errore insieme al campo -->
@@ -199,8 +201,7 @@ const inputClass =
         <div>
           <label for="client_surname" class="font-semibold">{{ $t('contact.form.surname') }}</label>
           <input id="client_surname" v-model="form.client_surname" type="text" name="client_surname"
-            autocomplete="family-name" required
-            :aria-invalid="errors.client_surname ? 'true' : undefined"
+            autocomplete="family-name" required :aria-invalid="errors.client_surname ? 'true' : undefined"
             :aria-describedby="errors.client_surname ? 'client_surname-error' : undefined"
             :class="[inputClass, errors.client_surname ? 'border-red-700' : 'border-bordo']">
           <p v-if="errors.client_surname" id="client_surname-error" class="mt-1 text-sm text-red-700">
@@ -211,9 +212,8 @@ const inputClass =
         <!-- EMAIL: type="email" apre la tastiera con la @ sul telefono -->
         <div>
           <label for="client_email" class="font-semibold">{{ $t('contact.form.email') }}</label>
-          <input id="client_email" v-model="form.client_email" type="email" name="client_email"
-            autocomplete="email" required
-            :aria-invalid="errors.client_email ? 'true' : undefined"
+          <input id="client_email" v-model="form.client_email" type="email" name="client_email" autocomplete="email"
+            required :aria-invalid="errors.client_email ? 'true' : undefined"
             :aria-describedby="errors.client_email ? 'client_email-error' : undefined"
             :class="[inputClass, errors.client_email ? 'border-red-700' : 'border-bordo']">
           <p v-if="errors.client_email" id="client_email-error" class="mt-1 text-sm text-red-700">
@@ -227,8 +227,7 @@ const inputClass =
             {{ $t('contact.form.cell') }}
             <span class="font-normal text-inchiostro/70">({{ $t('contact.form.optional') }})</span>
           </label>
-          <input id="client_cell" v-model="form.client_cell" type="tel" name="client_cell"
-            autocomplete="tel"
+          <input id="client_cell" v-model="form.client_cell" type="tel" name="client_cell" autocomplete="tel"
             :aria-invalid="errors.client_cell ? 'true' : undefined"
             :aria-describedby="errors.client_cell ? 'client_cell-error' : undefined"
             :class="[inputClass, errors.client_cell ? 'border-red-700' : 'border-bordo']">
@@ -241,8 +240,7 @@ const inputClass =
              min="" (prima del mount) = nessun limite: non dà fastidio -->
         <div>
           <label for="event_date" class="font-semibold">{{ $t('contact.form.date') }}</label>
-          <input id="event_date" v-model="form.event_date" type="date" name="event_date"
-            :min="today" required
+          <input id="event_date" v-model="form.event_date" type="date" name="event_date" :min="today" required
             :aria-invalid="errors.event_date ? 'true' : undefined"
             :aria-describedby="errors.event_date ? 'event_date-error' : undefined"
             :class="[inputClass, errors.event_date ? 'border-red-700' : 'border-bordo']">
@@ -277,6 +275,15 @@ const inputClass =
         class="mt-8 inline-flex min-h-12 items-center rounded-full bg-oliva px-8 font-semibold text-avorio hover:bg-inchiostro disabled:cursor-wait disabled:opacity-60">
         {{ sending ? $t('contact.form.sending') : $t('contact.form.submit') }}
       </button>
+      <!-- <i18n-t> = traduzione con un tag dentro: lo slot #link prende il posto di {link}.
+     scope="global": usa i testi di it.json / en.json -->
+      <i18n-t keypath="contact.form.privacy" tag="p" scope="global" class="mt-4 text-sm text-inchiostro/70">
+        <template #link>
+          <!-- Nuova scheda: chi apre l'informativa non perde i campi già compilati -->
+          <NuxtLink :to="localePath('privacy')" target="_blank" class="underline">{{ $t('contact.form.privacyLink') }}
+          </NuxtLink>
+        </template>
+      </i18n-t>
     </form>
   </div>
 </template>
