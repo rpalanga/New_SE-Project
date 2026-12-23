@@ -1,21 +1,51 @@
-# Indirizzo del sito dal .env. In locale http://localhost: con "http://" davanti
-# Caddy non attiva l'HTTPS. Sulla VPS https://saponarieventi.it: certificato automatico.
+# ---------- Sito pubblico ----------
 {$SITE_URL} {
-	# Foto caricate: le serve Caddy dal volume, Django non viene disturbato.
-	# /storage/categories/x.jpg → file /srv/storage/categories/x.jpg
+	# Foto caricate, dal volume media
 	handle /storage/* {
 		root * /srv
 		file_server
 	}
 
-	# Tutto ciò che è di Django
-	@django path /api/* /static/* /dashboard* /admin* /login* /logout*
+	# A Django solo le API
+	handle /api/* {
+		reverse_proxy web:8000
+	}
+
+	# Il resto a Nuxt, che risponde 404 anche a /dashboard e /login
+	handle {
+		reverse_proxy nuxt:3000
+	}
+}
+
+# ---------- Dashboard ----------
+{$DASHBOARD_URL} {
+	# Fuori dai motori di ricerca
+	header X-Robots-Tag "noindex, nofollow"
+
+	# Le foto servono anche nelle pagine dei prodotti
+	handle /storage/* {
+		root * /srv
+		file_server
+	}
+
+	@django path /dashboard* /admin* /login* /logout* /static/*
 	handle @django {
 		reverse_proxy web:8000
 	}
 
-	# Il resto è il sito Nuxt
-	handle {
-		reverse_proxy nuxt:3000
+	# Solo "/" esatto. L'asterisco serve: senza, Caddy
+	# scambia /dashboard/ per un filtro e dà errore
+	handle / {
+		redir * /dashboard/
 	}
+
+	# Tutto il resto qui non esiste
+	handle {
+		respond 404
+	}
+}
+
+# ---------- Altri domini → dominio principale (301) ----------
+{$REDIRECT_HOSTS} {
+	redir {$SITE_URL}{uri} permanent
 }
