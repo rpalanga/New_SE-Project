@@ -23,8 +23,8 @@ useSeoMeta({
                 Regolamento (UE) 2016/679 (GDPR)</p>
 
             <h2>1. Titolare del trattamento</h2>
-            <!-- PROVVISORIO: ragione sociale ed email da confermare con il cliente -->
-            <p>Saponari Eventi, Via Chiatona S.N., 74016 Massafra (TA), P.IVA 03182100739. Email per le richieste
+            <p>Saponari Eventi di Piter Saponari, Via Chiatona S.N., 74016 Massafra (TA), P.IVA 03182100739. Email per
+                le richieste
                 sulla privacy: <a href="mailto:info@saponarieventi.it">info@saponarieventi.it</a>.</p>
 
             <h2>2. Quali dati raccogliamo</h2>
@@ -59,7 +59,9 @@ useSeoMeta({
                 </li>
                 <li>il tecnico incaricato della manutenzione del sito.</li>
             </ul>
-            <p>I dati non vengono trasferiti fuori dall’Unione europea.</p>
+            <p>I dati sono conservati nell’Unione europea. Backblaze ha sede negli Stati Uniti: se i dati vengono
+                trattati
+                lì, il trasferimento si basa sul Data Privacy Framework UE-USA (art. 45 GDPR).</p>
 
             <h2>6. Per quanto tempo</h2>
             <!-- PROVVISORIO: 24 mesi da confermare con il cliente -->
@@ -74,6 +76,9 @@ useSeoMeta({
                 legittimo interesse (artt. 15-22 GDPR). Scrivi a <a
                     href="mailto:info@saponarieventi.it">info@saponarieventi.it</a>: ti rispondiamo entro un mese.
             </p>
+            <p><strong>Diritto di opposizione:</strong> puoi opporti in qualsiasi momento al trattamento basato sul
+                nostro
+                legittimo interesse.</p>
             <p>Se ritieni che il trattamento violi la legge, puoi presentare reclamo al Garante per la protezione
                 dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank"
                     rel="noopener">garanteprivacy.it</a>).</p>
@@ -100,8 +105,8 @@ useSeoMeta({
                 2016/679 (GDPR)</p>
 
             <h2>1. Data controller</h2>
-            <!-- PROVVISORIO: ragione sociale ed email da confermare con il cliente -->
-            <p>Saponari Eventi, Via Chiatona S.N., 74016 Massafra (TA), Italy, VAT no. 03182100739. Email for privacy
+            <p>Saponari Eventi di Piter Saponari, Via Chiatona S.N., 74016 Massafra (TA), Italy, VAT no. 03182100739.
+                Email for privacy
                 requests: <a href="mailto:info@saponarieventi.it">info@saponarieventi.it</a>.</p>
 
             <h2>2. What data we collect</h2>
@@ -134,7 +139,8 @@ useSeoMeta({
                 <li>Backblaze, Inc.: encrypted backups, stored in a data centre in the European Union;</li>
                 <li>the technician in charge of website maintenance.</li>
             </ul>
-            <p>Your data is not transferred outside the European Union.</p>
+            <p>Your data is stored in the European Union. Backblaze is based in the United States: if data is processed
+                there, the transfer relies on the EU-U.S. Data Privacy Framework (Art. 45 GDPR).</p>
 
             <h2>6. How long we keep it</h2>
             <!-- PROVVISORIO: 24 mesi da confermare con il cliente -->
@@ -147,6 +153,8 @@ useSeoMeta({
                 machine-readable format (portability) and object to processing based on legitimate interest (Arts. 15-22
                 GDPR). Write to <a href="mailto:info@saponarieventi.it">info@saponarieventi.it</a>: we will reply within
                 one month.</p>
+            <p><strong>Right to object:</strong> you can object at any time to processing based on our legitimate
+                interest.</p>
             <p>If you believe the processing breaks the law, you can lodge a complaint with the Italian Data Protection
                 Authority, the Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it"
                     target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
