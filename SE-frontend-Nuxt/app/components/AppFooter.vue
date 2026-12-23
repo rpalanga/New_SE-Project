@@ -1,4 +1,7 @@
 <script setup>
+// Apre la finestra delle preferenze sui cookie
+import { showPreferences } from 'vanilla-cookieconsent'
+const { gtmId } = useRuntimeConfig().public
 // Anno calcolato, così il copyright non va aggiornato a mano
 const year = new Date().getFullYear()
 // Recapiti dall'API (vedi composables/useContacts.js).
@@ -61,6 +64,10 @@ const company = {
       © {{ year }} Saponari Eventi ·
       <!-- inline-block + py-2: area più comoda da toccare sul telefono -->
       <NuxtLink :to="localePath('privacy')" class="inline-block py-2 underline">{{ $t('footer.privacy') }}</NuxtLink>
+      <template v-if="gtmId">
+        · <button type="button" class="inline-block cursor-pointer py-2 underline" @click="showPreferences()">{{
+          $t('footer.cookies') }}</button>
+      </template>
     </p>
   </footer>
 </template>

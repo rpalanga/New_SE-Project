@@ -139,7 +139,8 @@
         "address": "Indirizzo",
         "tagline": "Soluzioni di allestimento a noleggio per eventi in tutta Italia.",
         "vat": "P.IVA",
-        "privacy": "Privacy"
+        "privacy": "Privacy",
+        "cookies": "Preferenze cookie"
     },
     "common": {
         "loading": "Caricamento…",

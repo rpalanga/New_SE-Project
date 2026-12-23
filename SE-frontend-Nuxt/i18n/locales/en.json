@@ -139,7 +139,8 @@
         "address": "Address",
         "tagline": "Furniture hire and styling solutions for events across Italy.",
         "vat": "VAT no.",
-        "privacy": "Privacy policy"
+        "privacy": "Privacy policy",
+        "cookies": "Cookie preferences"
     },
     "common": {
         "loading": "Loading…",
