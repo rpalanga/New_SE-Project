@@ -52,6 +52,7 @@ services:
     environment:
       NUXT_API_BASE_SERVER: http://web:8000/api
       NUXT_PUBLIC_I18N_BASE_URL: ${SITE_URL}
+      NUXT_PUBLIC_GTM_ID: ${GTM_ID:-}
     depends_on:
       - web
     restart: unless-stopped

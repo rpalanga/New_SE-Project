@@ -22,7 +22,7 @@ export default defineNuxtConfig({
     // chi apre "/" vede sempre l'italiano e cambia lingua con il selettore
     detectBrowserLanguage: false,
   },
-    app: {
+  app: {
     head: {
       // Favicon: scheda del browser, risultati di Google (≥ 48 px), icona su iPhone.
       // I file stanno in public/, quindi si servono dalla radice: /favicon.ico
@@ -49,6 +49,9 @@ export default defineNuxtConfig({
       // Per il BROWSER: '/api' sullo stesso dominio del sito, senza barra finale.
       // In produzione lo smista Caddy, in sviluppo il devProxy qui sotto.
       apiBase: '/api',
+      // ID di Tag Manager. Vuoto = Tag Manager spento.
+      // Variabile: NUXT_PUBLIC_GTM_ID
+      gtmId: '',
     },
   },
 
