@@ -28,9 +28,12 @@ const points = computed(() =>
 const slides = [
     { id: 'cortileArancio', alt: 'home.carousel.items.cortileArancio', img: '/images/home/hero/cortile-arancio.jpg' },
     { id: 'spirale', alt: 'home.carousel.items.spirale', img: '/images/home/hero/spirale-notte.jpg', mobile: '/images/home/hero/spirale-telefono.jpg' },
-    { id: 'cerchio', alt: 'home.carousel.items.cerchio', img: '/images/home/hero/cerchio-computer.jpg', mobile: '/images/home/hero/cerchio-telefono.jpg' },
+    { id: 'cerchio', alt: 'home.carousel.items.cerchio', img: '/images/home/hero/cerchio-alto.jpg', position: 'object-right md:object-center' },
+    { id: 'ulivi', alt: 'home.carousel.items.ulivi', img: '/images/home/hero/ulivi-computer.jpg', mobile: '/images/home/hero/ulivi-telefono.jpg' },
+    // sul computer tengo la parte bassa, dove ci sono i tavoli
+    { id: 'luminarie', alt: 'home.carousel.items.luminarie', img: '/images/home/hero/luminarie.jpg', position: 'md:object-bottom' },
+    { id: 'grotta', alt: 'home.carousel.items.grotta', img: '/images/home/hero/grotta-computer.jpg', mobile: '/images/home/hero/grotta-telefono.jpg' },
     { id: 'serpentina', alt: 'home.carousel.items.serpentina', img: '/images/home/hero/serpentina-giardino.jpg', mobile: '/images/home/hero/serpentina-telefono.jpg' },
-    { id: 'onda', alt: 'home.carousel.items.onda', img: '/images/home/hero/tavoli-onda.jpg', mobile: '/images/home/hero/onda-telefono.jpg', position: 'object-right md:object-top' },
 ]
 // Title e description per Google, diversi dai testi visibili
 useSeoMeta({
