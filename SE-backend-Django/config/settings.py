@@ -9,7 +9,7 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
-
+from datetime import timedelta
 from pathlib import Path
 
 
@@ -61,6 +61,7 @@ INSTALLED_APPS = [
     'django_otp.plugins.otp_totp',
     # dispositivo "statico": i codici di riserva monouso (se perdi il telefono)
     'django_otp.plugins.otp_static',
+    'axes',
 
     'catalog',
     'contacts',
@@ -80,6 +81,8 @@ MIDDLEWARE = [
     'django_otp.middleware.OTPMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'axes.middleware.AxesMiddleware',
+
     
 ]
 CORS_ALLOWED_ORIGINS = env.list('CORS_ALLOWED_ORIGINS')
@@ -240,3 +243,18 @@ LOGGING = {
 
 # Profili della dashboard che il superuser può creare, oltre al suo
 MAX_DASHBOARD_USERS = 3
+
+AUTHENTICATION_BACKENDS = [
+    'axes.backends.AxesStandaloneBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
+AXES_FAILURE_LIMIT = 5
+AXES_COOLOFF_TIME = timedelta(minutes=10)
+# Lista dentro la lista = utente E IP insieme
+AXES_LOCKOUT_PARAMETERS = [['username', 'ip_address']]
+# Un accesso riuscito azzera il conteggio
+AXES_RESET_ON_SUCCESS = True
+# Chi insiste durante il blocco non fa ripartire i 10 minuti
+AXES_RESET_COOL_OFF_ON_FAILURE_DURING_LOCKOUT = False
+AXES_CLIENT_IP_CALLABLE = 'config.client_ip.get_client_ip'
+AXES_LOCKOUT_TEMPLATE = 'registration/lockout.html'

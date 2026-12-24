@@ -1,0 +1,14 @@
+{% extends "base_guest.html" %}
+
+{% block title %}Accesso bloccato{% endblock %}
+
+{% block content %}
+  <div class="w-full max-w-sm rounded-lg border border-slate-200 bg-slate-50 p-6 shadow-sm">
+    <h1 class="mb-1 text-xl font-bold">Troppi tentativi</h1>
+    <p class="mb-6 text-sm text-slate-500">Saponari Eventi · area riservata</p>
+    <div class="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800" role="alert">
+      <p>Accesso bloccato per sicurezza. Riprova tra 10 minuti.</p>
+    </div>
+    <a href="{% url 'login' %}" class="text-sm font-medium text-indigo-600 hover:underline">Torna al login</a>
+  </div>
+{% endblock %}

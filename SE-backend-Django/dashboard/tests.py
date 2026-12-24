@@ -166,3 +166,32 @@ class UserManagementTests(DashboardTestCase):
         new = get_user_model().objects.get(username="utente0")
         self.assertNotEqual(new.pk, old.pk)
         self.assertFalse(TOTPDevice.objects.filter(name="Vecchio telefono").exists())
+        
+class LoginLockoutTests(TestCase):
+    """Limite di tentativi al login (django-axes): 5 errori per utente + IP"""
+
+    @classmethod
+    def setUpTestData(cls):
+        get_user_model().objects.create_user("cliente", password="Giusta-9876")
+
+    def try_login(self, password, ip="10.0.0.1"):
+        return self.client.post(
+            reverse("login"),
+            {"username": "cliente", "password": password},
+            REMOTE_ADDR=ip,
+        )
+
+    def test_locked_after_five_failures(self):
+        for _ in range(4):
+            self.assertEqual(self.try_login("sbagliata").status_code, 200)
+        # Il quinto errore blocca
+        self.assertEqual(self.try_login("sbagliata").status_code, 429)
+        # Da bloccati non passa nemmeno la password giusta
+        response = self.try_login("Giusta-9876")
+        self.assertContains(response, "Troppi tentativi", status_code=429)
+
+    def test_other_ip_not_locked(self):
+        for _ in range(5):
+            self.try_login("sbagliata")
+        response = self.try_login("Giusta-9876", ip="10.0.0.2")
+        self.assertEqual(response.status_code, 302)
